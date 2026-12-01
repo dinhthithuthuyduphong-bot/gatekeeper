@@ -1693,3 +1693,42 @@ Kiểm từng ý trên PDF đã dựng và trên bản gốc (workflow `sources`
 - PDF: 0 overfull; `ease_pdf_check`: PASS (11 trang, bài chính tới trang 10).
 - preflight: PASS.
 - **Kết luận R-111:** đạt.
+
+## R-112. Rà soát toàn bài: có chỗ nào bịa hay nói sai không (01/12/2026; 0 USD)
+
+@thuthuy 01/12: "Check kĩ lại xem có phần nào đang bịa hoặc xạo láo không". Bản được rà: `86b3ed6` (bản gửi thầy).
+
+**Đã kiểm và đúng:**
+- **Mọi con số dạng macro (739 dòng của `paper/numbers.tex`):** chạy lại `make_numbers.py` từ dữ liệu thô cho kết quả giống hệt. Các hằng số trong script chỉ là phép đối chiếu với số đã ghi trong bản đăng ký, không phải giá trị gán tay.
+- **Câu trích nguyên văn (17 câu):** 13 câu khớp tự động với snapshot. 4 câu còn lại khớp khi kiểm tay: hai câu là nguyên văn file skill đã học (`docs/skills/gskill/jinja_best_skills.txt` dòng 7, `jinja_x1ship_best_skills.txt` dòng 6); câu "ancestor of HEAD such as HEAD~1, this is ALLOWED" có trong `shortcutting_fix_2609_06780`; câu thứ tư là nhãn Hình 2, xem A166.
+- **Số gõ tay:**
+  - 55→82 và 24→93 (`gskill`); seed 42 (`gskill_train_config`); giới hạn 50 bước (`gskill_swe_harness`); mini-swe-agent 1.17.5 (`.github/workflows/pilot.yml` dòng 200).
+  - 72,1%: phần Introduction của `shortcutting_fix_2609_06780` ghi "On SWE-bench Multilingual with network access … up to 72.1% of trajectories relying directly on detected shortcuts to successfully resolve the task".
+  - +21,12% (`dissecting_trajectories_2606_17454`); 16 model và 0,41 (`agent_skill_evolution_2610_04832`).
+  - 0,109 = −p05 của hiệu loss trên 392 ô (`results/sskb_analysis.json`: p05 = −0,1087; `z` = loss có skill − loss không skill). Vậy đúng là phân vị 95% của gain.
+  - Fisher p = 1/6.
+- **Dòng thời gian (Hình 4):**
+  - đăng ký C: commit `99efc78` 01:54:47 và `512b9e1` 01:55:59 UTC;
+  - kết quả seed 51 công bố 04:08:45;
+  - kết quả 36 task mới công bố 05:13:54;
+  - học lại: 10/11.
+- **Nhãn "same day" và "different days" của Bảng 1** (thời điểm commit đầu của từng file kết quả):
+  - J1, J2: cả hai nhánh 06/11;
+  - B1: 06/11 và 07/11; B2: 07/11 và 08/11;
+  - P: 07/11 so với 06/11.
+- **Câu về cấu hình gskill:** đã tải lại `mini.yaml` và `train_optimize_anything.py` ở commit 8c7b697. `mini.yaml` không chứa "git". Prompt viết skill nhắc "git" đúng một lần, trong danh sách lệnh có sẵn, và không nhắc "history" hay "commit".
+- **Related Work:** Coding or Cheating ("mining the repository history for the upstream fix", "honest work", "a learned shortcut") và VALVE ("Run git show <bad-commit>") khớp bản gốc.
+- **Nhãn mù X3 là của tác giả:** @thuthuy gán (ghi chú 49-1 đến 49-3).
+- **"chạy lại trong gói cho ra giống hệt":** gói dựng lại từ bản hiện tại có 0 chỗ lộ danh tính, và `numbers.tex` chạy trong gói giống hệt repo.
+
+**Sai, đã sửa (A166, L90):**
+- Manifest của gói bị cũ (thiếu 19 file run, gồm C10 và C10R; có 2 dòng rỗng). Đã sinh lại và thêm chốt chặn khi dựng gói.
+- Hình 2 đặt câu tóm tắt trong ngoặc kép. Đã bỏ ngoặc kép.
+
+**Không tự kiểm được, chờ @thuthuy xác nhận:** câu "an author reviewed the registrations, the code and the generated numbers" (đoạn AI tools, viết ở R-99). Repo ghi lại việc @thuthuy duyệt từng ngân sách và gán nhãn X3. Nhưng không có bản ghi nào cho thấy một tác giả đã đọc mã và các con số sinh ra; các mục review trong sổ này do agent viết. Nếu @thuthuy không đọc mã, câu này phải sửa.
+
+**Kiểm:**
+- PDF: 0 overfull; `ease_pdf_check`: PASS.
+- preflight: PASS.
+- Test mới: `tests/test_package_manifest.py`.
+- **Kết luận R-112:** đạt. Còn một câu chờ @thuthuy xác nhận.
