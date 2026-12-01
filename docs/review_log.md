@@ -1732,3 +1732,25 @@ Kiểm từng ý trên PDF đã dựng và trên bản gốc (workflow `sources`
 - preflight: PASS.
 - Test mới: `tests/test_package_manifest.py`.
 - **Kết luận R-112:** đạt. Còn một câu chờ @thuthuy xác nhận.
+
+## R-113. Phản biện bản review AI 01/12 (+1 / +1 / −1) (01/12/2026; 0 USD)
+
+Bản review tự nói đã kế thừa "nghiên cứu lần trước" và không chạy lần mới. Hầu hết các ý trùng với bản đã phản biện ở R-111.
+
+**Ý đúng, đã sửa:**
+- Bài chưa nói rằng thời điểm đăng ký chỉ là giờ commit trong repo của tác giả, không có bên thứ ba giữ. Data Availability nay ghi "the commit time of every registration in our repository (not a third-party registry)".
+- Bỏ "in this paper" ở câu cuối đoạn đó để bù độ dài (trang 10 tràn 1,15pt).
+
+**Ý không nhận:**
+- **"Đăng preregistration lên OSF ở chế độ ẩn danh":** đăng bây giờ thì mốc thời gian là tháng 12/2026, sau khi mọi dữ liệu đã có. Việc này không chứng minh được gì về thời điểm trước dữ liệu, mà còn dễ khiến người đọc hiểu nhầm. Cách trung thực là nói rõ giới hạn, như đã sửa ở trên.
+- **"0,38 → 0,21 so các nhánh ở lần chạy khác nhau; End-of-pool là phân tích sau":** đã ghi trong tóm tắt ("arms in different runs"), ở Bảng 1 và ở Threats ("a post hoc reanalysis"). C và C10 đã là phép thử xác nhận.
+- **"Khoảng 20 mã thí nghiệm", "tóm tắt có quá nhiều số":** là lựa chọn trình bày, đã cân nhắc ở R-100 và R-106; chờ góp ý của thầy rồi mới đổi cấu trúc.
+- **"Ghi chú gpt-5.4-nano ngừng ngày 1/4/2027":** review không dẫn nguồn. Không được đoán URL (R1).
+- **"Báo cho maintainer":** việc ra bên ngoài, chờ @thuthuy quyết (R-111).
+- **"Chạy gpt-5-mini", "placebo nhiều skill cùng job", "người gán nhãn thứ hai":** đều là thí nghiệm mới có phí hoặc việc của người, cần @thuthuy quyết. Bài đã nêu các giới hạn này: không kiểm con số gpt-5-mini của gskill; một placebo; một người gán nhãn.
+- **Tỉ lệ 26%, xác suất được nhận, thang EasyChair:** review tự ghi là phán đoán chủ quan.
+
+**Kiểm:**
+- PDF: 0 overfull; `ease_pdf_check`: PASS (bài chính tới trang 10).
+- preflight: PASS.
+- **Kết luận R-113:** đạt.
