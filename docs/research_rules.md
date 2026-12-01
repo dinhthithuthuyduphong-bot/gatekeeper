@@ -167,6 +167,9 @@ Mỗi mục lấy từ một lỗi đã xảy ra (số trong ngoặc là mã l�
 **Biến môi trường qua ranh giới người dùng (L70)**
 - [ ] Lệnh chạy dưới người dùng khác (`sudo`, môi trường sạch) nhận từng biến cần thiết một cách tường minh, và có một bước kiểm 0 USD dưới đúng người dùng đó xác nhận khóa nạp được trước lần gọi có phí đầu tiên. Đọc mọi cảnh báo trong log của lượt chạy thử.
 
+**File sinh tự động được sinh lại; ngoặc kép chỉ cho nguyên văn (L90)**
+- [ ] Mọi file sinh tự động mà bài hay gói mô tả (manifest, bảng, số) đã được sinh lại và so với bản commit trước khi dựng gói hay PDF. Mọi đoạn trong ngoặc kép của bài, kể cả trong hình, là nguyên văn đã đối chiếu (A166).
+
 **Bài báo gốc của công cụ; so với ngưỡng có chiều và sai số (L89)**
 - [ ] Mỗi benchmark, thuật toán, công cụ nêu tên ở phần Setting có trích bài báo gốc nếu bài đó tồn tại, đã kiểm trên bản gốc. Mỗi tỉ lệ ước lượng so với một ngưỡng được ghi kèm chiều và sai số, không dùng "near" hay "about" khi không có con số (A165).
 

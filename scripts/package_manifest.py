@@ -54,6 +54,12 @@ def main() -> int:
             continue
         if not isinstance(d, dict) or not isinstance(d.get("runs"), list):
             continue
+        # a run file lists task runs (dicts with an instance id); the manifest itself and
+        # summaries whose "runs" are labels are not run files (R-112, A166)
+        if p.resolve() == a.out.resolve() or not any(
+            isinstance(r, dict) and "instance_id" in r for r in d["runs"]
+        ):
+            continue
         ids = sorted(str(r.get("instance_id")) for r in d["runs"] if isinstance(r, dict))
         runs.append(
             {

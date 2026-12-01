@@ -386,7 +386,7 @@ we measured and the one we infer.
 \node[box] (env) {task history:\\Bug Patch;\\Remove F2P Tests};
 \node[box,right=of env] (agent) {agent, no skill,\\reads the commit\\and solves a task};
 \node[box,right=of agent] (refl) {skill writer is\\shown that trace};
-\node[box,below=of refl] (skill) {skill: ``run\\\texttt{git log}, look\\for Bug Patch''};
+\node[box,below=of refl] (skill) {skill: run\\\texttt{git log}, look\\for Bug Patch};
 \node[box,left=of skill] (gain) {as shipped:\\\njinjaNone{} $\to$ \njinjaSkill{}};
 \node[box,left=of gain] (ctrl) {one commit:\\\njinjaLFNone{} $\to$ \njinjaLFSkill{}};
 \draw[arr] (env) -- (agent); \draw[arr] (agent) -- (refl);

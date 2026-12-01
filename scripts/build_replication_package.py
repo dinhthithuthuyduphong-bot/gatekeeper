@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 KEEP = [
@@ -192,6 +193,20 @@ def main() -> int:
     a = ap.parse_args()
     if a.out.exists() and any(a.out.iterdir()):
         raise SystemExit("--out must be empty")
+    # R-112 (A166): the committed manifest once missed 19 run files (C10, C10R) because it was
+    # not regenerated after they were added; a stale manifest now stops the export
+    with tempfile.TemporaryDirectory() as d:
+        fresh = Path(d) / "manifest.json"
+        subprocess.run(
+            [sys.executable, "scripts/package_manifest.py", "--out", str(fresh)],
+            check=True,
+            capture_output=True,
+        )
+        if fresh.read_text() != Path("results/package_manifest.json").read_text():
+            raise SystemExit(
+                "results/package_manifest.json is stale: run scripts/package_manifest.py"
+                " --out results/package_manifest.json and commit it"
+            )
     a.out.mkdir(parents=True, exist_ok=True)
     n = 0
     for p in KEEP:

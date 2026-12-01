@@ -733,3 +733,13 @@ Mỗi lỗi ở `docs/audit_pilot.md` (A1–A35) được nhóm theo **nguyên n
 - **Phòng ngừa:**
   - Với mỗi benchmark, thuật toán, công cụ được nêu tên ở phần Setting: tìm bài báo gốc, đưa vào `configs/sources.json`, kiểm bản gốc, và trích ở lần nhắc đầu tiên.
   - Mỗi lần so một tỉ lệ ước lượng với một ngưỡng: ghi giá trị, chiều (trên hay dưới), và sai số của ước lượng. Không dùng "near", "about" khi không kèm con số.
+
+## L90. File sinh tự động mà bài mô tả phải được sinh lại và kiểm cùng lúc với dữ liệu; ngoặc kép chỉ dành cho nguyên văn (A166)
+- **Nguyên nhân gốc:**
+  - Manifest được sinh một lần (17/11) rồi commit. Các file run C10 và C10R được thêm sau đó, nhưng không có bước nào bắt sinh lại manifest. Câu trong bài mô tả manifest đúng ở thời điểm viết, rồi sai dần đi mà không ai biết.
+  - Script chọn file run theo dấu hiệu quá rộng (có khóa `runs`), nên lẫn cả file tóm tắt và chính nó.
+  - Tôi đặt một câu tóm tắt trong ngoặc kép ở nhãn hình cho gọn.
+- **Phòng ngừa:**
+  - Mọi file sinh tự động mà bài hay gói mô tả phải có một chốt kiểm "sinh lại có giống bản đã commit không" ở bước dựng (gói, bài) hoặc trong preflight.
+  - Bộ lọc chọn file kiểm cấu trúc của từng phần tử, không chỉ tên khóa.
+  - Trong bài, ngoặc kép chỉ dùng cho nguyên văn đã đối chiếu với bản gốc; câu tóm tắt không đặt trong ngoặc kép, kể cả ở hình.
