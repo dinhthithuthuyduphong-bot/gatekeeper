@@ -13,7 +13,7 @@ Ký hiệu người làm: 🤖 = làm được ngay trong repo + GitHub Actions 
 
 ---
 
-## ★ Tình hình hiện tại (cập nhật 26/11/2026)
+## ★ Tình hình hiện tại (cập nhật 01/12/2026)
 
 > **Mục này là điểm vào cho mọi phiên mới.** Hook khởi động phiên in ngày cập nhật của mục này. Mỗi khi một việc dưới đây đổi trạng thái, sửa mục này trong cùng commit, và chép sang nhánh kia (`main` ↔ `claude/gatekeeper-13-research-nxytoh`). Chi tiết từng việc nằm ở file được dẫn; mục này chỉ tóm tắt.
 
@@ -21,7 +21,8 @@ Ký hiệu người làm: 🤖 = làm được ngay trong repo + GitHub Actions 
 
 ### Trạng thái 26/11/2026: bản gửi thầy review đã chốt
 
-- **Bản gửi thầy:** commit `86b3ed6` (R-111; @thuthuy 26/11: "Ok tôi sẽ chốt bản này gửi thầy review"). Gói Overleaf có README dẫn tới commit này. Từ nay sửa bài chỉ theo góp ý của thầy, ghi R-xxx như mọi lượt.
+- **R-112 (01/12):** rà soát toàn bài tìm chỗ bịa hay sai. Đã sửa manifest của gói (thiếu C10 và C10R) và nhãn Hình 2; bản gửi thầy nên dùng `38d73ff`. Gói tái lập mới phải tải lại lên figshare. **Chờ @thuthuy xác nhận** câu "an author reviewed the registrations, the code and the generated numbers".
+- **Bản gửi thầy (trước R-112):** commit `86b3ed6` (R-111; @thuthuy 26/11: "Ok tôi sẽ chốt bản này gửi thầy review"). Gói Overleaf có README dẫn tới commit này. Từ nay sửa bài chỉ theo góp ý của thầy, ghi R-xxx như mọi lượt.
 - **Chờ @thuthuy quyết:** có báo lỗi bộ chấm `verify_with_patch` của gskill cho maintainer không, và có ghi một câu về việc này trong bài không (R-111). Hạn: trước 15/01/2027.
 - **Trước khi nộp:** dựng lại gói figshare một lần cuối từ bản đã chốt (gói hiện tại ứng với `cc3e64c`; từ đó `make_numbers.py` có thêm 2 macro, R-111), tải lên figshare, rồi kiểm link bằng cửa sổ ẩn danh. Mời thầy làm collaborator của repo private.
 
