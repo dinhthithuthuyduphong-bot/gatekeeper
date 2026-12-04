@@ -167,6 +167,9 @@ Mỗi mục lấy từ một lỗi đã xảy ra (số trong ngoặc là mã l�
 **Biến môi trường qua ranh giới người dùng (L70)**
 - [ ] Lệnh chạy dưới người dùng khác (`sudo`, môi trường sạch) nhận từng biến cần thiết một cách tường minh, và có một bước kiểm 0 USD dưới đúng người dùng đó xác nhận khóa nạp được trước lần gọi có phí đầu tiên. Đọc mọi cảnh báo trong log của lượt chạy thử.
 
+**Luận điểm gắn với estimand và phép thử của nó (L91)**
+- [ ] Mỗi con số tiêu đề (tóm tắt, mở đầu, trả lời RQ, kết luận) ghi kèm cohort, thiết kế lượt chạy và phép thử; số từ các nhánh khác lượt ghi "mô tả"; phép thử trên tập con không được viết như xác nhận estimand của toàn pool. Mỗi can thiệp có bảng yếu tố (thay đổi, cố định, chưa kiểm). Mỗi khoảng tin cậy ghi nó lấy mẫu lại cái gì (A167).
+
 **File sinh tự động được sinh lại; ngoặc kép chỉ cho nguyên văn (L90)**
 - [ ] Mọi file sinh tự động mà bài hay gói mô tả (manifest, bảng, số) đã được sinh lại và so với bản commit trước khi dựng gói hay PDF. Mọi đoạn trong ngoặc kép của bài, kể cả trong hình, là nguyên văn đã đối chiếu (A166).
 
