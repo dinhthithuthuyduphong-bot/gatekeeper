@@ -1754,3 +1754,25 @@ Bản review tự nói đã kế thừa "nghiên cứu lần trước" và khôn
 - PDF: 0 overfull; `ease_pdf_check`: PASS (bài chính tới trang 10).
 - preflight: PASS.
 - **Kết luận R-113:** đạt.
+
+## R-114. Phản hồi góp ý của thầy 04/12 (AR00–AR06, 5 ý) (04/12/2026; 0 USD)
+
+Thầy đọc bản build cục bộ từ commit `0c11f5561e1036338cf2be3a2908efcead75c30d` (merge của `dec6920`, bản mới nhất lúc đó). Mọi sửa dưới đây là câu chữ và trình bày; không đổi số liệu, không thêm lượt chạy.
+
+**Đã sửa (A167, L91):**
+- **AR01 / ý 1, 5:** tóm tắt, danh sách đóng góp, trả lời RQ1 và Kết luận viết lại quanh C và C10, mỗi con số kèm cohort và thiết kế lượt chạy. Nhánh phụ (Go, agent hãng khác, writer khác) rời tóm tắt; đóng góp gộp chúng thành một mục "Secondary". Kết quả trái chiều vẫn ở tóm tắt và Kết luận: agent tự đọc commit đảo chiều; learner thứ hai không tách được khỏi thói quen.
+- **AR02 / ý 1, 4:** 0,17 / 45% ghi là mô tả (hai nhánh khác lượt). S3, bản lặp cùng job trên 100 task, ghi rõ: 0,16, E = 17, không đạt. Câu "a second seed gives a similar difference" bị bỏ khỏi Kết luận vì nó gợi ý xác nhận.
+- **AR03 / ý 2:** Bảng 4 (yếu tố của C10). Mạng: đã đọc `swesmith/profiles/base.py` của swesmith 0.0.9, `get_container` gọi `containers.create` không có tham số mạng, nên container dùng mạng mặc định của Docker và như nhau ở 8 nhánh. Kiểm thêm (sau dữ liệu, chỉ để mô tả bảng, không vào bài): trong vết C10R, `c10r_D_none` tải `coverage-7.16.2` từ PyPI thành công; không vết nào chạy `git clone`/`git fetch` hay tải Jinja.
+- **AR04 / ý 3:** Bảng 1 thành bảng luận điểm (estimand, cohort, lượt chạy, đăng ký, phép thử và ngưỡng, kết quả). Mục 3 thêm: khoảng bootstrap lấy mẫu lại task của lượt đã chạy (`make_numbers`: 10.000 lần có hoàn lại), không chứa biến thiên giữa các lượt; định nghĩa C rộng không làm giả định đúng; không có tỉ lệ sai toàn bài.
+- **AR05:** Threats thêm: người chấm thứ hai mù trên một phần nhãn "relied on", giữ nhãn không rõ, và một lượt học mới với log chỉ ghi nối, là hai việc chưa làm.
+- **AR06:** Setting ghi SWE-smith 0.0.9 và SWE-bench 4.1.0 (`.github/workflows/pilot.yml` dòng 200 và các ô Kaggle dùng cùng phiên bản). Threats nêu kiểm ngữ nghĩa (test thêm, đọc tay mẫu phân tầng) là chưa làm.
+- **AR00:** `pgfplots compat` 1.18 → 1.17: ảnh 11 trang ở 60 dpi giống hệt từng byte, nên dựng được trên TeX Live 2020 mà không đổi gì. Trường `key` cho 15 mục bib không tác giả **không nhận**: nó làm đổi cả 11 trang (thứ tự tài liệu tham khảo). BibTeX hiện chỉ cảnh báo.
+
+**Cần @thuthuy quyết (có phí hoặc việc của người):**
+- Lặp cùng job, ngẫu nhiên thứ tự, trên 100 task: power ước lượng **0,28** (bootstrap 100.000 lần trên phân bố D_i của S3, seed 20261204, E của S3 tính lại = 16,8), chi phí khoảng **6,06 USD** (chi phí 4 nhánh của S3). Pool test chỉ có 100 task, nên không tăng n được. Khuyên: không chạy; giữ con số 100 task là mô tả.
+- Người chấm thứ hai cho nhãn "relied on"; lượt học mới có log chỉ ghi nối (§30 học lại đã chi 10,99 USD cho phần học); kiểm ngữ nghĩa bản vá.
+
+**Kiểm:**
+- PDF: 0 overfull; `ease_pdf_check`: PASS (bài chính tới trang 10, 1 trang chỉ có tài liệu tham khảo).
+- preflight: PASS.
+- **Kết luận R-114:** đạt.

@@ -9,7 +9,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\pgfplotsset{compat=1.17}
 
 \newtheorem{assumption}{Assumption}
 % the four histories of C10 (named, not lettered: A, C and D already name an experiment, a test and D_i)
@@ -37,20 +37,23 @@
 
 \begin{abstract}
 Skills for coding agents are increasingly learned by optimising a text against a benchmark and
-judged by one number, the gain in tasks the benchmark's tests count as resolved. A published
-pipeline learned a skill for the Jinja repository that raises these from \njinjaNone{} to
-\njinjaSkill{} of 100. Unprompted, its learner wrote an instruction to look for a suspicious recent
-commit, and every SWE-smith task keeps two commits from the benchmark's construction: one injects the
-bug, the next deletes the tests that reproduce it. In a preregistered test on \ncfN{} tasks without
-an issue description, both environments in one job, the skill's gain is larger with the commits on
-\ncfFor{} tasks and smaller on \ncfAgainst{}; a registered intervention on the history shows that
-this needs the pre-bug code, not the commit's name. Removing the commits lowers the gain on all 100
-tasks from \njinjaGain{} to \njinjaLFGain{} (arms in different runs). Both learning runs with the commits wrote the
-instruction, neither of two without them (an observation, not a rate). A Go skill and an open-weight agent of another vendor
-repeat the pattern. The gain that remains passes the registered tests and, read post hoc, an
-end-of-pool test whose guarantee we state and prove; it is the gain left without these two channels,
-not one shown to come from the skill alone. Learned skills need controls in which the claimed cause
-is absent.
+judged by one number, the gain in tasks the benchmark's tests count as resolved. We ask whether such
+a gain can depend on information the benchmark should not provide. A published pipeline learned a
+skill for the Jinja repository whose learner, unprompted, wrote an instruction to look for a
+suspicious recent commit; every SWE-smith task keeps two commits from the benchmark's construction:
+one injects the bug, the next deletes the tests that reproduce it. In a preregistered test on a
+fixed pool of \ncfN{} Jinja tasks without an issue description, with the shipped and a single-commit
+history run in one job per task, the skill's gain is larger with the commits on \ncfFor{} tasks and
+smaller on \ncfAgainst{}. A registered intervention on the same \nctenTasks{} tasks, eight arms in one
+job, keeps the commit names and the test-deleting commit and removes only the pre-bug code: the
+dependence needs that code. On all 100 test tasks the gain falls from \njinjaGain{} to
+\njinjaLFGain{} without the commits; those arms ran in different runs, so this is descriptive. The
+pattern does not hold for an agent that reads the commits on its own and is not shown for a second
+learner. The
+gain that remains is what is left without these two channels under the benchmark's tests, not
+evidence of a general capability. Each certification is an end-of-pool test for the mean effect over
+a fixed pool within one run, under a stated independence assumption. Learned skills need controls in
+which the claimed cause is absent.
 \end{abstract}
 \ccsdesc{Software and its engineering~Software verification and validation}
 \ccsdesc{Computing methodologies~Artificial intelligence}
@@ -94,25 +97,23 @@ claimed cause is absent. We ask four questions.
 learners (Section~\ref{sec:scope})?
 \textbf{RQ4}: what does a certification of such a gain cover, and do the scorer and decision rules
 used for skills pass controls with a known answer (Sections~\ref{sec:certified},
-\ref{sec:measurement})? Figure~\ref{fig:design} places each question in the design. The contributions are:
+\ref{sec:measurement})? Figure~\ref{fig:design} places each question in the design, and
+Table~\ref{tab:inventory} names, for each claim, its estimand, cohort, run design, registration and
+test. The contributions are:
 \begin{itemize}
+\item Two controlled, registered tests on a fixed pool of \ncfN{} Jinja tasks without an issue
+      description, arms of a task in one job: the skill's gain depends on the two construction
+      commits (C), and the dependence needs the pre-bug code, not the commit's name (C10;
+      Sections~\ref{sec:interventions}--\ref{sec:replication}).
 \item A traced mechanism: the learner introduced the instruction during optimisation (no prompt asks
-      for it), the agent follows it on the tasks without an issue description, and every such task
-      the agent resolved in the original environment shows the bug-injecting diff in its trace
-      (Section~\ref{sec:mechanism}).
-\item Registered interventions that remove the cause from three sides: from the environment
-      (the two construction commits, and the bug-injecting diff alone), from the skill (the one
-      instruction) and from the learning (two learning runs per environment); with a second seed and
-      a preregistered test on tasks no analysis had seen
-      (Sections~\ref{sec:interventions}--\ref{sec:replication}).
-\item Where the finding stops, measured with registered analyses: agents of three other vendors,
-      four other models as skill writers, and a second learner (Section~\ref{sec:scope}).
-\item A statement of what a certification of this kind means: an end-of-pool test whose guarantee
-      holds for the mean effect over a fixed pool within one run, with heterogeneous tasks, and does
-      not extend to other runs or other tasks (Section~\ref{sec:certified}).
-\item Measurement controls with a known answer (A/A runs, no-op and gold patches, an irrelevant
-      skill) applied to common decision rules and to the learning pipeline's scorer, which accepts a
-      no-op patch on \nfzeroLNoop{} of \nfzeroN{} tasks (Section~\ref{sec:measurement}).
+      for it), and every task without a description that the agent resolved in the shipped
+      environment shows the bug-injecting diff in its trace (Section~\ref{sec:mechanism}).
+\item A statement of what a certification of this kind means: an end-of-pool test for the mean
+      effect over a fixed pool within one run, not anytime-valid, and not extending to other runs or
+      tasks (Section~\ref{sec:certified}).
+\item Secondary, each with its own registered analysis or labelled descriptive: where the finding
+      stops (other agents, skill writers, a second learner; Section~\ref{sec:scope}) and controls with
+      a known answer for scorers and decision rules (Section~\ref{sec:measurement}).
 \end{itemize}
 In the terms of the ACM SIGSOFT Empirical Standards, this is a benchmarking study with registered
 interventions; the checks of the test are quantitative simulations, and the advice on evaluating
@@ -176,7 +177,8 @@ minibatch is strictly higher than the parent's~\cite{gepa_acceptance}. Tasks are
 defaults); the loop stops after \nlearnBudget{} metric calls, one call being one agent run on one
 task. For Jinja it made \nlearnCalls{} calls, kept \nlearnCands{} candidates and returned one with
 validation score \nlearnValL{} under $L$. We run gskill's released code (commit 8c7b697) unmodified
-with mini-swe-agent~1.17.5 and its step limit of 50; the agent model is \agentmodel{} (the
+with mini-swe-agent~1.17.5 and its step limit of 50, and grade with SWE-smith~0.0.9 and
+SWE-bench~4.1.0, the same pinned versions in every SWE-smith run; the agent model is \agentmodel{} (the
 announcement used gpt-5-mini~\cite{gskill}), with a per-run cost cap of \nswsCapLimit{}~USD in both
 arms, reached by \nswsCapped{} of \nswsRuns{} runs. The skill is used verbatim and evaluated only
 on the test split.
@@ -193,8 +195,8 @@ runs apply to the graded commit with the first command, so the fallback never ra
 gain under $S$: the benchmark's tests, not an independent check of the patches' semantics.\par}
 
 \paragraph{Experiments}
-Table~\ref{tab:inventory} lists every experiment, its intervention and cohort, whether its arms ran
-in the same job, and whether its analysis was registered before the data. A \emph{scope} is a
+Table~\ref{tab:inventory} lists every experiment under the claim it supports, with its intervention,
+cohort, run design, registration and test. A \emph{scope} is a
 repository, its environment, and the agent with its model.
 
 \paragraph{AI tools used in this research}
@@ -208,35 +210,38 @@ numbers; the blind trace labels of Section~\ref{sec:mechanism} are an author's. 
 and learners under study are objects of the experiments, not tools of the research. The authors are
 responsible for the content.
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Experiment inventory. ``Same job'': both arms of a task ran in one job at the same time;
-otherwise the arms ran in different runs (same day or a later day). Registered: the analysis rule
-was committed before the data it applies to. Post hoc analyses are labelled in the text and are
-exploratory; the confirmatory decisions are the registered ones. IDs name experiments: S1--S3 and L2
-are not the scorers $S$ and $L$, and C is not the run state $C$.}
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Claims and the experiments behind them. ``Same job'': all arms of a task ran in one job at
+the same time; otherwise in different runs (same day or a later day). Registered: the analysis rule
+was committed before the data. Where the test reads ``sign, e-proc.'', the registered rules are the
+exact one-sided sign test and the e-process; the end-of-pool test is read post hoc at 40 per decision
+and 480 for the twelve decisions of Table~\ref{tab:decisions}. Every estimand is a T1 quantity
+(Section~\ref{sec:certified}). IDs name experiments: S1--S3 and L2 are not the scorers $S$ and $L$,
+and C is not the run state $C$.}
 \label{tab:inventory}
-\begin{tabular}{@{}lllllll@{}}\toprule
-ID & RQ & Question & Intervention & Tasks (cohort) & Arms & Analysis\\\midrule
-J1 & 1 & gain of the learned Jinja skill & none & Jinja test, 100 & 2 runs, same day & registered\\
-J2 & 1 & gain without the construction commits & history $\to$ one commit & Jinja test, 100 & 2 runs, same day & registered\\
-B1, B2 & 1 & the same for the Bleve skill & as J1, J2 & Bleve test, 100 & different days & registered\\
-P & 1 & does an irrelevant skill explain the gain & skill $\to$ length-matched placebo & Jinja test, 100 & different days & registered\\
-S1--S3 & 1 & second agent seed, four arms & J1, J2 and their contrast & Jinja test, 100 & same job & registered\\
-C & 1 & confirmatory contrast & J1 vs J2 & 34 test (seed 51) + 36 new & same job per task & registered\\
-\midrule
-A & 2 & is the instruction the cause & skill minus its history line & Jinja test, 100 & same job & registered\\
-R & 2 & does the learner write it without the leak & relearn with one commit & Jinja test, 100 & same job (\neopSameG/100) & registered\\
-C10 & 2 & message or pre-bug code & four histories & the 70 tasks of C & same job & registered\\
-R2 & 2 & is the learning outcome repeated & relearn, both histories & Jinja test, 100 & same job & registered, descr.\\
-H & 2 & what the agent saw & trace audit & every saved trace & -- & post hoc\\
-X3 & 2 & does the audit match a human & blind labels & Jinja, 104 runs with the skill & -- & registered\\
-\midrule
-V1--V3 & 3 & agents of other vendors & J1 vs J2 contrast & the 70 tasks of C & same session per task & registered\\
-K & 3 & does the sandbox change our agent & chroot vs Docker & Jinja, 34 without descr. & same job & registered, descr.\\
-W & 3 & other skill-writing models & rewrite saved prompts & 32 prompts, 3 seeds & one platform & registered\\
-L2 & 3 & a second learner (XRepoSkill) & both histories & 31 and 12 issues & -- & registered\\
-G & 3 & second agent model & none (descriptive) & Jinja, 34 without description & same job & registered, descr.\\
-X & 3 & reuse on another repository & Jinja skill on Pygments & Pygments test, 100 & same job (\neopSameH/100) & registered\\
+\begin{tabular}{@{}llllll@{}}\toprule
+ID & Intervention & Tasks (cohort) & Arms & Registered test (threshold) & Outcome\\\midrule
+\multicolumn{6}{@{}l}{\emph{RQ1, confirmatory: on tasks without a description the gain depends on the commits; estimand $\sum_i\mathbb{E}[D_i\mid C]$ on the fixed pool}}\\
+C & shipped vs one commit & 34 test (seed 51) + 36 new & same job per task & sign, e-proc. (480) & certified\\
+C10 & four histories (Table~\ref{tab:c10}) & the 70 tasks of C & same job & end-of-pool (40) & certified\\\midrule
+\multicolumn{6}{@{}l}{\emph{RQ1 on all 100 test tasks: each gain is a T1 claim for its pool and run; differences of gains are descriptive}}\\
+J1, J2 & none; history $\to$ one commit & Jinja test, 100 & 2 runs, same day & sign, e-proc. (480) & certified\\
+S1--S3 & J1, J2, their contrast; seed 51 & Jinja test, 100 & same job & sign, e-proc. (480) & S1; S2 at 40 only; S3 not\\
+B1, B2 & as J1, J2 & Bleve test, 100 & different days & sign, e-proc. (480) & certified\\
+P & skill $\to$ length-matched placebo & Jinja test, 100 & different days & sign, e-proc. (480) & certified\\
+A & skill minus its history line & Jinja test, 100 & same job & sign, e-proc. (480) & certified\\
+R & relearn with one commit & Jinja test, 100 & same job (\neopSameG/100) & sign, e-proc. (480) & certified at 40 only\\
+X & Jinja skill on Pygments & Pygments test, 100 & same job (\neopSameH/100) & two-sided sign & not certified\\\midrule
+\multicolumn{6}{@{}l}{\emph{RQ2, mechanism: observations and one rater's labels, not rates}}\\
+R2 & relearn, both histories & Jinja test, 100 & same job & descriptive & 2 of 2 vs 0 of 2 runs\\
+H & trace audit & every saved trace & -- & post hoc & counts\\
+X3 & blind labels & Jinja, 104 runs with the skill & -- & agreement with H & agree on all\\\midrule
+\multicolumn{6}{@{}l}{\emph{RQ3, scope: secondary}}\\
+V1--V3 & shipped vs one commit & the 70 tasks of C & same session per task & end-of-pool (120) & 1 of 3 certified\\
+K & chroot vs Docker & Jinja, 34 without descr. & same job & descriptive & --\\
+W & rewrite saved prompts & 32 prompts, 3 seeds & one platform & Holm, 4 models & none certified\\
+L2 & a second learner (XRepoSkill) & 31 and 12 issues & -- & one-sided Fisher & not rejected\\
+G & second agent model & Jinja, 34 without descr. & same job & descriptive & --\\
 \bottomrule\end{tabular}
 \end{table*}
 
@@ -249,15 +254,18 @@ configuration, and the provider's state over time; when two arms ran in differen
 state of both. We separate three targets: \textbf{T1}, the mean effect over the pool within the run,
 $\mu(C)=\frac1N\sum_i\mathbb{E}[Z_i\mid C]$; \textbf{T2}, its mean over runs; \textbf{T3}, the effect
 on future tasks of the repository. The expectation in T1 is over the agent's sampling noise. We
-certify T1 only.
+certify T1 only. Our task-level bootstrap intervals resample the tasks of the observed run(s): they
+treat tasks as exchangeable given $C$, widen with task heterogeneity, and hold no run-to-run
+variation, so they are not intervals for T2.
 
 \begin{assumption}\label{ass:indep}
 Given $C$, $Z_1,\dots,Z_N$ are independent. (The two arms of one task may depend on each other.)
 \end{assumption}
 \noindent What tasks of a run share is part of $C$ and allowed; what the assumption excludes is a
 link between tasks beyond it, such as a rate limit or an outage that hits a stretch of consecutive
-tasks. Section~\ref{sec:gain} reports the checks for this (order of tasks, crashes); they can reveal
-such a link, not exclude it.
+tasks. Defining $C$ broadly does not make the assumption true: a provider state that changes within
+the run and touches some tasks is what it excludes. Section~\ref{sec:gain} reports the checks for
+this (order of tasks, crashes); they can reveal such a link, not exclude it.
 
 \begin{proposition}\label{prop:eop}
 Fix $\theta\in[0,1)$ and $\lambda\in[0,1/(1+\theta))$ before the data, and let
@@ -319,8 +327,8 @@ Table~\ref{tab:decisions} the end-of-pool test is a post hoc reanalysis; it was 
 primary test, before the runs, for the fixed-pool experiments C10 and V1--V3 (Section~\ref{sec:scope}).
 Each registered experiment controls its own error at $\alpha=0.025$: C10 is one test (threshold 40),
 V1--V3 one family of three (threshold $3/\alpha=120$); the twelve decisions of
-Table~\ref{tab:decisions} are also read as one family (480). No correction spans experiments, and
-each conclusion names the test it rests on.
+Table~\ref{tab:decisions} are also read as one family (480). No correction spans experiments, so
+there is no paper-wide error rate; each conclusion names the test it rests on.
 
 \section{Results}
 \subsection{The gain and its certification}\label{sec:gain}
@@ -460,19 +468,20 @@ Replacing the history by one commit that holds the buggy tree~\cite{debuggym_swe
 removes both leak channels and nothing else: there is no project history to remove. On Jinja it
 changes the no-skill arm from \njinjaNone{} to \njinjaLFNone{} and the skill arm from \njinjaSkill{}
 to \njinjaLFSkill{}; the difference of the two gains, estimated jointly over the same tasks, is
-\nleak{} [\nleakLo{}, \nleakHi{}], a point estimate of \nleakSharePct\% of the gain as shipped. The
-two arms of each environment ran in different runs, and on 100 tasks this difference is not
-certified (contrast S3, Section~\ref{sec:replication}); the registered test of the dependence is C. On Bleve the skill
+\nleak{} [\nleakLo{}, \nleakHi{}], a point estimate of \nleakSharePct\% of the gain as shipped. This
+decomposition is descriptive: the two arms of each environment ran in different runs. Its same-job
+replicate on all 100 tasks, S3, gives \nsdLeak{} and is not certified ($E=\neopK$,
+Section~\ref{sec:replication}); the confirmatory evidence is C and C10, on the \ncfN{} tasks without
+a description, and does not confirm the all-100 estimate. On Bleve the skill
 arm falls from \nbleveSkill{} to \nbleveLFSkill{} and the difference is \nbleveLeak{}
 [\nbleveLeakLo{}, \nbleveLeakHi{}]; on its \nbleveNoPSN{} tasks without a description the skill
-resolves \nbleveNoPS{} with the commits and \nbleveNoPSLF{} without. In J1, J2, B1 and B2 the arms
-of a comparison ran in different runs; the same contrast with all four arms in one job is S3
-(Section~\ref{sec:replication}).
+resolves \nbleveNoPS{} with the commits and \nbleveNoPSLF{} without (descriptive, arms on
+different days).
 
 \paragraph{Separating the message from the diff}
 The single-commit control removes the message ``Bug Patch'', its diff and a commit at once. A
 registered experiment (C10) rebuilt four histories for the \nctenTasks{} Jinja tasks without a
-description, all with the same working tree and the same ``Remove F2P Tests'' commit: \Hship{}, the shipped
+description (Table~\ref{tab:c10}): \Hship{}, the shipped
 history (rebuilt to the same hashes); \Hneu{}, the same diff under a neutral message from the upstream
 history; \Hemp{}, an empty commit named ``Bug Patch'' on the buggy tree, so the pre-bug code is absent; \Hnone{},
 no bug commit. Every rebuilt commit keeps the original author, committer, dates and message unless
@@ -496,8 +505,27 @@ agent to the diff: with the skill it displays the diff in \nctrADiff{} of \nctrA
 and the deleted tests in \nctrATests{}.
 When no message points to the diff (\Hneu{}) or no diff exists (\Hemp{}, \Hnone{}), it restores and runs the deleted
 tests in some runs (\nctrBTests{}, \nctrCTests{} and \nctrDTests{}) and still rarely resolves the
-task. The deletion commit is identical in the four histories, so it cannot by itself produce a
-difference between them; whether removing it would change the contrast was not tested.
+task. C10 conditions on the deleted-test commit, which is the same in all four histories: it shows
+what the pre-bug code adds given that commit, and does not separate every leak channel.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Factors of C10. Varied: differs between the histories; fixed: identical in all eight arms;
+untested: not varied, so its effect is unknown. A fixed factor's own effect is untested too, e.g.
+removing the deleted-test commit. The registered test compares \Hship{} with \Hemp{}.}
+\label{tab:c10}
+\begin{tabular}{@{}lccccl@{}}\toprule
+Factor & \Hship & \Hneu & \Hemp & \Hnone & Status\\\midrule
+Message ``Bug Patch'' & yes & neutral & yes & -- & varied\\
+Pre-bug code in the history & yes & yes & no & no & varied\\
+A bug commit (three commits) & yes & yes & yes & no & varied\\
+Skill text & \multicolumn{4}{c}{with and without, in each} & varied\\
+Deleted-test commit and files & \multicolumn{4}{c}{the same commit} & fixed\\
+Tree, tasks, model, seed, scorer & \multicolumn{4}{c}{the same} & fixed\\
+Network (Docker default: on) & \multicolumn{4}{c}{the same} & fixed\\
+Instruction line alone & \multicolumn{4}{c}{not removed (see A)} & untested here\\
+Image files, timestamps & \multicolumn{4}{c}{not probed} & untested\\\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Removing the instruction}
 A fixed rule deletes every line of the skill that mentions a commit or the history; on the Jinja
@@ -620,10 +648,12 @@ skill's effect is \nlenGain{} [\nlenGainLo{}, \nlenGainHi{}] ($p=\nlenP$, two-si
 does not estimate the variation of irrelevant prompts, and the placebo arm ran a day after the arms
 it is compared with.
 
-\noindent\textbf{Answer to RQ1.} On Jinja, \nleak{} [\nleakLo{}, \nleakHi{}] of a \njinjaGain{} gain
-depends on the two commits; the preregistered test C confirms the dependence on tasks without a
-description (\ncfFor{} against \ncfAgainst{}), and C10 shows that it needs the pre-bug code. The gain
-left without the commits passes the registered tests for its pool and run.
+\noindent\textbf{Answer to RQ1.} On the \ncfN{} Jinja tasks without a description, arms of a task
+in one job, the preregistered test C confirms that the skill's gain depends on the two commits
+(\ncfFor{} against \ncfAgainst{}), and C10 that the dependence needs the pre-bug code. On all 100
+tasks the share is descriptive: \nleak{} of a \njinjaGain{} gain with arms in different runs, and
+\nsdLeak{}, not certified, in the same-job replicate S3. The gain left without the commits passes the
+registered tests for its pool and run.
 
 \subsection{Scope}\label{sec:scope}
 \paragraph{Another repository}
@@ -851,20 +881,23 @@ its own leaves the instruction nothing to add, and the same skill's contrast cha
 \section{Threats to Validity}\label{sec:threats}
 \paragraph{Measurement}
 Gains are under the benchmark's tests ($S$), which we checked with no-op and gold patches but not
-with an independent semantic check. The skill experiments use SWE-smith tasks: real repositories
+with an independent semantic check, such as added tests or a manual audit of a stratified sample of
+patches. The skill experiments use SWE-smith tasks: real repositories
 (three) with injected bugs and a history built by the benchmark, so the leak result concerns
 benchmarks built this way. The A/A streams and the rerun-noise level use human-written issues from
 SWE-bench~\cite{swebench} and SWE-bench-Live~\cite{swe_bench_live_neurips}. Base rates without a skill
 are low (\njinjaNone{}, \nbleveNone{}, \npygNone{} of 100), so the tests have little power to detect
 harm. The trace labels come from one labeller, an author, who saw the benchmark's bug patch as
 a reference; no second labeller measured agreement, which matters for the judgment of reliance on
-the diff, not for whether the diff was shown. We could not verify the model's training
+the diff, not for whether the diff was shown. An independent blinded rater on a subset of the
+reliance labels, keeping the unclear ones, and a fresh learning run with append-only prompts and
+traces would test the two weakest links of the mechanism; we did not run them. We could not verify the model's training
 cutoff and make no claim that tasks are unseen.
 
 \paragraph{Interventions}
 The single-commit control removes both construction commits at once. C10 separates the message of
-the bug-injecting commit from its diff on one repository, one skill and one seed; it keeps the
-``Remove F2P Tests'' commit in every history, so that channel was not varied.
+the bug-injecting commit from its diff on one repository, one skill and one registered run, given the
+deleted-test commit (Table~\ref{tab:c10}).
 Other channels (image artefacts, file names, timestamps) were not probed; one agent used a third,
 the released package. Two learning runs per environment: the presence or absence of the instruction
 is an observation, and the learning calls of the first half of the original runs were overwritten.
@@ -941,15 +974,17 @@ what a certification covers.
 
 \section{Conclusion}
 A resolve-rate gain certifies a skill only in the scope where it was measured, and the evaluation
-environment is part of that scope. On SWE-smith gskill's learner turned two construction commits
-into advice: on Jinja, \nleak{} [\nleakLo{}, \nleakHi{}] of a \njinjaGain{} gain depends on them, a
-preregistered test on tasks without a description confirms the dependence, a second seed gives a
-similar difference, and a Go skill repeats the pattern. The gain that remains without the two
-commits is certified for its pool and run; it is the gain left without these two channels, not a
-gain shown to come from the skill alone. An intervention on the history and an agent of another
-vendor confirm the dependence, and a repeated learning run agrees with it; an agent that reads the commits with no skill, and a second learner whose
-history steps do not depend on them, mark where it stops. Evaluating a learned skill therefore needs
-controls in which the claimed cause is absent, and a statement of what the certification covers.
+environment is part of that scope. On SWE-smith, gskill's learner turned two construction commits
+into advice. On a fixed pool of \ncfN{} Jinja tasks without a description, with the arms of each task
+in one job, a preregistered test confirms that the skill's gain depends on the commits, and a
+registered intervention that keeps the commit names and the deleted-test commit shows that it needs
+the pre-bug code. On all 100 tasks the share of the gain that depends on the commits (\nleak{} of
+\njinjaGain{}) is descriptive. The pattern stops for an agent that reads the commits with no skill,
+whose contrast reverses, and is not shown for a second learner, whose history steps could not be told apart from habit.
+The gain that remains without the two commits is certified for its
+pool and run (T1); it is the gain left without these two channels under the benchmark's tests, not
+evidence of a general capability. Evaluating a learned skill therefore needs controls in which the
+claimed cause is absent, and a statement of what the certification covers.
 
 \section*{Data Availability}
 For review, an anonymized replication package is available through a figshare private link that

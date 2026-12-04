@@ -743,3 +743,15 @@ Mỗi lỗi ở `docs/audit_pilot.md` (A1–A35) được nhóm theo **nguyên n
   - Mọi file sinh tự động mà bài hay gói mô tả phải có một chốt kiểm "sinh lại có giống bản đã commit không" ở bước dựng (gói, bài) hoặc trong preflight.
   - Bộ lọc chọn file kiểm cấu trúc của từng phần tử, không chỉ tên khóa.
   - Trong bài, ngoặc kép chỉ dùng cho nguyên văn đã đối chiếu với bản gốc; câu tóm tắt không đặt trong ngoặc kép, kể cả ở hình.
+
+## L91. Phép thử xác nhận trên một tập con không xác nhận estimand của toàn bộ pool; mỗi con số tiêu đề kèm cohort, thiết kế lượt chạy và phép thử (A167)
+- **Nguyên nhân gốc:**
+  - Tôi viết Kết luận theo mạch chuyện (con số lớn trước, rồi "được xác nhận"), không theo từng luận điểm và bằng chứng của nó. Hai estimand khác nhau (chênh lệch mức tăng trên 100 task, hai lượt chạy; và tổng E[D_i | C] trên 70 task không mô tả, cùng job) đứng cạnh nhau như một.
+  - Bảng thí nghiệm liệt kê theo mã thí nghiệm, không theo luận điểm, nên không có chỗ nào buộc phải ghi estimand và họ phép thử.
+  - Can thiệp C10 được mô tả bằng văn; yếu tố giữ cố định (commit xóa test, mạng) nằm rải rác hoặc không được nhắc.
+- **Phòng ngừa:**
+  - Mỗi luận điểm trong tóm tắt, mở đầu và kết luận ghi kèm cohort, thiết kế lượt chạy (cùng job hay khác lượt) và phép thử mà nó dựa vào; số từ các nhánh khác lượt luôn ghi "mô tả".
+  - Bài có một bảng luận điểm: luận điểm, estimand, cohort, lượt chạy, đăng ký, phép thử (ngưỡng), kết quả.
+  - Mỗi can thiệp có bảng yếu tố: thay đổi, cố định, chưa kiểm; kể cả mạng và môi trường chạy.
+  - Mỗi khoảng tin cậy ghi rõ nó lấy mẫu lại cái gì và không chứa nguồn biến thiên nào.
+
