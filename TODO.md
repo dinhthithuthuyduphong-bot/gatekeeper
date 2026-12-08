@@ -13,7 +13,7 @@ Ký hiệu người làm: 🤖 = làm được ngay trong repo + GitHub Actions 
 
 ---
 
-## ★ Tình hình hiện tại (cập nhật 04/12/2026)
+## ★ Tình hình hiện tại (cập nhật 08/12/2026)
 
 > **Mục này là điểm vào cho mọi phiên mới.** Hook khởi động phiên in ngày cập nhật của mục này. Mỗi khi một việc dưới đây đổi trạng thái, sửa mục này trong cùng commit, và chép sang nhánh kia (`main` ↔ `claude/gatekeeper-13-research-nxytoh`). Chi tiết từng việc nằm ở file được dẫn; mục này chỉ tóm tắt.
 
@@ -22,7 +22,7 @@ Ký hiệu người làm: 🤖 = làm được ngay trong repo + GitHub Actions 
 ### Trạng thái 04/12/2026: đã sửa theo góp ý của thầy (R-114)
 
 - **Góp ý của thầy 04/12** (bản build từ `0c11f556`): AR01–AR06 đã sửa bằng câu chữ, 0 USD (R-114, A167, L91). Bảng phản hồi từng ý gửi @thuthuy (file Word). Bản mới: commit ghi trong bảng phản hồi.
-- **Chờ @thuthuy quyết (có phí hoặc việc của người):** lặp cùng job trên 100 task (power khoảng 0,28, khoảng 6,06 USD; khuyên không chạy); người chấm thứ hai cho nhãn "relied on"; lượt học mới với log chỉ ghi nối; kiểm ngữ nghĩa bản vá. Hai câu hỏi cũ (câu "an author reviewed…"; báo lỗi `verify_with_patch`) vẫn chờ.
+- **Chờ @thuthuy quyết (có phí hoặc việc của người):** lặp cùng job trên 100 task (power khoảng 0,28, khoảng 6,06 USD; khuyên không chạy); người chấm thứ hai cho nhãn "relied on"; lượt học mới với log chỉ ghi nối; kiểm ngữ nghĩa bản vá. Câu "an author reviewed…" đã sửa theo xác nhận của @thuthuy (R-115, 08/12). Chưa có người chấm thứ hai. Còn chờ: báo lỗi `verify_with_patch`.
 
 ### Trạng thái 26/11/2026: bản gửi thầy review đã chốt
 
