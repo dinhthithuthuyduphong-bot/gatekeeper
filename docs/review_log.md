@@ -1776,3 +1776,10 @@ Thầy đọc bản build cục bộ từ commit `0c11f5561e1036338cf2be3a2908ef
 - PDF: 0 overfull; `ease_pdf_check`: PASS (bài chính tới trang 10, 1 trang chỉ có tài liệu tham khảo).
 - preflight: PASS.
 - **Kết luận R-114:** đạt.
+
+## R-115. Câu khai báo AI theo xác nhận của @thuthuy (08/12/2026; 0 USD)
+
+@thuthuy 08/12: "có tự đọc mã nhưng k chắc về cái mình chọn"; chưa có người chấm thứ hai.
+- Câu cũ "an author reviewed the registrations, the code and the generated numbers" nói rộng hơn việc đã làm (không có bản ghi tác giả tự kiểm từng con số). Câu mới chỉ nói điều có bằng chứng: tác giả duyệt từng bản đăng ký và ngân sách (CLAUDE.md, các câu duyệt có ngày) và đọc mã (@thuthuy xác nhận); mã còn được kiểm theo danh sách review và test tự động; con số được kiểm bằng việc sinh lại trong gói tái lập (R-112).
+- Người chấm thứ hai: chưa có; bài giữ ghi chú giới hạn ở Threats (R-114).
+- **Kiểm:** PDF 0 overfull, `ease_pdf_check` PASS (bài chính tới trang 10); preflight chạy ở pre-commit.
