@@ -1795,3 +1795,4 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
 - **Kiểm PDF:** XeLaTeX 0 lỗi, 0 overfull; 20 trang (19 trang đánh số, tăng 2 so với bản trước, do Bảng 2 mới và Hình 1 hai nhánh); 0 chữ "tôi"; 0 chữ yes/no; không chỗ chuyển trang nào cắt đoạn văn bởi bảng hoặc hình.
 - **Còn mở cho paper EASE:** câu về bootstrap (dòng 258) và các câu về kết quả âm nên rà theo L92 ở vòng sửa sau; chưa sửa trong lần này.
 - A168, L92.
+- **Sửa thêm 13/12:** §6.3 ghi kho mã là "riêng tư". Thực tế kho đang công khai: `gh api repos/...` trả `visibility: public`, và @thuthuy xác nhận "tôi không để private github". Đã đổi thành link công khai; cập nhật mã băm trong `report_tt2/MANIFEST.sha256`.
