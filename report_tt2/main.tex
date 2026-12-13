@@ -664,14 +664,17 @@ commit (Fisher một phía, $p=\nwsP$). Giả thuyết không chưa bị bác b�
 các bước đọc lịch sử của công cụ này với thói quen thông thường, chứ chưa phải bằng chứng rằng nó không khai
 thác rò rỉ.
 
-\textbf{Trả lời RQ3.} Các kết quả mở rộng thuộc bốn loại khác nhau và không được gộp thành một kết luận
+\textbf{Trả lời RQ3.} Các kết quả mở rộng thuộc năm loại khác nhau và không được gộp thành một kết luận
 ``không lặp lại''. (i) \emph{Có bằng chứng xác nhận:} \ossmodel{} qua ngưỡng họ 120; trên Bleve chỉ có số liệu
 mô tả cùng chiều. (ii) \emph{Ngược chiều:} \haikumodel{} tự đọc commit nên chỉ dẫn không thêm được gì, $D$
-trung bình dương; \flashmodel{} cũng tự mở diff khi không có skill (mô tả). (iii) \emph{Cùng chiều nhưng chưa
+trung bình dương. (iii) \emph{Cùng chiều nhưng chưa
 đạt ngưỡng:} \nanomodel{} ($E=\nvendNanoE{}<120$). (iv) \emph{Chưa có bằng chứng trong thiết kế đã thử:}
 chưa có bằng chứng skill chuyển giao sang Pygments ($p=\npygP$), các model viết skill khác chưa đạt mức Holm, và công
-cụ học thứ hai chưa phân biệt được với thói quen. Các trường hợp (iii) và (iv) là chưa có bằng chứng xác
-nhận, không phải bằng chứng rằng hiện tượng không xảy ra.
+cụ học thứ hai chưa phân biệt được với thói quen. (v) \emph{Agent tự khai thác lịch sử khi không có skill
+(chỉ mô tả):} \flashmodel{} mở diff chèn lỗi ở \nhiFlNoneDiff{} trên \nflN{} lượt không có skill; số bài giải được
+vẫn cùng chiều với skill (\nflSkill{} so với \nflNone{} trên \nflN{}), không phải ngược chiều, nhưng thí nghiệm này
+không có phép thử nào. Các trường hợp (iii) và (iv) là chưa có bằng chứng xác nhận, không phải bằng chứng rằng
+hiện tượng không xảy ra.
 
 \subsection{Kiểm tra các công cụ đo}\label{sec:measurement}
 \textbf{Hàm chấm của gskill.} Ở commit 8c7b697, hàm chấm coi bản sửa là đạt bất cứ khi nào output của test
@@ -729,10 +732,18 @@ Mọi con số trong báo cáo là macro của file \texttt{numbers.tex}, sinh t
 \texttt{scripts/make\_numbers.py}; không con số nào được gõ tay, trừ phép suy ra cho C10 ở
 Mục~\ref{sec:interventions}. Phiên bản dùng cho báo cáo này:
 \begin{itemize}
-\item Kho mã của nghiên cứu, công khai tại \url{https://github.com/dinhthithuthuyduphong-bot/gatekeeper}, nhánh \texttt{main}, commit
-\texttt{84267acfd476bfbb3dddaf673e7c8c5937ffb05c}. Kết quả và vết chạy của các thí nghiệm đầu ở nhánh
-\texttt{trial} (\texttt{97cd0a5c9d69}); danh sách bài SWE-smith ở nhánh \texttt{data-snapshots}
-(\texttt{718202966d9c}); dữ liệu gốc của mọi lượt chạy ở nhánh \texttt{raw-archive} (\texttt{5c33ec394026}).
+\item Kho mã của nghiên cứu, công khai tại \url{https://github.com/dinhthithuthuyduphong-bot/gatekeeper}.
+Bốn nhánh và commit (SHA-1 đầy đủ):
+\begin{itemize}
+\item \texttt{main} (mã và kết quả):\\
+\texttt{84267acfd476bfbb3dddaf673e7c8c5937ffb05c}
+\item \texttt{trial} (kết quả, vết chạy của các thí nghiệm đầu):\\
+\texttt{97cd0a5c9d69b45b95a978dc872ad91ac6f90e91}
+\item \texttt{data-snapshots} (danh sách bài SWE-smith):\\
+\texttt{718202966d9c167e9e4ed4a4b0fd8a52ee5c048a}
+\item \texttt{raw-archive} (dữ liệu gốc của mọi lượt chạy):\\
+\texttt{5c33ec3963e37ee991936f7b90d17647f4a4af50}
+\end{itemize}
 \item Môi trường: Python~3.10 trở lên (đã chạy lại với 3.13), NumPy \nsimNumpy{}, SWE-smith 0.0.9, SWE-bench
 4.1.0, mini-swe-agent 1.17.5, gskill commit 8c7b697.
 \item Lệnh sinh lại, chạy ở thư mục gốc của kho mã:\\
@@ -749,7 +760,7 @@ thư mục \texttt{report\_tt2/} của kho mã.
 
 \textbf{Artifact đúng phiên bản.} Mỗi commit nêu trên tải được thành một file zip độc lập tại
 \url{https://github.com/dinhthithuthuyduphong-bot/gatekeeper/archive/<commit>.zip}. Ngày 13/12/2026, từ
-ba file zip của các commit \texttt{84267acf} (\texttt{main}), \texttt{97cd0a5c} (\texttt{trial}) và \texttt{71820296} (\texttt{data-snapshots}), giải nén vào một thư mục không
+ba file zip của các commit \texttt{main}, \texttt{trial} và \texttt{data-snapshots} nêu trên, giải nén vào một thư mục không
 có lịch sử git, \texttt{make\_numbers.py} sinh lại \texttt{numbers.tex} giống hệt từng byte, và
 \texttt{numbers.tex} của báo cáo cũng giống hệt. Gói ẩn danh trên figshare dùng cho việc nộp bài được dựng từ
 một commit cũ hơn và chưa được dựng lại cho phiên bản này; nó không phải artifact của báo cáo.
@@ -815,7 +826,7 @@ lại từ quá trình dựng benchmark thành lời khuyên cho agent. Trên \n
 trong cùng một lần chạy, e-process đăng ký trước của C bác bỏ giả thuyết không theo từng bài và phép đọc cuối pool bổ sung cho cùng
 chiều trên trung bình pool: mức cải thiện phụ thuộc vào hai commit này, và thí
 nghiệm C10 cho thấy thứ được khai thác là đoạn mã trước khi có lỗi. Con số trên toàn bộ 100 bài (\nleak{}
-trên \njinjaGain{}) chỉ mang tính mô tả. Với agent tự đọc lịch sử, chỉ dẫn không thêm được gì và hiệu ứng ngược chiều;
+trên \njinjaGain{}) chỉ mang tính mô tả. Với \haikumodel{}, một agent tự đọc commit, chỉ dẫn không thêm được gì và hiệu ứng ngược chiều;
 với công cụ học thứ hai và các model viết skill khác, thiết kế đã thử chưa cho bằng chứng xác nhận. Phần cải thiện còn lại sau khi bỏ hai commit vẫn qua kiểm định cho tập bài và lần chạy
 của nó. Bài học rút ra là khi đánh giá một skill học tự động, cần có phép đối chứng loại bỏ nguyên nhân nghi
 ngờ và cần nói rõ kiểm định đang bảo đảm cho điều gì.

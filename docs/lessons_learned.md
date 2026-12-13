@@ -770,3 +770,7 @@ Mỗi lỗi ở `docs/audit_pilot.md` (A1–A35) được nhóm theo **nguyên n
 ## L93. Khi viết lại một văn bản đã chặt sang dạng khác (báo cáo, tóm tắt), mỗi con số kiểm định phải mang theo phép thử và giả thuyết không của nó (A169)
 - **Nguyên nhân gốc:** tôi viết lại paper thành báo cáo tiếng Việt theo đoạn văn, không theo từng cặp (con số, phép thử). Câu phân biệt e-process tuần tự với phép cuối pool trong paper bị lược, và E cuối pool được gán cho phép đăng ký của C.
 - **Phòng ngừa:** trước khi gửi một bản viết lại, lập danh sách mọi con số kiểm định (E, p, bài vượt ngưỡng). Với mỗi con số, ghi phép thử, giả thuyết không, đăng ký trước hay bổ sung, rồi đối chiếu với câu tương ứng trong bản gốc.
+
+## L94. Mã định danh và phân loại kết quả phải lấy từ máy hoặc từ số đo, không gõ lại; kiểm tra áp cho mọi văn bản gửi đi, kể cả thư trả lời (A170)
+- **Nguyên nhân gốc:** tiền tố commit raw-archive được gõ lại từ trí nhớ thay vì dán từ `git rev-parse`. Phân loại "ngược chiều" được viết theo nhóm (các model đã tự khai thác lịch sử) mà không xét dấu của từng hiệu ứng. Kiểm tra L93 chỉ chạy trên báo cáo, không chạy trên bảng trả lời đi kèm.
+- **Phòng ngừa:** mọi mã băm trong văn bản lấy trực tiếp từ lệnh git và được preflight [report hashes] đối chiếu. Một kết quả chỉ được xếp "ngược chiều" khi dấu của hiệu ứng đo được ngược với giả thuyết; ghi kèm hai tỉ lệ. Mọi kiểm tra cho báo cáo cũng chạy trên bảng trả lời và thư gửi kèm.

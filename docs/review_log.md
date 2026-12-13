@@ -1800,3 +1800,9 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
   - (1) Báo cáo trộn e-process tuần tự với Mệnh đề 1 (A169, L93). Em đã sửa theo `docs/method_end_of_pool.md` §7 và §35 của bản đăng ký: phép đăng ký của C là e-process tuần tự, cho giả thuyết không theo từng bài, vượt ngưỡng ở bài 36 với p = 4,2·10⁻⁴; E = 3,1×10³ là phép đọc cuối pool, bổ sung.
   - (2) Artifact đúng phiên bản. Đã tải zip GitHub của `84267acf` (main), `97cd0a5c` (trial) và `71820296` (data-snapshots), giải nén vào thư mục không có git, chạy `PYTHONPATH=src:. python scripts/make_numbers.py`. Kết quả: `paper/numbers.tex` giống hệt (SHA-256 `3c6c644e…`), và `numbers.tex` của báo cáo cũng giống hệt. Mã băm của zip không được ghi, vì GitHub sinh zip lúc tải nên không bảo đảm ổn định. Gói figshare vẫn là bản cũ, và báo cáo nói vậy.
   - PDF: 21 trang (20 trang đánh số), 0 dòng tràn lề, không trang nào cắt đoạn văn bởi bảng hay hình.
+- **Phản biện lần hai 13/12 (bạn đọc), ba điểm (A170, L94):**
+  - (1) Bảng trả lời: câu "chỉ C, C10, V1–V3 ghi 'chứng nhận'" đổi theo câu người phản biện đề xuất. C dùng e-process tuần tự và bác bỏ ở bài 36; phép cuối pool của C là bổ sung; "chứng nhận" chỉ cho phép cuối pool đăng ký trước ở C10 và V1–V3.
+  - (2) §6.3 và bảng trả lời ghi SHA đầy đủ: main `84267acfd476bfbb3dddaf673e7c8c5937ffb05c`, trial `97cd0a5c9d69b45b95a978dc872ad91ac6f90e91`, data-snapshots `718202966d9c167e9e4ed4a4b0fd8a52ee5c048a`, raw-archive `5c33ec3963e37ee991936f7b90d17647f4a4af50`. Bản trước ghi sai tiền tố raw-archive (`5c33ec394026`). Mọi mã băm trong PDF đã đối chiếu với git; preflight thêm [report hashes].
+  - (3) RQ3: Flash tách khỏi nhóm ngược chiều thành loại (v), mô tả (34/34 so với 31/34, cùng chiều; mở diff ở 33/34 lượt không skill). §8.1 chỉ nêu Haiku.
+  - PDF: 21 trang (20 trang đánh số), 0 dòng tràn lề, không trang nào cắt đoạn văn bởi bảng hay hình.
+
