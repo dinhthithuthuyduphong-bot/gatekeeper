@@ -170,6 +170,9 @@ Mỗi mục lấy từ một lỗi đã xảy ra (số trong ngoặc là mã l�
 **Bản viết lại giữ phép thử của từng con số (L93)**
 - [ ] Mỗi E, p, bài vượt ngưỡng trong bản viết lại ghi kèm phép thử, giả thuyết không (theo từng bài hay trung bình pool) và trạng thái đăng ký; đã đối chiếu với bản gốc (A169).
 
+**Mã băm, chiều của kết quả, văn bản gửi kèm (L94)**
+- [ ] Mã băm trong văn bản được dán từ lệnh git, và preflight [report hashes] không báo lỗi hay UNVERIFIED. Mỗi kết quả gọi là "ngược chiều" ghi kèm hai tỉ lệ cho thấy dấu ngược. Thư và bảng trả lời đi kèm qua cùng danh sách kiểm như báo cáo (A170).
+
 **Câu tuyệt đối khớp với từng mục; kết quả âm; khoảng bootstrap (L92)**
 - [ ] Mỗi câu "mọi/tất cả/không" về quy trình đã đối chiếu với bản đăng ký và nêu ngoại lệ (ví dụ phân tích bổ sung sau dữ liệu). Kết quả không đạt ngưỡng viết "chưa có bằng chứng xác nhận", tách khỏi kết quả ngược chiều. Khoảng bootstrap theo task gọi là khoảng mô tả, không là khoảng tin cậy cho T1. Macro chuyển ngôn ngữ đi qua script có quy tắc cho cả chữ (A168).
 

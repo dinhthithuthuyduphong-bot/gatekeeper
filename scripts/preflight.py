@@ -12,6 +12,7 @@ Checks (each comes from a past error, see docs/lessons_learned.md):
             carries the removed per-batch admission fields (theta/alpha)                (A29, A42)
   terms     no vague evaluative wording without a number in paper-bound documents      (R6)
   secrets   no tracked or staged file contains a private key                            (security)
+  report hashes  commit hashes in report_tt2/main.tex agree with each other and exist  (A170)
   lint/test ruff check, ruff format --check, pytest (skipped with --ci: separate CI steps)
 Exit code 1 if any check fails; UNVERIFIED sources are reported, not failures (they are tracked
 in docs/research_rules.md section 5)."""
@@ -213,6 +214,42 @@ def check_bib_duplicates(
     return bad
 
 
+HEX = re.compile(r"\b[0-9a-f]{7,40}\b")
+
+
+def check_report_hashes(tex: Path = Path("report_tt2/main.tex")) -> tuple[list[str], list[str]]:
+    """A170: a commit prefix in the report disagreed with the full SHA it abbreviates
+    (5c33ec394026 vs 5c33ec3963e3...). Offline part: every hex token that shares its first
+    7 characters with a full 40-character SHA in the same file must be a prefix of it.
+    Online part: every full SHA must name a commit of this repository; when the object is
+    absent (shallow CI clone, branch not fetched) it is reported as UNVERIFIED, not failed."""
+    if not tex.exists():
+        return [], []
+    body = tex.read_text()
+    full = set(re.findall(r"\b[0-9a-f]{40}\b", body))
+    bad, unverified = [], []
+    for tok in sorted(set(HEX.findall(body)) - full):
+        for sha in full:
+            if tok[:7] == sha[:7] and not sha.startswith(tok):
+                bad.append(f"{tex}: {tok} shares a prefix with {sha} but differs (A170)")
+    # short forms of 8+ characters are commits of this repository too (registry table, text),
+    # except file digests, which the report always labels SHA-256 on the same line
+    short = {
+        t
+        for line in body.splitlines()
+        if "SHA-256" not in line and "SHA256" not in line
+        for t in re.findall(r"\b[0-9a-f]{8,39}\b", line)
+        if re.search("[a-f]", t) and re.search("[0-9]", t)
+    }
+    for sha in sorted(full | short):
+        r = subprocess.run(
+            ["git", "cat-file", "-e", f"{sha}^{{commit}}"], capture_output=True, check=False
+        )
+        if r.returncode != 0:
+            unverified.append(f"{tex}: commit {sha} not present locally")
+    return bad, unverified
+
+
 # EASE 2027 rules machine-checkable on the source (docs/ease_writing_rules.md, R-98)
 EASE_CLASS = r"\documentclass[sigconf,review,anonymous]{acmart}"
 EASE_CONF = (
@@ -307,6 +344,11 @@ def main() -> int:
     ea = check_ease()
     print(f"[ease] {'ok' if not ea else 'FAIL'}")
     failures += ea
+    rh, rh_unverified = check_report_hashes()
+    print(f"[report hashes] {'ok' if not rh else 'FAIL'}; {len(rh_unverified)} UNVERIFIED")
+    for u in rh_unverified:
+        print(f"    - {u}")
+    failures += rh
     s = check_secrets()
     print(f"[secrets] {'ok' if not s else 'FAIL'}")
     failures += s
