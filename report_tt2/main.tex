@@ -1,0 +1,812 @@
+% !TeX program = xelatex
+% Internship 2 report (Vietnamese). Every number is a macro of numbers.tex, generated from the raw runs.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+
+% ---- Thông tin cần điền trước khi nộp ----
+\newcommand{\MonHoc}{Thực tập 2}
+\newcommand{\MaMonHoc}{CO5109}
+\newcommand{\HocKy}{HK 261}
+\newcommand{\GVHD}{TS. Lê Xuân Bách}
+\newcommand{\SinhVien}{Đinh Thị Thu Thủy}
+\newcommand{\MSHV}{2570508}
+% -------------------------------------------
+
+\IfFontExistsTF{TeX Gyre Termes}
+  {\newcommand{\ReportFont}{TeX Gyre Termes}}
+  {\IfFontExistsTF{Times New Roman}
+     {\newcommand{\ReportFont}{Times New Roman}}
+     {\newcommand{\ReportFont}{Latin Modern Roman}}}
+\NewCommandCopy{\OriginalSetSansFont}{\setsansfont}
+\RenewDocumentCommand{\setsansfont}{O{} m O{}}{\OriginalSetSansFont{\ReportFont}}
+\usepackage{hcmut-bigdata}
+\RenewCommandCopy{\setsansfont}{\OriginalSetSansFont}
+\setmainfont{\ReportFont}
+\setsansfont{\ReportFont}
+\fancyhead[R]{\footnotesize \HocKy\\2026--2027}
+
+\usepackage{amsthm,tikz,multirow,float,needspace,array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\theoremstyle{plain}
+\newtheorem{assumption}{Giả định}
+\newtheorem{proposition}{Mệnh đề}
+\renewcommand{\proofname}{Chứng minh}
+
+\newcommand{\Hship}{\ensuremath{H_{\mathrm{ship}}}}
+\newcommand{\Hneu}{\ensuremath{H_{\mathrm{neutral}}}}
+\newcommand{\Hemp}{\ensuremath{H_{\mathrm{empty}}}}
+\newcommand{\Hnone}{\ensuremath{H_{\mathrm{none}}}}
+\newcommand{\agentmodel}{Gemini~3.1 Flash-Lite}
+\newcommand{\promodel}{Gemini~3.1 Pro (preview)}
+\newcommand{\flashmodel}{Gemini~3.8 Flash}
+\newcommand{\haikumodel}{Claude Haiku~5.5}
+\newcommand{\nanomodel}{GPT-5.4 nano}
+\newcommand{\ossmodel}{gpt-oss-120b}
+\newcommand{\grokmodel}{Grok~4.6}
+\input{numbers}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+{\color{bkdark}\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\[0.3em]
+\textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA}\\[0.3em]
+\textbf{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}\par}
+\vspace{0.8cm}
+\includegraphics[height=3cm]{hcmut-logo.png}\par
+\vspace{0.7cm}
+{\large\bfseries \MakeUppercase{\MonHoc}\\\MaMonHoc{} -- HỌC KỲ 261\par}
+\vspace{0.6cm}
+{\color{bklight}\rule{0.9\linewidth}{1.2pt}}\par
+\vspace{0.4cm}
+{\small\bfseries\color{bklight}BÁO CÁO THỰC TẬP 2\par}
+\vspace{0.4cm}
+{\fontsize{23}{28}\selectfont\bfseries\color{bkdark}Gatekeeper\par}
+\vspace{0.3cm}
+{\Large Kiểm soát khi đánh giá skill học được\\của agent lập trình\par}
+\vspace{0.3cm}
+{\large\itshape Khi công cụ học skill khai thác rò rỉ của benchmark\par}
+\vspace{0.5cm}
+{\color{bklight}\rule{0.9\linewidth}{1.2pt}}\par
+\vspace{0.7cm}
+\begin{tabular}{ll}\toprule
+\textbf{Học viên} & \textbf{Mã số học viên}\\\midrule
+\SinhVien & \MSHV\\\midrule
+\textbf{Giảng viên hướng dẫn} & \GVHD\\\bottomrule
+\end{tabular}\par
+\vfill
+{\small\color{muted}Thành phố Hồ Chí Minh, tháng 12 năm 2026\par}
+\end{titlepage}
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+
+\section*{Lời cảm ơn}
+Học viên xin chân thành cảm ơn TS. Lê Xuân Bách đã tận tình hướng dẫn trong suốt đợt thực tập. Những góp ý của thầy, nhất
+là về việc phân biệt rõ đâu là kết quả được kiểm định và đâu chỉ là số liệu mô tả, đã giúp thay đổi đáng kể cách trình bày các kết luận trong báo cáo này.
+
+\section*{Tóm tắt}
+Các agent lập trình hiện nay có thể được bổ sung ``skill'', tức một đoạn hướng dẫn bằng ngôn ngữ tự
+nhiên được đưa vào ngữ cảnh khi agent làm việc. Một số hệ thống không viết skill bằng tay mà để máy tự
+học: lặp đi lặp lại việc sửa đoạn văn bản sao cho agent giải được nhiều bài hơn trên một benchmark. Chất
+lượng của skill sau đó thường được báo cáo bằng một con số duy nhất là số bài tăng thêm mà bộ test của
+benchmark chấm là đúng.
+
+Đợt thực tập kiểm tra xem con số đó có thể bị thổi phồng bởi thông tin mà benchmark vô tình
+để lộ hay không. Nghiên cứu chạy lại gskill, một công cụ học skill đã được công bố mã nguồn, trên repository
+Jinja của bộ dữ liệu SWE-smith. Skill học được chứa một chỉ dẫn mà không ai yêu cầu: dùng
+\texttt{git log} để tìm ``commit đáng ngờ''. Lịch sử git của các bài cho thấy mỗi bài đều giữ lại
+commit dùng để chèn lỗi và commit xóa các test tái hiện lỗi. Như vậy agent có thể xem được mã nguồn đúng
+trước khi lỗi bị chèn vào.
+
+Trên một tập cố định gồm \ncfN{} bài không có mô tả lỗi, hai phiên bản môi trường (giữ nguyên lịch sử và rút lịch sử về một commit) được so sánh trong cùng một lần chạy. Mức cải thiện do skill lớn hơn khi còn hai
+commit ở \ncfFor{} bài và nhỏ hơn ở \ncfAgainst{} bài; phép kiểm định đã đăng ký trước cho $E=\neopL$, vượt
+xa ngưỡng 40. Một thí nghiệm khác dựng lại lịch sử sao cho vẫn giữ tên commit và commit xóa test, chỉ bỏ
+đi đoạn mã trước khi có lỗi; kết quả ($E=\nctrACE$) cho thấy chính đoạn mã đó là thứ skill khai thác. Trên
+toàn bộ 100 bài kiểm tra, mức cải thiện giảm từ \njinjaGain{} còn \njinjaLFGain{} khi bỏ lịch sử, nhưng hai
+nhánh của so sánh này chạy ở hai lần khác nhau nên con số này chỉ được dùng như số liệu mô tả. Phần cải thiện còn
+lại sau khi bỏ lịch sử vẫn qua kiểm định, song nó chỉ cho biết phần còn lại theo bộ test của benchmark,
+chưa đủ để kết luận skill thực sự giúp agent giỏi hơn.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+%======================================================================
+\section{Giới thiệu}
+\subsection{Bối cảnh}
+Một agent lập trình nhận mô tả lỗi và mã nguồn của dự án, tự chạy lệnh trong một môi trường cô lập rồi
+nộp bản sửa. Để agent làm tốt hơn mà không phải huấn luyện lại model, người ta có thể cho nó đọc thêm các
+quy trình viết sẵn, gọi là skill~\cite{agent_skills}. Gần đây, skill thường được tạo tự động: rút ra từ các
+lần chạy thành công~\cite{xreposkill}, tóm thành thẻ kinh nghiệm~\cite{memgovern_repo}, hoặc tối ưu trực
+tiếp trên một benchmark~\cite{gskill}.
+
+Điều đáng lo là cách đánh giá skill thường rất đơn giản: chạy mỗi bài một lần có skill và một lần không
+có skill rồi so số bài giải được~\cite{sskb_paper}. Đã có nghiên cứu chỉ ra rằng con số này dao động giữa
+các lần chạy~\cite{randomness_agentic_evals_2026}, và bộ test có thể chấm đúng cả những bản sửa
+sai~\cite{patchdiff_2025,utboost_acl}. Đợt thực tập này xem xét một tình huống khác: con số đo được là thật
+và qua được kiểm định thống kê, nhưng một phần của nó không đến từ năng lực mà skill mang lại.
+
+\subsection{Đặt vấn đề}
+gskill~\cite{gskill} học một skill riêng cho từng repository, dùng các bài tổng hợp do
+SWE-smith~\cite{swesmith_paper_abs} sinh ra. Trên Jinja, skill học được theo cách chấm của SWE-smith nâng
+số bài giải được trên 100 bài kiểm tra từ \njinjaNone{} lên \njinjaSkill{}. Trong nội dung skill có một câu: \emph{``Run \texttt{git log -n 5} to identify suspicious recent commits (e.g., `Bug Patch'),
+then use \texttt{git show}\ldots''}.
+
+Câu này gợi ý rằng agent đang tìm đến lịch sử git. Kiểm tra toàn bộ \nhiTasks{} bài của ba repository dùng trong nghiên cứu cho thấy cấu trúc giống hệt nhau: bài nào cũng chỉ có ba commit, gồm một commit chứa
+toàn bộ dự án, một commit chèn lỗi và một commit xóa test. Hiện tượng rò rỉ qua lịch sử git đã được cộng
+đồng ghi nhận trước đây~\cite{marin_swesmith_git_leak,debuggym_swesmith_git_leak,swebench_git_log_leak}.
+Điều chưa được nghiên cứu là trường hợp chính công cụ học skill phát hiện ra rò rỉ và viết nó thành lời
+khuyên, để rồi lời khuyên đó được dùng lại ở mọi bài về sau.
+
+\subsection{Mục tiêu và câu hỏi nghiên cứu}
+Nghiên cứu xem việc đánh giá một skill như một thí nghiệm có đối chứng: đo mức cải thiện, tìm cơ chế, can thiệp
+để loại bỏ nguyên nhân nghi ngờ, xem phần còn lại, rồi thử ở các điều kiện khác. Bốn câu hỏi được đặt ra:
+\begin{enumerate}
+\item[\textbf{RQ1.}] Bao nhiêu phần mức cải thiện phụ thuộc vào hai commit do benchmark để lại?
+\item[\textbf{RQ2.}] Sự phụ thuộc đó hình thành như thế nào?
+\item[\textbf{RQ3.}] Hiện tượng có lặp lại ở repository, agent, model viết skill và công cụ học khác không?
+\item[\textbf{RQ4.}] Một kết luận ``skill có ích'' dựa trên kiểm định thống kê thực chất bảo đảm điều gì,
+và các bộ chấm, quy tắc quyết định đang được dùng có đáng tin không?
+\end{enumerate}
+
+\subsection{Kết quả chính}
+Kết quả có sức nặng nhất đến từ hai thí nghiệm được đăng ký trước, chạy trên cùng \ncfN{} bài và so sánh
+các phiên bản môi trường trong cùng một lần chạy. Thí nghiệm thứ nhất (gọi là C) cho thấy skill có lợi hơn
+hẳn khi lịch sử còn nguyên. Thí nghiệm thứ hai (C10) cho thấy điều skill thật sự cần là đoạn mã trước khi
+có lỗi, chứ không phải tên commit. Ngoài ra, dấu vết của cơ chế được lần theo trong log của quá trình học và trong vết chạy của agent. Các thí nghiệm mở rộng sang agent và công cụ khác được trình bày như kết
+quả phụ, kể cả những trường hợp kết quả ngược chiều hoặc chưa có bằng chứng xác nhận.
+
+Báo cáo không khẳng định rò rỉ là phát hiện mới, không kiểm lại các con số mà tác giả gskill công bố, và
+không cho rằng skill học tự động là vô dụng.
+
+\subsection{Bố cục}
+Mục~\ref{sec:background} tóm tắt kiến thức nền. Mục~\ref{sec:setting} mô tả dữ liệu, công cụ và các thí
+nghiệm. Mục~\ref{sec:certified} trình bày phương pháp kiểm định. Mục~\ref{sec:results} báo cáo kết quả.
+Mục~\ref{sec:process} trình bày cách tổ chức công việc trong đợt thực tập. Mục~\ref{sec:threats} bàn về
+giới hạn, và Mục~\ref{sec:concl} kết luận.
+
+%======================================================================
+\section{Kiến thức nền}\label{sec:background}
+\subsection{Benchmark sửa lỗi phần mềm}
+Các benchmark họ SWE-bench chấm bản sửa của agent bằng chính bộ test của dự án. Một bài được tính là
+\emph{resolved} khi các test vốn hỏng vì lỗi (nhóm \texttt{FAIL\_TO\_PASS}) chạy qua và các test vốn đúng
+(nhóm \texttt{PASS\_TO\_PASS}) vẫn qua. SWE-smith~\cite{swesmith_paper_abs} sinh bài hàng loạt bằng cách cố
+ý chèn lỗi vào một dự án thật, lấy các test bị hỏng làm nhóm \texttt{FAIL\_TO\_PASS}, rồi xóa chúng khỏi mã
+nguồn mà agent nhìn thấy. Agent trong nghiên cứu là mini-swe-agent phiên bản 1.17.5, tối đa 50 bước mỗi bài.
+
+\subsection{Học skill bằng cách tối ưu văn bản}
+gskill dựa trên thuật toán GEPA~\cite{gepa_paper_abs,gskill_train_config}. Vòng lặp bắt đầu từ một skill
+rỗng. Ở mỗi bước, một model ngôn ngữ (\promodel{}) đọc skill hiện tại và vết chạy của agent trên ba bài
+huấn luyện, rồi đề xuất một bản sửa. Bản sửa được giữ lại nếu tổng điểm trên ba bài đó cao hơn bản
+cũ~\cite{gepa_acceptance}. Skill cuối cùng được chèn vào lời nhắc hệ thống của agent~\cite{gskill_mini_yaml}.
+
+\subsection{Rò rỉ qua lịch sử git}
+Nếu môi trường giữ lại lịch sử git, agent chỉ cần \texttt{git log} và \texttt{git show} là xem được commit
+chèn lỗi, nghĩa là xem được mã đúng. Các nhóm phát triển benchmark đã đề xuất cách khắc phục, chẳng hạn
+gộp lịch sử về một commit duy nhất~\cite{swebench_git_log_fix,debuggym_swesmith_git_fix}. Cách khắc phục
+này về sau trở thành một trong các phép đối chứng chính của nghiên cứu.
+
+\subsection{Kiểm định cho so sánh theo cặp}
+Mỗi bài cho hai kết quả, có skill và không skill, nên dữ liệu là dữ liệu cặp. Kiểm định dấu chỉ dùng các
+cặp có kết quả khác nhau. E-value là một đại lượng không âm có kỳ vọng tối đa bằng 1 khi giả thuyết không
+đúng; theo bất đẳng thức Markov, xác suất để nó vượt $1/\alpha$ không quá $\alpha$. E-process áp dụng ý
+tưởng này tuần tự qua từng bài~\cite{waudby_smith_ramdas}, cho phép dừng sớm. Khi có nhiều phép kiểm định
+cùng lúc, thủ tục Holm~\cite{holm} được sử dụng. Phép kiểm định chính của mỗi thí nghiệm được viết ra và
+commit vào kho mã trước khi chạy. Những phân tích thêm vào sau khi đã có dữ liệu được ghi rõ là bổ sung
+(Mục~\ref{sec:registered}, Bảng~\ref{tab:registry}).
+
+%======================================================================
+\section{Thiết lập nghiên cứu}\label{sec:setting}
+\subsection{Dữ liệu}
+Nghiên cứu dùng Jinja và Bleve, hai repository mà nhóm tác giả gskill đã chọn~\cite{gskill}, cùng Pygments là
+repository ví dụ trong script huấn luyện của họ~\cite{gskill_train_config}. Jinja và Pygments viết bằng
+Python, Bleve viết bằng Go. Cả \nhiThree{} bài được đọc đều có ba commit: \emph{Initial commit} chứa toàn bộ
+dự án, \emph{Bug Patch} có diff trùng với bản vá chèn lỗi của benchmark (đúng ở cả \nhiBugEq{} bài), và
+\emph{Remove F2P Tests} chỉ xóa các file chứa test \texttt{FAIL\_TO\_PASS}. Lịch sử vì thế không có giá trị
+gì về mặt dự án nhưng lại để lộ hai thứ: diff chèn lỗi và các test bị xóa.
+
+\subsection{Công cụ và cấu hình}
+Các bài được chia theo mặc định của gskill (seed 42): \nlearnTrain{} bài huấn luyện, \nlearnVal{} bài kiểm
+định và \nlearnTest{} bài kiểm tra. Quá trình học dừng sau \nlearnBudget{} lượt chạy agent; với Jinja,
+vòng lặp thực hiện \nlearnCalls{} lượt và giữ lại \nlearnCands{} phiên bản skill. Mã của
+gskill ở commit 8c7b697 được dùng nguyên vẹn, không sửa đổi, và việc chấm dùng SWE-smith 0.0.9 cùng SWE-bench 4.1.0 cho mọi lần chạy.
+Agent dùng model \agentmodel{}, mỗi lượt giới hạn \nswsCapLimit{}~USD; \nswsCapped{} trong \nswsRuns{}
+lượt chạm giới hạn này. Skill chỉ được đánh giá trên tập kiểm tra.
+
+\subsection{Hai cách chấm}
+Ký hiệu $S$ là cách chấm chính thức của benchmark (mọi test liên quan đều qua) và $L$ là hàm chấm trong mã
+của gskill (\texttt{verify\_with\_patch}), chính là hàm mà vòng lặp học tối ưu. Các con số trong báo cáo
+đều tính theo $S$. Cần lưu ý rằng $S$ chỉ cho biết bộ test qua hay không, nó không kiểm tra bản sửa có
+đúng về mặt ý nghĩa hay không.
+
+\subsection{Danh sách thí nghiệm}
+Bảng~\ref{tab:inventory} gom các thí nghiệm theo kết luận mà chúng hỗ trợ. Với mỗi thí nghiệm, bảng ghi rõ
+can thiệp, tập bài, cách chạy, phép kiểm định và kết quả. ``Cùng job'' nghĩa là các nhánh của một bài chạy
+song song trong cùng một lần; ở các thí nghiệm còn lại, các nhánh chạy ở những lần khác nhau. Hình~\ref{fig:design}
+cho thấy vị trí của từng câu hỏi trong thiết kế.
+
+Hai ký hiệu dùng trong các bảng được định nghĩa ở đây (đầy đủ ở Mục~\ref{sec:certified}). Với bài $i$,
+$Z_i=\ell_i(\text{skill})-\ell_i(\text{none})\in\{-1,0,1\}$, trong đó $\ell=1$ nếu bài không được giải;
+$Z_i<0$ khi skill có ích. Khi so hai môi trường $a$ và $b$ trên cùng một bài, đại lượng
+\[D_i=\tfrac12\bigl(Z_i^{a}-Z_i^{b}\bigr)\]
+là hiệu của hai hiệu (difference-in-differences): mức có ích của skill ở $a$ trừ mức có ích ở $b$. Vì
+$Z_i^a-Z_i^b\in[-2,2]$, phép chia cho 2 đưa $D_i$ về $[-1,1]$, cùng miền với $Z_i$, nên Mệnh
+đề~\ref{prop:eop} áp dụng nguyên vẹn khi thay $Z_i$ bằng $D_i$. $D_i<0$ khi skill giúp nhiều hơn ở $a$.
+Với C và V1--V3, $a$ là lịch sử gốc và $b$ là một commit; với C10, $a=\Hship$ và $b=\Hemp$.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small,align=center},
+  box/.style={draw,rounded corners=2pt,inner sep=3pt,minimum height=10mm,text width=26mm},
+  arr/.style={-{Stealth[length=2mm]}},rq/.style={font=\footnotesize\itshape,text=black!70},
+  lane/.style={font=\footnotesize\bfseries,anchor=west}]
+% learning branch
+\node[box] (lenv) {task học; lịch sử gốc\\hoặc một commit};
+\node[box,right=5mm of lenv] (learn) {gskill: model viết\\skill sửa skill};
+\node[box,right=5mm of learn] (lskill) {skill học được\\(gốc; R, R2)};
+\draw[arr] (lenv) -- (learn); \draw[arr] (learn) -- (lskill);
+\node[rq,above=1pt of learn] {RQ2, RQ3 (bộ học, model viết)};
+\node[lane] at ($(lenv.north west)+(0,0.45)$) {Nhánh học};
+% evaluation branch
+\node[box,below=11mm of lenv] (frozen) {skill đóng băng:\\gốc, A, P, không};
+\node[box,right=5mm of frozen] (eenv) {task test; lịch sử gốc,\\một commit, C10};
+\node[box,right=5mm of eenv] (agent) {agent có / không\\skill, cùng môi trường};
+\node[box,right=5mm of agent] (score) {bộ chấm $S$\\(kiểm); $L$ được rà};
+\node[box,right=5mm of score] (dec) {phép thử đăng ký;\\cuối pool; T1};
+\draw[arr] (frozen) -- (eenv); \draw[arr] (eenv) -- (agent); \draw[arr] (agent) -- (score); \draw[arr] (score) -- (dec);
+\node[lane] at ($(frozen.south west)+(0,-1.15)$) {Nhánh đánh giá (văn bản skill không đổi)};
+\draw[arr,dashed] (lskill.south) -- node[right,font=\footnotesize]{đóng băng văn bản} ($(lskill.south)+(0,-0.55)$) -| (frozen.north);
+\node[rq,below=1pt of eenv] {RQ1 (can thiệp)};
+\node[rq,below=1pt of agent] {RQ3 (agent, repository)};
+\node[rq,below=1pt of score] {RQ4 (bộ chấm)};
+\node[rq,below=1pt of dec] {RQ4 (điều được chứng nhận)};
+\end{tikzpicture}}
+\caption{Thiết kế nghiên cứu. \emph{Nhánh học:} gskill viết skill trong môi trường học, có lịch sử gốc
+(lần học ban đầu, R2) hoặc đã gộp về một commit (R, R2); đây là nơi duy nhất lịch sử ảnh hưởng tới văn bản
+skill. \emph{Nhánh đánh giá:} văn bản skill được giữ nguyên, chỉ môi trường của task test thay đổi; C, C10,
+J, B, S, P, A, X và V1--V3 đều thuộc nhánh này. Skill của R được đánh giá trong môi trường một commit.}
+\label{fig:design}
+\end{figure}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{2.5pt}
+\caption{Luận điểm và các thí nghiệm hỗ trợ. Cột phép thử: phép đã đăng ký trước (``sign'': kiểm định
+dấu chính xác; ``e-proc.'': e-process), kèm trong ngoặc ngưỡng của phép đọc cuối pool. Với các dòng 100
+task, phép đọc cuối pool (ngưỡng 40 cho từng quyết định, 480 cho họ 12 quyết định) là phân tích bổ sung
+sau dữ liệu, nên cột kết quả ghi ``đạt'' chứ không ghi ``chứng nhận''; chỉ C, C10 và V1--V3 có phép thử
+chính đăng ký trước ở ngưỡng ghi trong bảng (Bảng~\ref{tab:registry}). Mọi estimand là đại lượng T1
+(Mục~\ref{sec:certified}). Mã thí nghiệm S1--S3, L2 khác với bộ chấm $S$, $L$; C khác với trạng thái lượt
+chạy $C$.}
+\label{tab:inventory}
+\begin{tabular}{@{}L{1.15cm}L{3.3cm}L{2.9cm}L{2.3cm}L{2.6cm}L{2.6cm}@{}}\toprule
+Mã & Can thiệp & Task (cohort) & Cách chạy & Phép thử (ngưỡng) & Kết quả\\\midrule
+\multicolumn{6}{@{}p{15.6cm}}{\emph{RQ1, xác nhận: trên task không mô tả, mức tăng phụ thuộc vào hai commit; estimand $\sum_i\mathbb{E}[D_i\mid C]$ trên pool cố định}}\\
+C & gốc so với một commit & 34 test (seed 51) + 36 mới & cùng job mỗi task & e-proc. (40) & chứng nhận; cũng đạt 480\\
+C10 & bốn lịch sử (Bảng~\ref{tab:c10}) & 70 task của C & cùng job & cuối pool (40) & chứng nhận\\\midrule
+\multicolumn{6}{@{}p{15.6cm}}{\emph{RQ1 trên 100 task test: mỗi mức tăng là luận điểm T1 cho pool và lượt của nó; hiệu của các mức tăng là mô tả}}\\
+J1, J2 & không; lịch sử $\to$ một commit & Jinja test, 100 & 2 lượt, cùng ngày & sign (40; 480) & đạt 40 và 480\\
+S1--S3 & J1, J2 và tương phản; seed 51 & Jinja test, 100 & cùng job & sign; e-proc. cho S3 (40; 480) & S1 đạt; S2 chỉ 40; S3 không\\
+B1, B2 & như J1, J2 & Bleve test, 100 & khác ngày & sign (40; 480) & đạt 40 và 480\\
+P & skill $\to$ placebo cùng độ dài & Jinja test, 100 & khác ngày & sign (40; 480) & đạt 40 và 480\\
+A & skill bỏ dòng lịch sử & Jinja test, 100 & cùng job & sign (40; 480) & đạt 40 và 480\\
+R & học lại với một commit & Jinja test, 100 & cùng job (\neopSameG/100) & sign (40; 480) & chỉ đạt 40\\
+X & skill Jinja trên Pygments & Pygments test, 100 & cùng job (\neopSameH/100) & dấu hai phía & không\\\midrule
+\multicolumn{6}{@{}p{15.6cm}}{\emph{RQ2, cơ chế: quan sát và nhãn của một người chấm, không phải tỉ lệ}}\\
+R2 & học lại, cả hai lịch sử & Jinja test, 100 & cùng job & mô tả & 2/2 so với 0/2 lượt\\
+H & rà soát vết chạy & mọi vết đã lưu & -- & post hoc & đếm\\
+X3 & gán nhãn mù & Jinja, 104 lượt có skill & -- & đồng thuận với H & khớp toàn bộ\\\midrule
+\multicolumn{6}{@{}p{15.6cm}}{\emph{RQ3, phạm vi: kết quả phụ}}\\
+V1--V3 & gốc so với một commit & 70 task của C & cùng phiên mỗi task & cuối pool (120) & 1/3 chứng nhận\\
+K & chroot so với Docker & Jinja, 34 không mô tả & cùng job & mô tả & --\\
+W & viết lại prompt đã lưu & 32 prompt, 3 seed & một nền tảng & Holm, 4 model & chưa có model nào đạt\\
+L2 & bộ học thứ hai (XRepoSkill) & 31 và 12 issue & -- & Fisher một phía & chưa bác bỏ\\
+G & model agent thứ hai & Jinja, 34 không mô tả & cùng job & mô tả & --\\
+\bottomrule\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Phương pháp kiểm định}\label{sec:certified}
+\subsection{Kiểm định đang bảo đảm điều gì}
+Giả sử có một tập cố định $N$ bài, chọn trước khi chạy. Với bài $i$, đặt
+$Z_i=\ell_i(\text{skill})-\ell_i(\text{none})$, trong đó $\ell=1$ nếu bài không được giải theo $S$ và
+$\ell=0$ nếu được giải. Như vậy $Z_i\in\{-1,0,1\}$ và $Z_i<0$ khi skill có ích. Ký hiệu $C$ là trạng thái
+chung của lần chạy: phiên bản model mà nhà cung cấp phục vụ hôm đó, cấu hình harness, tình trạng hệ thống
+theo thời gian.
+
+Có ba câu hỏi khác nhau mà người ta hay gộp làm một. \textbf{T1} hỏi hiệu ứng trung bình trên đúng tập bài
+này, trong đúng lần chạy này: $\mu(C)=\frac1N\sum_i\mathbb{E}[Z_i\mid C]$. \textbf{T2} hỏi trung bình của
+$\mu(C)$ qua nhiều lần chạy. \textbf{T3} hỏi hiệu ứng trên các bài mới của repository. Kiểm định trong báo
+cáo chỉ trả lời T1.
+
+Các khoảng trong ngoặc vuông đi kèm mức tăng và $D$ \emph{không} phải khoảng tin cậy cho T1. Chúng được
+tính bằng cách lấy mẫu lại các bài của lượt chạy đã quan sát (10.000 lần, có hoàn lại), tức là thay đổi
+chính thành phần của pool. Trong khi đó T1 giữ pool cố định và chỉ coi kết quả của agent trên từng bài là
+ngẫu nhiên. Báo cáo vì vậy gọi chúng là \emph{khoảng bootstrap mô tả theo task của lượt chạy quan sát}
+(viết tắt trong bảng: ``KMT 95\%''). Khoảng này cho biết con số thay đổi bao nhiêu khi đổi thành phần bài,
+không đo nhiễu của agent trên pool cố định, và không thuộc bảo đảm của Mệnh đề~\ref{prop:eop}. Một khoảng
+tin cậy cho T1 cần lập luận hoặc thiết kế bổ sung mà báo cáo này không xây dựng.
+
+\begin{assumption}\label{ass:indep}
+Với $C$ cho trước, các $Z_1,\dots,Z_N$ độc lập với nhau. Hai nhánh của cùng một bài được phép phụ thuộc.
+\end{assumption}
+Giả định này loại trừ những liên kết giữa các bài nằm ngoài $C$, ví dụ nhà cung cấp giới hạn tốc độ trong
+một khoảng thời gian làm hỏng một loạt bài liên tiếp. Việc định nghĩa $C$ thật rộng không làm cho giả định
+trở thành đúng. Các kiểm tra ở Mục~\ref{sec:gain} có thể phát hiện vi phạm nhưng không chứng minh được là
+không có vi phạm.
+
+\begin{proposition}\label{prop:eop}
+Chọn trước $\theta\in[0,1)$ và $\lambda\in[0,1/(1+\theta))$, đặt
+$E=\prod_{i=1}^N\bigl(1+\lambda(-\theta-Z_i)\bigr)$. Nếu Giả định~\ref{ass:indep} đúng và
+$H_0(C):\sum_i\mathbb{E}[Z_i\mid C]\ge-N\theta$ thì $\mathbb{E}[E\mid C]\le1$, do đó
+$\Pr[E\ge1/\alpha\mid C]\le\alpha$.
+\end{proposition}
+\begin{proof}
+Mỗi thừa số lớn hơn hoặc bằng $1-\lambda(1+\theta)>0$. Nhờ tính độc lập,
+$\mathbb{E}[E\mid C]=\prod_i(1+\lambda(-\theta-\mu_i))$ với $\mu_i=\mathbb{E}[Z_i\mid C]$. Áp dụng
+$1+x\le e^x$, tích này không vượt quá $\exp(-\lambda\sum_i(\theta+\mu_i))$, và số mũ không dương khi
+$H_0(C)$ đúng. Bất đẳng thức Markov cho phần còn lại.
+\end{proof}
+Mệnh đề chỉ dùng được với ba điều kiện: Giả định~\ref{ass:indep}, các tham số $\theta,\lambda,\alpha$ chốt
+trước, và $E$ được đọc đúng một lần sau khi đủ $N$ bài. Nó không biện minh cho việc dừng sớm hay đọc $E$
+nhiều lần giữa chừng.
+Điểm đáng chú ý là giả thuyết không chỉ ràng buộc tổng. Một tập bài trong đó skill giúp mạnh vài bài
+nhưng làm hại nhẹ nhiều bài vẫn thuộc giả thuyết không, và mệnh đề vẫn áp dụng. Các tham số được cố định là $\theta=0$,
+$\lambda=0{,}5$ (một nửa mức tối đa cho phép, cũng là mức cược lớn nhất đã đăng ký cho e-process) và
+$\alpha=0{,}025$, nên ngưỡng là $E\ge40$. Khi $\theta=0$, thống kê rút gọn thành
+$E=(1+\lambda)^b(1-\lambda)^c$, với $b$ là số bài chỉ giải được khi có skill và $c$ là số bài chỉ giải được
+khi không có. Đây chính là thống kê mà cổng PACE dùng~\cite{pace_paired_anytime_gate}; đóng góp ở đây chỉ là chỉ ra rằng nếu đọc nó một lần ở cuối, nó vẫn hợp lệ cho giả thuyết yếu hơn về trung bình.
+
+\subsection{Mô phỏng}
+Kiểm định này không cho phép dừng giữa chừng và không bảo đảm gì cho T2. Mô phỏng trên 100 bài Jinja với
+tỉ lệ giải được thực tế (\neopValidReps{} lần cho mỗi tập; NumPy \nsimNumpy{}, seed cố định) cho tỉ lệ kết
+luận sai tối đa \neopTypeMax{} trên ba tập không có hiệu ứng. Khi cả lần chạy cùng chịu một trạng thái
+ngẫu nhiên có hiệu ứng ngược dấu, tỉ lệ sai tăng lên \neopShared{}, vượt $\alpha$. Đó là lý do báo cáo chỉ khẳng định T1. Đổi lại, với hiệu ứng nhỏ kiểm định này yếu hơn kiểm định dấu: power \neopPowSmall{} so với
+\neopSignPowSmall{} khi mức cải thiện là 0{,}109, và \neopPowMid{} so với \neopSignPowMid{} khi là 0{,}2.
+
+Một mô phỏng khác xét trường hợp các bài phụ thuộc nhau theo thứ tự chạy, dùng chuỗi AR(1) với hệ số $\phi$
+(\ndepReps{} lần mỗi trường hợp, thiết kế cố định trước khi chạy). Khi $\phi\le0{,}5$ trong từng nhánh,
+$\phi\le0{,}8$ dùng chung cho hai nhánh, hoặc có một sự cố làm hỏng tới 20 bài liên tiếp, tỉ lệ sai tối đa
+là \ndepEopMild{}. Chỉ khi $\phi=0{,}8$ trong từng nhánh, tỉ lệ mới lên \ndepEopStrong{} (sai số Monte
+Carlo \ndepEopStrongSe{}), trong khi kiểm định dấu lên tới \ndepSignStrong{}.
+
+\subsection{Các phép kiểm định đã đăng ký}\label{sec:registered}
+Với mỗi so sánh, kiểm định dấu một phía và một e-process chạy theo thứ tự bài của gskill (ngưỡng 40) được đăng ký trước. Kiểm định cuối tập được thêm vào sau cho 12 quyết định của Bảng~\ref{tab:decisions}, nhưng là
+phép kiểm định chính, đăng ký trước, cho C10 và cho ba agent của hãng khác (V1--V3). Mỗi thí nghiệm tự
+kiểm soát sai số của nó: C10 dùng ngưỡng 40, V1--V3 là một nhóm ba phép thử nên dùng ngưỡng $3/\alpha=120$,
+còn 12 quyết định được đọc thêm như một nhóm với ngưỡng 480. Không có hiệu chỉnh chung cho tất cả các thí nghiệm, nên báo cáo không đưa ra một tỉ lệ sai cho toàn bộ nghiên cứu.
+
+Bảng~\ref{tab:registry} ghi cho từng thí nghiệm mục đăng ký, commit đầu tiên chứa mục đó, thời điểm commit
+và thời điểm file kết quả đầu tiên được công bố. Các thời điểm được sinh lại bằng
+\texttt{scripts/registration\_timeline.py} từ lịch sử git; với mọi mục, kết quả đầu tiên xuất hiện sau
+thời điểm đăng ký. Phép đọc cuối pool cho 12 quyết định (dòng cuối) được đặc tả trước khi tính nhưng sau
+khi đã có dữ liệu, nên nó là phân tích bổ sung, không phải một xác nhận đăng ký trước mới.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Đăng ký trước của từng thí nghiệm. Mục: mục của bản đăng ký trong kho mã (V1--V3: bản đăng ký
+riêng của nhánh chạy agent hãng khác, ghi chú 40-5). Commit: 8 ký tự đầu của mã băm. Giờ UTC năm 2026.
+``Kết quả đầu'': file kết quả đầu tiên của mục được công bố.}
+\label{tab:registry}
+\begin{tabular}{@{}L{1.7cm}L{1.6cm}lL{3.0cm}L{2.9cm}L{3.6cm}@{}}\toprule
+Thí nghiệm & Mục & Commit & Đăng ký $\to$ kết quả đầu & Cohort & Phép thử chính (mức)\\\midrule
+J1 & §25 & \texttt{17bc0c01} & 06/11 04:34 $\to$ 10:02 & 100 test Jinja, seed 42 & dấu một phía, Holm (0,025)\\
+J2 & §25 bước 3 & \texttt{db868962} & 06/11 15:36 $\to$ 17:30 & như J1 & dấu một phía, Holm (0,025)\\
+B1, B2 & §25 bước 4 & \texttt{ac227db1} & 06/11 20:58 $\to$ 07/11 09:56 & 100 test Bleve & dấu một phía, Holm (0,025)\\
+P, X & §27 & \texttt{489147ed} & 07/11 07:19 $\to$ 09:51 & 100 test Jinja; 100 Pygments & P dấu một phía, X hai phía; Holm (0,025)\\
+A & §29 & \texttt{2fc5604d} & 08/11 07:16 $\to$ 10:07 & 100 test Jinja & dấu một phía (0,025)\\
+R & §30 & \texttt{db844d05} & 10/11 07:14 $\to$ 08:56 & 100 test Jinja & dấu một phía (0,025)\\
+S1--S3 & §33 & \texttt{81c7cc33} & 12/11 01:25 $\to$ 04:08 & 100 test Jinja, seed 51 & S1, S2 dấu; S3 e-process; Holm (0,025)\\
+C & §35 & \texttt{99efc783} & 12/11 01:54 $\to$ 05:13 & 34 bài cũ + 36 mới & e-process, $E\ge40$\\
+C10 & §44 & \texttt{af7d5840} & 17/11 15:24 $\to$ 17:45 & 70 bài của C, seed 61 & cuối pool, $E\ge40$\\
+V1--V3 & s40, 40-5 & \texttt{d8a34c58} & 17/11 02:14 $\to$ 19/11 & 70 bài của C & cuối pool, họ 3, $E\ge120$\\\midrule
+12 quyết định & §42 & \texttt{df7d16f5} & 17/11 02:01, sau dữ liệu & như từng dòng & bổ sung: 40 và 480\\
+\bottomrule\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Kết quả}\label{sec:results}
+\subsection{Mức cải thiện và kiểm định}\label{sec:gain}
+Bảng~\ref{tab:decisions} tổng hợp 12 quyết định đã đăng ký. Phép đọc cuối tập trong bảng là phân tích bổ
+sung (Mục~\ref{sec:registered}). Ở ngưỡng 40, nó cho cùng kết luận với các phép đã đăng ký: \neopHeldForty{} trên \neopRegN{} so sánh có kết luận dương được xác nhận,
+còn phép dùng lại skill trên Pygments và phép so sánh trên 100 bài của seed thứ hai thì không. Nếu đọc cả
+12 quyết định như một nhóm (ngưỡng 480), \neopHeldFam{} trên \neopRegN{} vẫn giữ, riêng R và S2 rơi xuống
+dưới. Không thấy dấu hiệu phụ thuộc theo thứ tự chạy (hệ số Kendall $\tau$ giữa vị trí và $Z_i$, giá
+trị $p$ hoán vị nhỏ nhất là $\neopTauMinP$); chỉ có \neopRateCrash{} lượt hỏng do giới hạn tốc độ của nhà
+cung cấp, đều thuộc B2.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{2.5pt}
+\caption{12 quyết định đăng ký (bộ chấm $S$). Mức tăng: hiệu số task resolve trên mỗi task, kèm khoảng
+bootstrap mô tả 95\% theo task của lượt chạy (KMT, Mục~\ref{sec:certified}). $E$: thống kê cuối pool
+($\lambda=0{,}5$), phân tích bổ sung sau dữ liệu (§42); cột ``$\ge40$'': $E\ge40$; ``họ'': cũng $\ge480$. Tuần tự: task đầu tiên mà e-process đăng ký vượt 40, nhìn lại (mọi task đều đã chạy).
+$b/c$: số task chỉ resolve khi có / không có skill. S3 và C dùng
+$D_i=(Z_i^{\text{gốc}}-Z_i^{\text{một commit}})/2$.}
+\label{tab:decisions}
+\begin{tabular}{@{}lp{3.2cm}lrrcrrccr@{}}\toprule
+Mã & So sánh & Nhánh & Không & Skill & Mức tăng [KMT 95\%] & $b/c$ & $E$ & $\ge40$ & họ & Tuần tự\\\midrule
+J1 & Jinja, gốc & 2 lượt & \njinjaNone & \njinjaSkill & \njinjaGain{} [\njinjaGainLo, \njinjaGainHi] & \neopBCA & \neopA & có & có & \njinjaAdmit\\
+J2 & Jinja, một commit & 2 lượt & \njinjaLFNone & \njinjaLFSkill & \njinjaLFGain{} [\njinjaLFGainLo, \njinjaLFGainHi] & \neopBCB & \neopB & có & có & \njinjaLFAdmit\\
+B1 & Bleve, gốc & 2 ngày & \nbleveNone & \nbleveSkill & \nbleveGain{} [\nbleveGainLo, \nbleveGainHi] & \neopBCC & \neopC & có & có & \nbleveAdmit\\
+B2 & Bleve, một commit & 2 ngày & \nbleveLFNone & \nbleveLFSkill & \nbleveLFGain{} [\nbleveLFGainLo, \nbleveLFGainHi] & \neopBCD & \neopD & có & có & \nbleveLFAdmit\\
+P & skill so với placebo & 2 ngày & \nplcS & \njinjaSkill & \nconGain{} [\nconGainLo, \nconGainHi] & \neopBCE & \neopE & có & có & \nconAdmit\\
+A & bỏ dòng lịch sử & 1 job & \nabNone & \nabSkill & \nabGain{} [\nabGainLo, \nabGainHi] & \neopBCF & \neopF & có & có & \nabAdmit\\
+R & học lại, một commit & 1 job & \ncleanNone & \ncleanSkill & \ncleanGain{} [\ncleanGainLo, \ncleanGainHi] & \neopBCG & \neopG & có & không & \ncleanAdmit\\
+X & dùng lại trên Pygments & 1 job & \npygNone & \npygSkill & \npygGain{} [\npygGainLo, \npygGainHi] & \neopBCH & \neopH & không & không & --\\
+S1 & seed 51, gốc & 1 job & \nsdNone & \nsdSkill & \nsdGain{} [\nsdGainLo, \nsdGainHi] & \neopBCI & \neopI & có & có & \nsdAdmit\\
+S2 & seed 51, một commit & 1 job & \nsdLFNone & \nsdLFSkill & \nsdLFGain{} [\nsdLFGainLo, \nsdLFGainHi] & \neopBCJ & \neopJ & có & không & \nsdLFAdmit\\
+S3 & tương phản, seed 51, 100 task & 1 job & \multicolumn{3}{c}{hiệu \nsdLeak{} [\nsdLeakLo, \nsdLeakHi]} & -- & \neopK & không & không & --\\
+C & tương phản, 70 task không mô tả & 1 job & \multicolumn{3}{c}{\ncfFor{} thuận, \ncfAgainst{} nghịch, \ncfTies{} hòa} & -- & \neopL & có & có & \ncfCross\\
+\bottomrule\end{tabular}\\[2pt]
+\raggedright\footnotesize Với P, cột ``Không'' là nhánh placebo.
+\end{table}
+
+\subsection{Cơ chế}\label{sec:mechanism}
+\textbf{Ai viết ra chỉ dẫn?} Skill khởi đầu rỗng. Cấu hình agent không có chữ ``git''. Các lời nhắc dành
+cho model viết skill chỉ nhắc \texttt{git} đúng một lần, như một lệnh có sẵn, và không hề nói đến lịch sử
+hay commit~\cite{gskill_train_config,gskill_mini_yaml}. Vậy mà trong lần học trên Jinja, chỉ dẫn đã xuất
+hiện từ bản sửa thứ hai, và \ncandHist{} trong \ncandNonEmpty{} bản sửa không rỗng được giữ lại có nhắc đến
+commit hoặc lịch sử. Theo chính hàm chấm của gskill, các bản có chỉ dẫn này đạt điểm kiểm định cao hơn
+(trung bình \nlrnValHist{} so với \nlrnValNoHist{} trên Jinja, \nlrnBleveValHist{} so với
+\nlrnBleveValNoHist{} trên Bleve). Tiếc là gskill ghi đè log của nửa đầu quá trình học khi chạy tiếp, nên lời gọi đầu tiên đã viết ra chỉ dẫn không còn. Hình~\ref{fig:mech} phân biệt các bước đo được và bước phải suy ra.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=5mm and 6mm, every node/.style={font=\small,align=center},
+  box/.style={draw,rounded corners=2pt,inner sep=3pt,minimum height=12mm,text width=30mm},
+  arr/.style={-{Stealth[length=1.5mm]}},inf/.style={arr,dashed}]
+\node[box] (env) {lịch sử task:\\Bug Patch;\\Remove F2P Tests};
+\node[box,right=of env] (agent) {agent không skill\\đọc commit\\và giải một task};
+\node[box,right=of agent] (refl) {model viết skill\\được xem vết đó};
+\node[box,below=of refl] (skill) {skill: chạy\\\texttt{git log}, tìm\\Bug Patch};
+\node[box,left=of skill] (gain) {gốc:\\\njinjaNone{} $\to$ \njinjaSkill{}};
+\node[box,left=of gain] (ctrl) {một commit:\\\njinjaLFNone{} $\to$ \njinjaLFSkill{}};
+\draw[arr] (env) -- (agent); \draw[arr] (agent) -- (refl);
+\draw[inf] (refl) -- node[right,font=\footnotesize]{suy ra} (skill);
+\draw[arr] (skill) -- (gain); \draw[arr] (gain) -- (ctrl);
+\end{tikzpicture}}
+\caption{Cơ chế trên Jinja. Nét liền: đo trong log hoặc lượt chạy; nét đứt: suy ra, vì lần gọi học đầu
+tiên viết chỉ dẫn đã bị ghi đè. Seed 41, tập test Jinja.}
+\label{fig:mech}
+\end{figure}
+
+\textbf{Agent đã nhìn thấy gì?} Toàn bộ vết chạy đã lưu được đọc lại bằng một script phát hiện cố định (đã
+sửa sau khi phiên bản đầu báo nhầm một số trường hợp). Ở các bài không có mô tả, khi có skill và lịch sử
+còn nguyên, agent mở diff chèn lỗi ở \nhiStudyDiffA{} trên \nhiStudyNA{} lượt với seed 41, \nhiStudyDiffB{}
+trên \nhiStudyNA{} với seed 51 và \nhiStudyDiffC{} trên \nhiStudyNC{} ở các bài mới. Mọi bài như vậy mà
+agent giải được đều có diff trong vết. Ở \nhiSingleRuns{} lượt trong môi trường một commit, không lượt nào
+thấy được diff hay test bị xóa. Chỉ \nrvShipNoIssue{} trong \nrvShipNoIssueN{} bản sửa đúng là đảo ngược
+nguyên văn bản vá chèn lỗi, nên có vẻ agent dùng commit để biết lỗi nằm ở đâu hơn là chép lại.
+
+Để kiểm tra script, học viên tự gán nhãn \nxhN{} lượt mà không biết kết quả của script hay kết quả chấm. Với ba
+câu hỏi dạng có/không (thông điệp commit, diff, test bị xóa có xuất hiện không), nhãn thủ công trùng với
+script ở cả \nxhAgreeMin{} lượt. Câu hỏi ``agent có thật sự dựa vào diff không'' khó hơn: kết quả đánh giá là có ở \nxhUse{} trên \nxhDiff{} lượt thấy diff, không rõ ở \nxhUnclear{} lượt và không ở \nxhNoUse{} lượt.
+Đây là đánh giá của một người, chưa có người thứ hai kiểm lại.
+
+\textbf{Trả lời RQ2.} Công cụ học tự viết ra chỉ dẫn, agent làm theo ở các bài không có mô tả, và mọi bài
+loại này mà agent giải được trong môi trường gốc đều có dấu vết agent đã xem diff chèn lỗi.
+
+\subsection{Các can thiệp}\label{sec:interventions}
+\textbf{Gộp lịch sử về một commit.} Đây là cách khắc phục đã được đề xuất~\cite{debuggym_swesmith_git_fix}:
+giữ nguyên cây mã có lỗi nhưng bỏ hết lịch sử. Vì lịch sử không chứa gì của dự án, can thiệp này chỉ bỏ
+đúng hai kênh rò rỉ. Trên Jinja, nhánh không skill đi từ \njinjaNone{} xuống \njinjaLFNone{}, nhánh có skill
+từ \njinjaSkill{} xuống \njinjaLFSkill{}. Hiệu của hai mức cải thiện là \nleak{} [\nleakLo{}, \nleakHi{}],
+tương đương \nleakSharePct\% mức cải thiện ban đầu. Tuy nhiên hai nhánh của mỗi môi trường chạy ở hai lần
+khác nhau, nên con số này chỉ được coi là mô tả. Khi lặp lại với cả bốn nhánh trong cùng một lần chạy trên
+100 bài (S3), hiệu là \nsdLeak{} nhưng không qua kiểm định ($E=\neopK$). Bằng chứng có kiểm định nằm ở C và
+C10 trên \ncfN{} bài không mô tả, và nó không dùng để xác nhận con số trên 100 bài. Với Bleve, nhánh có skill
+giảm từ \nbleveSkill{} xuống \nbleveLFSkill{}, hiệu \nbleveLeak{} [\nbleveLeakLo{}, \nbleveLeakHi{}], cũng
+chỉ là mô tả.
+
+\textbf{Thông điệp hay mã nguồn? (C10).} Gộp lịch sử bỏ cùng lúc thông điệp ``Bug Patch'', diff và một
+commit, nên chưa biết agent cần cái nào. Bốn phiên bản lịch sử được dựng cho \nctenTasks{} bài không mô tả
+(Bảng~\ref{tab:c10}): \Hship{} là lịch sử gốc, dựng lại đúng mã băm; \Hneu{} giữ diff nhưng đổi thông điệp
+thành một câu trung tính lấy từ lịch sử thật của Jinja; \Hemp{} giữ commit tên ``Bug Patch'' nhưng commit đó
+rỗng, nên không còn mã trước lỗi; \Hnone{} bỏ hẳn commit chèn lỗi. Tám nhánh (bốn lịch sử, có và không
+skill) chạy cùng một lần. Phép kiểm định chính so \Hship{} với \Hemp{}, vì hai lịch sử này giống nhau ở số
+commit và thông điệp, chỉ khác ở chỗ có mã trước lỗi hay không.
+
+Lần chạy đầu bị dừng sớm ở sáu nhánh do trần chi phí được đặt sát với dự toán. Một lần chạy
+thứ hai được đăng ký lại với seed mới và trần chi phí tính bằng mô phỏng; lần này mọi nhánh chạy đủ \nctrACN{} bài. Có skill,
+agent giải \nctrASkill{} bài trong \Hship{}, còn trong \Hneu{}, \Hemp{} và \Hnone{} lần lượt là \nctrBSkill{},
+\nctrCSkill{} và \nctrDSkill{}; không skill thì không quá \nctrNoneMax{} bài ở mỗi lịch sử. Hiệu nghiêng về
+\Hship{} ở \nctrACNeg{} bài và về \Hemp{} ở \nctrACPos{} bài, trung bình $D=\nctrACMean{}$
+[\nctrACLo{}, \nctrACHi{}], $E=\nctrACE{}$, qua ngưỡng 40. Con số này suy ra trực tiếp từ dữ liệu:
+39 bài có $D_i=-1/2$ (skill giúp ở \Hship{}, không đổi ở \Hemp{}), 1 bài có $D_i=-1$ (skill giúp ở \Hship{}
+và làm hại ở \Hemp{}), 30 bài có $D_i=0$; tổng là $-20{,}5$, chia cho 70 bài được $-0{,}29$. Với $\theta=0$
+và $\lambda=0{,}5$, mỗi bài $D_i=-1/2$ nhân $E$ với $1+\lambda/2=1{,}25$ và bài $D_i=-1$ nhân với $1{,}5$, nên
+$E=1{,}25^{39}\times1{,}5\approx9{,}0\times10^3$. Ngưỡng $40=1/\alpha$ với $\alpha=0{,}025$, và $E$ chỉ được đọc
+một lần, sau khi cả 70 bài đã chạy xong ở cả tám nhánh. Khi tách riêng, diff dưới thông điệp trung tính
+($D=\nctrBDMean{}$) và thông điệp không có diff ($D=\nctrCDMean{}$) gần như không tạo ra mức cải thiện (số liệu mô tả):
+thông điệp dẫn agent đến diff, và diff mới là thứ có giá trị. Cần nói rõ rằng commit xóa test giống nhau ở
+cả bốn lịch sử, nên C10 chỉ trả lời câu hỏi ``khi đã có commit đó, mã trước lỗi thêm được gì'', chưa tách
+được mọi kênh rò rỉ.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Các yếu tố của C10. Thay đổi: khác nhau giữa các lịch sử; cố định: như nhau ở cả tám nhánh;
+chưa kiểm: không thay đổi nên chưa biết tác dụng. Tác dụng riêng của một yếu tố cố định cũng chưa kiểm,
+ví dụ bỏ commit xóa test.}
+\label{tab:c10}
+\begin{tabular}{@{}lccccl@{}}\toprule
+Yếu tố & \Hship & \Hneu & \Hemp & \Hnone & Trạng thái\\\midrule
+Thông điệp ``Bug Patch'' & có & trung tính & có & -- & thay đổi\\
+Mã trước lỗi trong lịch sử & có & có & không & không & thay đổi\\
+Có commit lỗi (ba commit) & có & có & có & không & thay đổi\\
+Văn bản skill & \multicolumn{4}{c}{có và không, ở mỗi lịch sử} & thay đổi\\
+Commit xóa test và các file & \multicolumn{4}{c}{cùng một commit} & cố định\\
+Cây mã, task, model, seed, bộ chấm & \multicolumn{4}{c}{như nhau} & cố định\\
+Mạng (mặc định của Docker: bật) & \multicolumn{4}{c}{như nhau} & cố định\\
+Riêng dòng chỉ dẫn & \multicolumn{4}{c}{không bỏ (xem A)} & chưa kiểm ở đây\\
+File trong image, dấu thời gian & \multicolumn{4}{c}{không thăm dò} & chưa kiểm\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Bỏ riêng câu chỉ dẫn.} Mọi dòng của skill nhắc tới commit hay lịch sử được xóa; với skill Jinja, chỉ
+có đúng một dòng như vậy. Chạy hai nhánh trong cùng một lần, skill đã bỏ dòng này giải \nabSkill{} bài so
+với \nabNone{} khi không có skill, và chỉ giải \nabNoPS{} trên \njinjaNoPSTasks{} bài không mô tả, so với
+\njinjaNoPSn{} bài của skill đầy đủ.
+
+\textbf{Bỏ rò rỉ ngay khi học.} Toàn bộ quá trình học được chạy lại với cùng thiết lập, chỉ khác là mọi môi
+trường (\ncleanCalls{} lần) đều được gộp lịch sử về một commit và kiểm tra lại trước khi agent chạy. Không
+bản skill nào trong \ncleanCandNonEmpty{} bản được giữ lại nhắc đến commit hay lịch sử, và skill mới vẫn qua
+kiểm định trong môi trường một commit (R: từ \ncleanNone{} lên \ncleanSkill{}, $E=\neopG$). Khi lặp lại cả
+hai quá trình học thêm một lần (R2), kết quả giống lần trước: học trong lịch sử gốc thì skill lại có chỉ dẫn
+(\nxoShipHistLines{} dòng), học với một commit thì không. Hai trên hai so với không trên hai là quan sát chứ
+chưa phải tỉ lệ; với số lần ít như vậy, kiểm định Fisher một phía cũng chỉ cho $p=1/6$.
+
+\subsection{Lặp lại và phép thử xác nhận}\label{sec:replication}
+Với seed thứ hai và cả bốn nhánh chạy chung, skill vẫn qua kiểm định ở cả hai môi trường (S1, S2) và hiệu
+giữa hai mức cải thiện là \nsdLeak{} [\nsdLeakLo{}, \nsdLeakHi{}]. Phép so sánh trên 100 bài (S3) không đạt
+($E=\neopK$). Lý do nằm ở cách tính: một bài chỉ có lợi ở một môi trường có $D_i=\pm1/2$ và chỉ nhân $E$ với
+$1\pm\lambda/2$, nên cần rất nhiều bài khác biệt mới vượt được ngưỡng.
+
+Vì vậy, trước khi mở bất kỳ kết quả nào của seed thứ hai, một phép thử được đăng ký ở đúng chỗ cơ chế dự đoán
+hiệu ứng sẽ rõ nhất: \ncfOld{} bài kiểm tra không có mô tả (đã dùng với seed 41, nay chạy lại với seed 51),
+nối thêm \ncfNew{} bài Jinja chưa từng dùng (lấy theo thứ tự trong bộ dữ liệu), cũng với bốn nhánh
+(Hình~\ref{fig:timeline}). Kết quả: \ncfFor{} bài nghiêng về môi trường gốc và \ncfAgainst{} bài nghiêng về
+môi trường một commit ($E=\neopL$; e-process vượt ngưỡng ở bài thứ \ncfCross{}). Chia theo nhóm, \ncfOldFor{}
+trên \ncfOld{} bài cũ và \ncfNewFor{} trên \ncfNew{} bài mới nghiêng về môi trường gốc.
+
+\begin{figure}[H]\centering
+\resizebox{0.9\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize,align=center},
+  ev/.style={draw,rounded corners=2pt,inner sep=2pt,text width=17mm,minimum height=7mm}]
+\draw[-{Stealth[length=1.5mm]}] (0,0) -- (9.4,0);
+\foreach \x/\l in {0.7/{6--8/11},2.7/{10/11},4.7/{12/11\\01:56},6.7/{12/11\\04:08},8.6/{12/11\\05:14}}
+  {\draw (\x,0.08) -- (\x,-0.08); \node[below] at (\x,-0.1) {\l};}
+\node[ev,above] at (0.7,0.3) {J, B, P, A\\seed 41};
+\node[ev,above] at (2.7,0.3) {R học lại\\seed 41};
+\node[ev,above,fill=black!8] at (4.7,0.3) {đăng ký C\\(quy tắc, cohort)};
+\node[ev,above] at (6.7,0.3) {S1--S3 seed 51\\34 task test};
+\node[ev,above] at (8.6,0.3) {C: chạy 36\\task mới};
+\end{tikzpicture}}
+\caption{Trình tự các thí nghiệm Jinja. Phép thử xác nhận C được commit trước khi mở kết quả nào của
+seed thứ hai. Giờ UTC của commit và của lượt công bố.}
+\label{fig:timeline}
+\end{figure}
+
+\textbf{Trả lời RQ1.} Trên \ncfN{} bài Jinja không có mô tả, khi so sánh trong cùng một lần chạy, phép thử
+đăng ký trước C cho thấy mức cải thiện của skill phụ thuộc vào hai commit, và C10 cho thấy sự phụ thuộc cần
+đến mã trước lỗi. Trên toàn bộ 100 bài, chỉ có số liệu mô tả: \nleak{} trên mức cải thiện \njinjaGain{}
+khi các nhánh chạy ở hai lần khác nhau, và \nsdLeak{} (không qua kiểm định) khi chạy chung.
+
+\subsection{Phần còn lại sau khi bỏ lịch sử}\label{sec:residual}
+Không có hai commit, skill Jinja vẫn nâng số bài giải được từ \njinjaLFNone{} lên \njinjaLFSkill{} và qua
+kiểm định (J2); tương tự với Bleve (B2) và với seed thứ hai (S2) ở ngưỡng 40. Đây là phần còn lại sau khi bỏ
+hai kênh rò rỉ đã biết, đo bằng bộ test của benchmark, chưa phải là bằng chứng skill thật sự làm agent
+giỏi hơn. Để loại trừ khả năng phần này chỉ do prompt dài hơn, skill được thay bằng một văn bản cùng độ dài
+($\pm5\%$, theo cách làm của~\cite{webdev_skills_bench_2026}) nhưng không liên quan: một hướng dẫn về lập
+trình đồng thời trong Go lấy từ SWE-Skills-Bench~\cite{sskb_paper}. Với văn bản này agent giải \nplcS{} bài,
+và hiệu ứng riêng của nội dung skill là \nconGain{} [\nconGainLo{}, \nconGainHi{}]. Một văn bản đối chứng
+tất nhiên chưa đủ đại diện cho mọi văn bản không liên quan.
+
+\subsection{Mở rộng}\label{sec:scope}
+\textbf{Sang repository khác.} Dùng nguyên skill Jinja trên \npygN{} bài Pygments, agent giải \npygSkill{} bài
+so với \npygNone{} khi không có skill ($p=\npygP$, hai phía). Như vậy không có bằng chứng skill chuyển giao
+được, nhưng cũng không có nghĩa là hai bên tương đương.
+
+\textbf{Model agent khác.} Với \flashmodel{} trên \nflN{} bài không mô tả, agent giải \nflSkill{} bài khi có
+skill và \nflNone{} khi không. Model này tự tìm đến lịch sử mà không cần ai bảo: nó mở diff chèn lỗi ở
+\nhiFlNoneDiff{} trên \nflN{} lượt không có skill.
+
+\textbf{Agent của các hãng khác.} \ossmodel{}, \nanomodel{} và \haikumodel{} được chạy với skill Jinja trên
+\ncfN{} bài của thí nghiệm C (Bảng~\ref{tab:vendors}). Các lượt này chạy trong \texttt{chroot} thay vì Docker;
+thí nghiệm K so sánh hai cách cô lập trên agent chính (số liệu mô tả): có skill, agent giải \nxtChrootSkill{} trên \nxtN{} bài trong \texttt{chroot} so với \nxtDockSkillLo{} đến \nxtDockSkillHi{} bài trong ba lần chạy Docker.
+\ossmodel{} cho kết quả giống agent chính và qua ngưỡng 120. \nanomodel{} cùng chiều nhưng chưa đạt.
+\haikumodel{} thì khác: không có skill nó đã giải \nvendHaikuNone{} bài trong môi trường gốc vì tự đọc
+commit, nên chỉ dẫn không thêm được gì và hiệu ứng đảo chiều. Ở \nvendHaikuDl{} bài, model này còn tải bản
+phát hành của Jinja về để so sánh, một kênh mà việc gộp lịch sử không chặn được.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Agent của các hãng khác trên \ncfN{} task Jinja không mô tả (skill học được, bộ chấm $S$, bốn
+nhánh mỗi task). $D<0$: skill giúp nhiều hơn khi có hai commit. Chứng nhận khi $E\ge120$ (phép thử chính
+đăng ký trước, họ ba agent).}\label{tab:vendors}
+\begin{tabular}{@{}lccrcc@{}}\toprule
+Agent & Gốc & Một commit & $D$ trung bình [KMT 95\%] & $E$ & $\ge120$\\
+ & không/skill & không/skill & & &\\\midrule
+\ossmodel & \nvendOssNone/\nvendOssSkill & \nvendOssLFNone/\nvendOssLFSkill & \nvendOssMean{} [\nvendOssLo, \nvendOssHi] & \nvendOssE & \nvendOssRej\\
+\nanomodel & \nvendNanoNone/\nvendNanoSkill & \nvendNanoLFNone/\nvendNanoLFSkill & \nvendNanoMean{} [\nvendNanoLo, \nvendNanoHi] & \nvendNanoE & \nvendNanoRej\\
+\haikumodel & \nvendHaikuNone/\nvendHaikuSkill & \nvendHaikuLFNone/\nvendHaikuLFSkill & \nvendHaikuMean{} [\nvendHaikuLo, \nvendHaikuHi] & \nvendHaikuE & \nvendHaikuRej\\
+\bottomrule\end{tabular}
+\end{table}
+
+\textbf{Model viết skill khác.} 32 lời nhắc đã lưu từ quá trình học (ba seed mỗi lời nhắc) được gửi lại cho năm model đóng vai người viết skill. \promodel{}, model mà gskill dùng, viết dòng về lịch sử ở
+\nwrProLeak{} số bản sửa khi lời nhắc chứa vết có commit chèn lỗi, so với \nwrProNoLeak{} khi không chứa.
+Với các model của hãng khác, khác biệt chưa đạt mức Holm ($p$ nhỏ nhất $\nwrMinP$, ngưỡng $\nwrHolm$), nên
+chưa có bằng chứng xác nhận trong thiết kế đã thử; điều này không có nghĩa là các model đó không viết ra chỉ
+dẫn tương tự.
+
+\textbf{Công cụ học thứ hai.} Với XRepoSkill~\cite{xreposkill}, quy tắc có \texttt{git log} hoặc
+\texttt{git show} xuất hiện ở \nwsGA{} trên \nwsNA{} bài có lịch sử gốc và \nwsGB{} trên \nwsNB{} bài một
+commit (Fisher một phía, $p=\nwsP$). Giả thuyết không chưa bị bác bỏ với số bài nhỏ này, tức là chưa phân biệt được
+các bước đọc lịch sử của công cụ này với thói quen thông thường, chứ chưa phải bằng chứng rằng nó không khai
+thác rò rỉ.
+
+\textbf{Trả lời RQ3.} Các kết quả mở rộng thuộc bốn loại khác nhau và không được gộp thành một kết luận
+``không lặp lại''. (i) \emph{Có bằng chứng xác nhận:} \ossmodel{} qua ngưỡng họ 120; trên Bleve chỉ có số liệu
+mô tả cùng chiều. (ii) \emph{Ngược chiều:} \haikumodel{} tự đọc commit nên chỉ dẫn không thêm được gì, $D$
+trung bình dương; \flashmodel{} cũng tự mở diff khi không có skill (mô tả). (iii) \emph{Cùng chiều nhưng chưa
+đạt ngưỡng:} \nanomodel{} ($E=\nvendNanoE{}<120$). (iv) \emph{Chưa có bằng chứng trong thiết kế đã thử:}
+chưa có bằng chứng skill chuyển giao sang Pygments ($p=\npygP$), các model viết skill khác chưa đạt mức Holm, và công
+cụ học thứ hai chưa phân biệt được với thói quen. Các trường hợp (iii) và (iv) là chưa có bằng chứng xác
+nhận, không phải bằng chứng rằng hiện tượng không xảy ra.
+
+\subsection{Kiểm tra các công cụ đo}\label{sec:measurement}
+\textbf{Hàm chấm của gskill.} Ở commit 8c7b697, hàm chấm coi bản sửa là đạt bất cứ khi nào output của test
+có chữ ``passed'' (không phân biệt hoa thường), trừ khi có thêm ``Patch Apply
+Failed''~\cite{gskill_swe_harness}. Một bản sửa rỗng vì thế đạt ở \nfzeroLNoop{} trên \nfzeroN{} bài thuộc
+\nfzeroRepos{} repository. Cách chấm $S$ chỉ cho \nfzeroSNoop{} bài trong số đó đạt, và chấm đúng bản vá gốc
+ở ít nhất \nfzeroGoldMinPct\% số bài của mọi repository.
+
+\textbf{Các quy tắc quyết định khi không có hiệu ứng.} Từ \naaTasks{} bài của SWE-bench và SWE-bench-Live,
+mỗi bài chạy ba lần không có skill, \naaStreams{} chuỗi so sánh ``A với A'' gồm \naaTrials{} cặp đã được dựng.
+Vì hai bên giống nhau, mọi kết luận ``có cải thiện'' đều là sai. Quy tắc đơn giản ``nhận khi trung bình
+nghiêng về skill'' nhận ở \npluginOnce{} số chuỗi; quy tắc chấp nhận của GEPA nhận \ngepaNoop{} số đề xuất
+không thay đổi gì; e-process đã đăng ký nhận \ngkAdmitAA{}.
+
+\textbf{Harness của nghiên cứu.} Bản sửa rỗng giải được \nnoopOurs{} trên \nnoopOursN{} bài và bản vá gốc giải được
+\ngoldOursOk{} trên \ngoldOursN{} bài. Chấm lại hai lần toàn bộ \nrsPatches{} bản sửa không rỗng trên Jinja,
+\nrsFlips{} trên \nrsScorings{} kết quả thay đổi.
+
+\textbf{Trả lời RQ4.} Kiểm định trong báo cáo chỉ bảo đảm cho hiệu ứng trung bình trên một tập bài cố định
+trong một lần chạy (T1). Hàm chấm của công cụ học chấp nhận bản sửa rỗng ở \nfzeroLNoop{} trên \nfzeroN{} bài,
+và các quy tắc không kiểm soát sai số dễ dàng kết luận có cải thiện khi thực ra không có.
+
+%======================================================================
+\Needspace{16\baselineskip}
+\section{Quá trình thực hiện}\label{sec:process}
+\subsection{Tiến độ}
+\begin{center}\small
+\begin{tabular}{p{3.2cm}p{12.2cm}}\toprule
+Thời gian & Công việc\\\midrule
+01--05/11/2026 & Lập kế hoạch; xây dựng harness và e-process; chạy thử trên SWE-bench và SWE-bench-Live để có dữ liệu so sánh A với A; đặt ra các quy tắc làm việc.\\
+06--12/11/2026 & Chạy lại gskill trên Jinja và Bleve; các thí nghiệm gộp lịch sử, đối chứng cùng độ dài, bỏ chỉ dẫn; học lại với một commit; đăng ký và chạy phép thử xác nhận C cùng seed thứ hai.\\
+12--22/11/2026 & Mở rộng sang model agent khác, model viết skill khác, công cụ học thứ hai và agent của các hãng khác; hai lần chạy C10; lặp lại quá trình học.\\
+23/11--01/12/2026 & Viết báo cáo kỹ thuật; đóng gói mã và dữ liệu để người khác chạy lại; tự rà soát toàn bộ số liệu và câu chữ.\\
+04--08/12/2026 & Sửa theo góp ý của TS. Lê Xuân Bách: đặt C và C10 làm kết quả chính, lập bảng kết luận, bảng yếu tố của C10, ghi rõ phạm vi của khoảng bootstrap và phiên bản bộ chấm.\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Cách tổ chức công việc}
+Ngay từ đầu, nghiên cứu quy định rằng phép kiểm định chính của mỗi thí nghiệm phải được viết ra và commit
+vào kho mã trước khi chạy. Phân tích nào được thêm vào sau khi đã có dữ liệu thì được ghi là bổ sung và không
+được dùng như một xác nhận đăng ký trước, ví dụ phép đọc cuối pool cho 12 quyết định
+(Bảng~\ref{tab:registry}). Nếu cần thay đổi trước khi phân tích, thay đổi đó được ghi lại kèm ngày và lý do,
+và cách cũ vẫn được tính. Thời điểm đăng ký là thời điểm commit trong kho mã của nghiên cứu; không có bên thứ
+ba lưu giữ.
+
+Ngoài ra còn một số quy tắc khác. Mỗi con số đưa vào phân tích phải có nguồn gốc rõ ràng: lấy từ tài
+liệu đã công bố (bản gốc của 158 nguồn được lưu lại để đối chiếu), suy ra từ dữ liệu, hoặc do thiết kế thí
+nghiệm quy định. Mỗi đoạn mã mới được kiểm theo một danh sách trước khi chạy. Mỗi lỗi phát hiện ra được ghi lại
+cùng nguyên nhân và cách phòng tránh; đến cuối đợt thực tập có hơn 160 lỗi được ghi nhận và 91 bài học, và
+nhiều bài học trong số đó đã được biến thành bước kiểm tra tự động.
+
+\subsection{Kiểm tra tự động và khả năng chạy lại}
+Một script kiểm tra chạy trước mọi lần chạy có tốn chi phí, trước mỗi commit và trên máy chủ tích hợp liên
+tục: kiểm tra định dạng mã, chạy test, đối chiếu nguồn trích dẫn và chặn việc lỡ đưa khóa bí mật vào kho mã.
+Mọi con số trong báo cáo là macro của file \texttt{numbers.tex}, sinh từ file kết quả bằng
+\texttt{scripts/make\_numbers.py}; không con số nào được gõ tay, trừ phép suy ra cho C10 ở
+Mục~\ref{sec:interventions}. Phiên bản dùng cho báo cáo này:
+\begin{itemize}
+\item Kho mã của nghiên cứu (riêng tư; giảng viên hướng dẫn được mời truy cập), nhánh \texttt{main}, commit
+\texttt{84267acfd476bfbb3dddaf673e7c8c5937ffb05c}. Kết quả và vết chạy của các thí nghiệm đầu ở nhánh
+\texttt{trial} (\texttt{97cd0a5c9d69}); danh sách bài SWE-smith ở nhánh \texttt{data-snapshots}
+(\texttt{718202966d9c}); dữ liệu gốc của mọi lượt chạy ở nhánh \texttt{raw-archive} (\texttt{5c33ec394026}).
+\item Môi trường: Python~3.10 trở lên (đã chạy lại với 3.13), NumPy \nsimNumpy{}, SWE-smith 0.0.9, SWE-bench
+4.1.0, mini-swe-agent 1.17.5, gskill commit 8c7b697.
+\item Lệnh sinh lại, chạy ở thư mục gốc của kho mã:\\
+\texttt{git worktree add ../trial origin/trial}\\
+\texttt{git show origin/data-snapshots:data/instances/<file> > rows/<file>} (hai file Jinja và Bleve)\\
+\texttt{python scripts/make\_numbers.py --trial ../trial --rows rows}\\
+\texttt{python scripts/verify\_archive.py} (đối chiếu mã băm của dữ liệu gốc)\\
+\texttt{python report\_tt2/to\_vi\_numbers.py paper/numbers.tex report\_tt2/numbers.tex}
+\end{itemize}
+Ngày 13/12/2026 các lệnh trên được chạy lại: \texttt{numbers.tex} sinh ra giống hệt từng byte bản đã dùng
+(SHA-256 bắt đầu bằng \texttt{3c6c644e}), và \texttt{verify\_archive.py} báo 0 chỗ không khớp trên 644 lô dữ
+liệu gốc. Mã nguồn của báo cáo, script đổi dấu thập phân và một manifest ghi mã băm của từng file nằm trong
+thư mục \texttt{report\_tt2/} của kho mã. Gói ẩn danh trên figshare được dựng từ một commit cũ hơn và chưa
+được dựng lại cho phiên bản này, nên nguồn đúng phiên bản là kho mã ở commit nêu trên.
+
+\subsection{Sử dụng công cụ AI}
+Một agent lập trình AI (Claude Code) được dùng để viết phần lớn mã của harness, các script phân tích, mô
+phỏng và sinh số liệu, cũng như để khởi chạy thí nghiệm, soạn bản đăng ký và hỗ trợ viết. Học viên duyệt từng bản
+đăng ký và ngân sách, đọc mã, tự gán nhãn các vết chạy và chịu trách nhiệm về nội dung. Để không phụ thuộc
+vào việc đọc bằng mắt, mã còn được kiểm bằng danh sách review và test tự động, còn số liệu được kiểm bằng
+cách sinh lại từ đầu. Các model và công cụ học skill được nhắc đến trong phần kết quả là đối tượng nghiên cứu,
+không phải công cụ hỗ trợ.
+
+Một số quyết định do học viên trực tiếp đưa ra, ghi trong bản đăng ký kèm ngày, và đầu ra tương ứng:
+\begin{itemize}
+\item 06/11: duyệt chạy skill trong môi trường gộp lịch sử (bước 3 của §25), dẫn đến J2 và phép tách phần do
+lịch sử.
+\item 06/11: chọn thêm Bleve làm repository thứ hai, dẫn đến B1 và B2; ngày 07/11 dừng nhánh MemGovern, nên
+nhánh này không có trong báo cáo.
+\item 12/11: chọn phương án mạnh hơn cho phép thử xác nhận, thêm 36 bài Jinja chưa dùng, dẫn đến C trên 70 bài.
+\item 17/11: chọn chạy lại C10 đủ tám nhánh trên 70 bài thay vì dùng lượt đầu bị dừng sớm, dẫn đến kết quả C10
+trong báo cáo.
+\end{itemize}
+
+\subsection{Chi phí tính toán}
+Nếu dừng e-process ngay khi nó vượt ngưỡng, mỗi lần đánh giá lại một skill ở một phạm vi mới cần khoảng
+\ntokAdmitLo{} đến \ntokAdmitHi{} triệu token đầu vào với agent đã dùng. Con số này là ước tính nhìn lại, vì
+trên thực tế mọi bài đều được chạy đủ.
+
+%======================================================================
+\section{Thảo luận và giới hạn}\label{sec:threats}
+\subsection{Ý nghĩa}
+Một kiểm định thống kê, dù chặt chẽ, chỉ trả lời được câu hỏi điểm số có tăng hay không. Nó không phân biệt
+được điểm tăng vì agent giỏi hơn hay vì môi trường để lộ thông tin. Trong môi trường học của gskill, chỉ dẫn
+đọc lịch sử thật sự làm điểm tăng, nên một cổng kiểm định đặt bên trong vòng lặp học sẽ vẫn chấp nhận nó.
+Chỉ có phép đối chứng, trong đó nguyên nhân nghi ngờ bị loại bỏ, mới tách được hai khả năng này. Khi lịch sử được gộp ngay từ lúc học, chỉ dẫn không xuất hiện ở cả hai lần học.
+
+\subsection{Giới hạn}
+\textbf{Về đo lường.} Mọi mức cải thiện đều tính theo bộ test của benchmark. Bộ chấm đã được kiểm bằng bản sửa
+rỗng và bản vá gốc, nhưng chưa kiểm tính đúng đắn về ý nghĩa của bản sửa, chẳng hạn bằng test bổ sung hay đọc
+tay một mẫu bản sửa. Tỉ lệ giải được khi không có skill thấp (\njinjaNone{}, \nbleveNone{}, \npygNone{} trên
+100), nên các phép thử khó phát hiện trường hợp skill gây hại. Nhãn ``agent dựa vào diff'' do một người gán; chưa có người thứ hai gán độc lập để đo mức đồng thuận.
+
+\textbf{Về can thiệp.} Gộp lịch sử bỏ cùng lúc cả hai commit. C10 chỉ tách thông điệp khỏi diff trên một
+repository, một skill và một lần chạy, trong điều kiện commit xóa test vẫn còn. Các kênh khác như file trong
+image hay dấu thời gian chưa được thăm dò, và đã có một agent dùng đến bản phát hành của dự án. Mỗi môi trường
+chỉ có hai lần học, nên việc chỉ dẫn xuất hiện hay không chỉ là quan sát.
+
+\textbf{Về suy luận.} Kết luận dựa vào Giả định~\ref{ass:indep}, vốn chỉ kiểm được một phần. Kiểm định cuối
+tập là phân tích bổ sung cho 12 so sánh đã đăng ký. Với các so sánh có nhánh chạy ở những lần khác nhau (J, B,
+P), khác biệt giữa các lần chạy nằm lẫn trong kết quả.
+
+\textbf{Về phạm vi.} Các lần chạy xác nhận trên Jinja chỉ dùng một model agent. Với các model viết skill của
+hãng khác và với công cụ học thứ hai, thiết kế đã thử chưa cho bằng chứng xác nhận; đó là thiếu bằng chứng,
+không phải bằng chứng ngược lại. Vì vậy kết luận ``công cụ học biến rò rỉ thành chỉ dẫn'' hiện chỉ được nêu
+cho gskill.
+
+%======================================================================
+\section{Kết luận}\label{sec:concl}
+\subsection{Kết luận}
+Mức cải thiện đo trên một benchmark chỉ nói lên điều gì đó trong đúng phạm vi đã đo, và bản thân môi trường
+đánh giá cũng là một phần của phạm vi ấy. Trên SWE-smith, công cụ học của gskill đã biến hai commit còn sót
+lại từ quá trình dựng benchmark thành lời khuyên cho agent. Trên \ncfN{} bài Jinja không có mô tả, khi so sánh
+trong cùng một lần chạy, phép thử đăng ký trước xác nhận mức cải thiện phụ thuộc vào hai commit này, và thí
+nghiệm C10 cho thấy thứ được khai thác là đoạn mã trước khi có lỗi. Con số trên toàn bộ 100 bài (\nleak{}
+trên \njinjaGain{}) chỉ mang tính mô tả. Với agent tự đọc lịch sử, chỉ dẫn không thêm được gì và hiệu ứng ngược chiều;
+với công cụ học thứ hai và các model viết skill khác, thiết kế đã thử chưa cho bằng chứng xác nhận. Phần cải thiện còn lại sau khi bỏ hai commit vẫn qua kiểm định cho tập bài và lần chạy
+của nó. Bài học rút ra là khi đánh giá một skill học tự động, cần có phép đối chứng loại bỏ nguyên nhân nghi
+ngờ và cần nói rõ kiểm định đang bảo đảm cho điều gì.
+
+\subsection{Những điều rút ra}
+Đợt thực tập cho thấy một con số đúng vẫn có thể được giải thích sai, và cách duy nhất để biết là
+thiết kế thí nghiệm trong đó nguyên nhân nghi ngờ bị lấy đi. Góp ý của giảng viên hướng dẫn cũng nhấn mạnh rằng mỗi kết luận phải đi kèm đúng tập dữ liệu, cách chạy và phép kiểm định của nó; một phép thử trên tập con
+không thể dùng để xác nhận một con số trên toàn bộ tập. Việc đăng ký trước và ghi lại mọi lỗi tốn thời gian,
+nhưng nhờ vậy tránh được việc vô tình chọn cách phân tích theo kết quả. Cuối cùng, công cụ AI giúp làm
+nhanh hơn rất nhiều, nhưng chỉ đáng tin khi đi kèm các bước kiểm tra độc lập như test, review và sinh lại số
+liệu.
+
+\subsection{Hướng phát triển}
+\begin{itemize}
+\item Mời một người thứ hai gán nhãn độc lập cho một phần các lượt ``dựa vào diff'', giữ cả các trường hợp
+chưa rõ, để đo mức đồng thuận.
+\item Chạy lại quá trình học với log được lưu đầy đủ từ đầu đến cuối, để quan sát trực tiếp thời điểm chỉ dẫn
+được viết ra.
+\item Kiểm tra tính đúng đắn về ý nghĩa của một mẫu bản sửa bằng test bổ sung hoặc đọc tay.
+\end{itemize}
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

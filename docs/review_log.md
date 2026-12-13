@@ -1783,3 +1783,15 @@ Thầy đọc bản build cục bộ từ commit `0c11f5561e1036338cf2be3a2908ef
 - Câu cũ "an author reviewed the registrations, the code and the generated numbers" nói rộng hơn việc đã làm (không có bản ghi tác giả tự kiểm từng con số). Câu mới chỉ nói điều có bằng chứng: tác giả duyệt từng bản đăng ký và ngân sách (CLAUDE.md, các câu duyệt có ngày) và đọc mã (@thuthuy xác nhận); mã còn được kiểm theo danh sách review và test tự động; con số được kiểm bằng việc sinh lại trong gói tái lập (R-112).
 - Người chấm thứ hai: chưa có; bài giữ ghi chú giới hạn ở Threats (R-114).
 - **Kiểm:** PDF 0 overfull, `ease_pdf_check` PASS (bài chính tới trang 10); preflight chạy ở pre-commit.
+
+## R-116. Báo cáo Thực tập 2 theo góp ý của thầy 13/12 (13/12/2026; 0 USD)
+
+Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả chưa đạt ngưỡng) và P2 (Hình 1, D, tái lập, cỡ chữ). Không chạy thí nghiệm mới.
+- **Nguồn của từng sửa:**
+  - Giờ đăng ký và giờ kết quả đầu: chạy lại `scripts/registration_timeline.py` (sau `git fetch --unshallow` và lấy nhánh `pilot-snapshots`). 85 dòng; không mục nào có kết quả trước khi đăng ký.
+  - J2 (§25 bước 3) và B (§25 bước 4) không có dòng riêng trong timeline, nên lấy bằng `git log -S` trên dòng tiêu đề. V1–V3: ghi chú 40-5 của `kaggle/preregistration_s40.md`, `git log -S` cho câu "ngưỡng 3/α = 120", commit `d8a34c58` lúc 17/11 02:14; phiên C4′ đầu tiên vào 19/11 (ghi chú 40-10).
+  - C10: phép suy ra từ `results/c10r_analysis.json`. Có n = 70, 40 âm, 0 dương, mean_D = −0,292857, tức tổng = −20,5. Vì D âm chỉ nhận −1/2 hoặc −1, phải có đúng 1 bài D = −1. Kiểm: 1,25³⁹ × 1,5 = 9027,8, khớp E = 9027,797.
+- **Tái lập:** tại `84267acf`, `make_numbers.py --trial <origin/trial> --rows <data-snapshots>` cho `paper/numbers.tex` giống hệt (SHA-256 `3c6c644e…`). `verify_archive.py`: 644 lô, 0 chỗ không khớp. `report_tt2/to_vi_numbers.py` cho `numbers.tex` của báo cáo giống hệt bản đã dùng (sau khi thêm quy tắc yes/no).
+- **Kiểm PDF:** XeLaTeX 0 lỗi, 0 overfull; 20 trang (19 trang đánh số, tăng 2 so với bản trước, do Bảng 2 mới và Hình 1 hai nhánh); 0 chữ "tôi"; 0 chữ yes/no; không chỗ chuyển trang nào cắt đoạn văn bởi bảng hoặc hình.
+- **Còn mở cho paper EASE:** câu về bootstrap (dòng 258) và các câu về kết quả âm nên rà theo L92 ở vòng sửa sau; chưa sửa trong lần này.
+- A168, L92.
