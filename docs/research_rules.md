@@ -167,6 +167,9 @@ Mỗi mục lấy từ một lỗi đã xảy ra (số trong ngoặc là mã l�
 **Biến môi trường qua ranh giới người dùng (L70)**
 - [ ] Lệnh chạy dưới người dùng khác (`sudo`, môi trường sạch) nhận từng biến cần thiết một cách tường minh, và có một bước kiểm 0 USD dưới đúng người dùng đó xác nhận khóa nạp được trước lần gọi có phí đầu tiên. Đọc mọi cảnh báo trong log của lượt chạy thử.
 
+**Bản viết lại giữ phép thử của từng con số (L93)**
+- [ ] Mỗi E, p, bài vượt ngưỡng trong bản viết lại ghi kèm phép thử, giả thuyết không (theo từng bài hay trung bình pool) và trạng thái đăng ký; đã đối chiếu với bản gốc (A169).
+
 **Câu tuyệt đối khớp với từng mục; kết quả âm; khoảng bootstrap (L92)**
 - [ ] Mỗi câu "mọi/tất cả/không" về quy trình đã đối chiếu với bản đăng ký và nêu ngoại lệ (ví dụ phân tích bổ sung sau dữ liệu). Kết quả không đạt ngưỡng viết "chưa có bằng chứng xác nhận", tách khỏi kết quả ngược chiều. Khoảng bootstrap theo task gọi là khoảng mô tả, không là khoảng tin cậy cho T1. Macro chuyển ngôn ngữ đi qua script có quy tắc cho cả chữ (A168).
 

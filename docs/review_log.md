@@ -1796,3 +1796,7 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
 - **Còn mở cho paper EASE:** câu về bootstrap (dòng 258) và các câu về kết quả âm nên rà theo L92 ở vòng sửa sau; chưa sửa trong lần này.
 - A168, L92.
 - **Sửa thêm 13/12:** §6.3 ghi kho mã là "riêng tư". Thực tế kho đang công khai: `gh api repos/...` trả `visibility: public`, và @thuthuy xác nhận "tôi không để private github". Đã đổi thành link công khai; cập nhật mã băm trong `report_tt2/MANIFEST.sha256`.
+- **Phản biện thêm 13/12 (bạn đọc), hai điểm:**
+  - (1) Báo cáo trộn e-process tuần tự với Mệnh đề 1 (A169, L93). Em đã sửa theo `docs/method_end_of_pool.md` §7 và §35 của bản đăng ký: phép đăng ký của C là e-process tuần tự, cho giả thuyết không theo từng bài, vượt ngưỡng ở bài 36 với p = 4,2·10⁻⁴; E = 3,1×10³ là phép đọc cuối pool, bổ sung.
+  - (2) Artifact đúng phiên bản. Đã tải zip GitHub của `84267acf` (main), `97cd0a5c` (trial) và `71820296` (data-snapshots), giải nén vào thư mục không có git, chạy `PYTHONPATH=src:. python scripts/make_numbers.py`. Kết quả: `paper/numbers.tex` giống hệt (SHA-256 `3c6c644e…`), và `numbers.tex` của báo cáo cũng giống hệt. Mã băm của zip không được ghi, vì GitHub sinh zip lúc tải nên không bảo đảm ổn định. Gói figshare vẫn là bản cũ, và báo cáo nói vậy.
+  - PDF: 21 trang (20 trang đánh số), 0 dòng tràn lề, không trang nào cắt đoạn văn bởi bảng hay hình.

@@ -101,7 +101,7 @@ commit dùng để chèn lỗi và commit xóa các test tái hiện lỗi. Như
 trước khi lỗi bị chèn vào.
 
 Trên một tập cố định gồm \ncfN{} bài không có mô tả lỗi, hai phiên bản môi trường (giữ nguyên lịch sử và rút lịch sử về một commit) được so sánh trong cùng một lần chạy. Mức cải thiện do skill lớn hơn khi còn hai
-commit ở \ncfFor{} bài và nhỏ hơn ở \ncfAgainst{} bài; phép kiểm định đã đăng ký trước cho $E=\neopL$, vượt
+commit ở \ncfFor{} bài và nhỏ hơn ở \ncfAgainst{} bài; e-process đã đăng ký trước vượt ngưỡng 40 ở bài thứ \ncfCross{}, và phép đọc cuối pool (bổ sung) cho $E=\neopL$, vượt
 xa ngưỡng 40. Một thí nghiệm khác dựng lại lịch sử sao cho vẫn giữ tên commit và commit xóa test, chỉ bỏ
 đi đoạn mã trước khi có lỗi; kết quả ($E=\nctrACE$) cho thấy chính đoạn mã đó là thứ skill khai thác. Trên
 toàn bộ 100 bài kiểm tra, mức cải thiện giảm từ \njinjaGain{} còn \njinjaLFGain{} khi bỏ lịch sử, nhưng hai
@@ -192,7 +192,9 @@ này về sau trở thành một trong các phép đối chứng chính của ng
 Mỗi bài cho hai kết quả, có skill và không skill, nên dữ liệu là dữ liệu cặp. Kiểm định dấu chỉ dùng các
 cặp có kết quả khác nhau. E-value là một đại lượng không âm có kỳ vọng tối đa bằng 1 khi giả thuyết không
 đúng; theo bất đẳng thức Markov, xác suất để nó vượt $1/\alpha$ không quá $\alpha$. E-process áp dụng ý
-tưởng này tuần tự qua từng bài~\cite{waudby_smith_ramdas}, cho phép dừng sớm. Khi có nhiều phép kiểm định
+tưởng này tuần tự qua từng bài~\cite{waudby_smith_ramdas} và cho phép dừng sớm, nhưng với một giả thuyết không
+hẹp hơn: theo một thứ tự bài cố định trước, ở từng bài, kỳ vọng có điều kiện theo các bài trước không nghiêng
+về skill (Mục~\ref{sec:registered}). Khi có nhiều phép kiểm định
 cùng lúc, thủ tục Holm~\cite{holm} được sử dụng. Phép kiểm định chính của mỗi thí nghiệm được viết ra và
 commit vào kho mã trước khi chạy. Những phân tích thêm vào sau khi đã có dữ liệu được ghi rõ là bổ sung
 (Mục~\ref{sec:registered}, Bảng~\ref{tab:registry}).
@@ -226,15 +228,6 @@ Bảng~\ref{tab:inventory} gom các thí nghiệm theo kết luận mà chúng h
 can thiệp, tập bài, cách chạy, phép kiểm định và kết quả. ``Cùng job'' nghĩa là các nhánh của một bài chạy
 song song trong cùng một lần; ở các thí nghiệm còn lại, các nhánh chạy ở những lần khác nhau. Hình~\ref{fig:design}
 cho thấy vị trí của từng câu hỏi trong thiết kế.
-
-Hai ký hiệu dùng trong các bảng được định nghĩa ở đây (đầy đủ ở Mục~\ref{sec:certified}). Với bài $i$,
-$Z_i=\ell_i(\text{skill})-\ell_i(\text{none})\in\{-1,0,1\}$, trong đó $\ell=1$ nếu bài không được giải;
-$Z_i<0$ khi skill có ích. Khi so hai môi trường $a$ và $b$ trên cùng một bài, đại lượng
-\[D_i=\tfrac12\bigl(Z_i^{a}-Z_i^{b}\bigr)\]
-là hiệu của hai hiệu (difference-in-differences): mức có ích của skill ở $a$ trừ mức có ích ở $b$. Vì
-$Z_i^a-Z_i^b\in[-2,2]$, phép chia cho 2 đưa $D_i$ về $[-1,1]$, cùng miền với $Z_i$, nên Mệnh
-đề~\ref{prop:eop} áp dụng nguyên vẹn khi thay $Z_i$ bằng $D_i$. $D_i<0$ khi skill giúp nhiều hơn ở $a$.
-Với C và V1--V3, $a$ là lịch sử gốc và $b$ là một commit; với C10, $a=\Hship$ và $b=\Hemp$.
 
 \begin{figure}[H]\centering
 \resizebox{\linewidth}{!}{%
@@ -274,15 +267,16 @@ J, B, S, P, A, X và V1--V3 đều thuộc nhánh này. Skill của R được �
 \caption{Luận điểm và các thí nghiệm hỗ trợ. Cột phép thử: phép đã đăng ký trước (``sign'': kiểm định
 dấu chính xác; ``e-proc.'': e-process), kèm trong ngoặc ngưỡng của phép đọc cuối pool. Với các dòng 100
 task, phép đọc cuối pool (ngưỡng 40 cho từng quyết định, 480 cho họ 12 quyết định) là phân tích bổ sung
-sau dữ liệu, nên cột kết quả ghi ``đạt'' chứ không ghi ``chứng nhận''; chỉ C, C10 và V1--V3 có phép thử
-chính đăng ký trước ở ngưỡng ghi trong bảng (Bảng~\ref{tab:registry}). Mọi estimand là đại lượng T1
+sau dữ liệu, nên cột kết quả ghi ``đạt'' chứ không ghi ``chứng nhận''; chỉ C (e-process tuần tự), C10 và V1--V3 (cuối pool) có phép thử
+chính đăng ký trước ở ngưỡng ghi trong bảng (Bảng~\ref{tab:registry}). $D_i=(Z_i^{a}-Z_i^{b})/2\in[-1,1]$: hiệu của hai hiệu
+giữa hai môi trường $a$, $b$ trên bài $i$, định nghĩa ngay dưới bảng. Mọi estimand là đại lượng T1
 (Mục~\ref{sec:certified}). Mã thí nghiệm S1--S3, L2 khác với bộ chấm $S$, $L$; C khác với trạng thái lượt
 chạy $C$.}
 \label{tab:inventory}
 \begin{tabular}{@{}L{1.15cm}L{3.3cm}L{2.9cm}L{2.3cm}L{2.6cm}L{2.6cm}@{}}\toprule
 Mã & Can thiệp & Task (cohort) & Cách chạy & Phép thử (ngưỡng) & Kết quả\\\midrule
 \multicolumn{6}{@{}p{15.6cm}}{\emph{RQ1, xác nhận: trên task không mô tả, mức tăng phụ thuộc vào hai commit; estimand $\sum_i\mathbb{E}[D_i\mid C]$ trên pool cố định}}\\
-C & gốc so với một commit & 34 test (seed 51) + 36 mới & cùng job mỗi task & e-proc. (40) & chứng nhận; cũng đạt 480\\
+C & gốc so với một commit & 34 test (seed 51) + 36 mới & cùng job mỗi task & e-proc. tuần tự (40) & bác bỏ ở bài \ncfCross{}; cuối pool đạt 480 (bổ sung)\\
 C10 & bốn lịch sử (Bảng~\ref{tab:c10}) & 70 task của C & cùng job & cuối pool (40) & chứng nhận\\\midrule
 \multicolumn{6}{@{}p{15.6cm}}{\emph{RQ1 trên 100 task test: mỗi mức tăng là luận điểm T1 cho pool và lượt của nó; hiệu của các mức tăng là mô tả}}\\
 J1, J2 & không; lịch sử $\to$ một commit & Jinja test, 100 & 2 lượt, cùng ngày & sign (40; 480) & đạt 40 và 480\\
@@ -304,6 +298,16 @@ L2 & bộ học thứ hai (XRepoSkill) & 31 và 12 issue & -- & Fisher một ph�
 G & model agent thứ hai & Jinja, 34 không mô tả & cùng job & mô tả & --\\
 \bottomrule\end{tabular}
 \end{table}
+
+Hai ký hiệu dùng trong Bảng~\ref{tab:inventory} và các bảng sau được định nghĩa ở đây (đầy đủ ở Mục~\ref{sec:certified}). Với bài $i$,
+$Z_i=\ell_i(\text{skill})-\ell_i(\text{none})\in\{-1,0,1\}$, trong đó $\ell=1$ nếu bài không được giải;
+$Z_i<0$ khi skill có ích. Khi so hai môi trường $a$ và $b$ trên cùng một bài, đại lượng
+\[D_i=\tfrac12\bigl(Z_i^{a}-Z_i^{b}\bigr)\]
+là hiệu của hai hiệu (difference-in-differences): mức có ích của skill ở $a$ trừ mức có ích ở $b$. Vì
+$Z_i^a-Z_i^b\in[-2,2]$, phép chia cho 2 đưa $D_i$ về $[-1,1]$, cùng miền với $Z_i$, nên Mệnh
+đề~\ref{prop:eop} áp dụng nguyên vẹn khi thay $Z_i$ bằng $D_i$. $D_i<0$ khi skill giúp nhiều hơn ở $a$.
+Với C và V1--V3, $a$ là lịch sử gốc và $b$ là một commit; với C10, $a=\Hship$ và $b=\Hemp$.
+
 
 %======================================================================
 \section{Phương pháp kiểm định}\label{sec:certified}
@@ -376,6 +380,22 @@ phép kiểm định chính, đăng ký trước, cho C10 và cho ba agent của
 kiểm soát sai số của nó: C10 dùng ngưỡng 40, V1--V3 là một nhóm ba phép thử nên dùng ngưỡng $3/\alpha=120$,
 còn 12 quyết định được đọc thêm như một nhóm với ngưỡng 480. Không có hiệu chỉnh chung cho tất cả các thí nghiệm, nên báo cáo không đưa ra một tỉ lệ sai cho toàn bộ nghiên cứu.
 
+\textbf{Hai loại bảo đảm.} Báo cáo dùng hai phép thử dựa trên cùng dạng tích nhưng có bảo đảm khác nhau, và
+không trộn chúng:
+\begin{itemize}
+\item \emph{E-process tuần tự đã đăng ký.} Hợp lệ ở mọi thời điểm (cho phép dừng sớm) cho giả thuyết không
+\emph{theo từng bài}: theo thứ tự bài cố định trước, không bài nào có kỳ vọng có điều kiện, theo các bài
+trước, nghiêng về skill. Thời điểm vượt ngưỡng đầu tiên được báo cáo như chỗ một lượt chạy \emph{lẽ ra} có
+thể dừng; vì mọi bài đều đã chạy, con số này là nhìn lại.
+\item \emph{Phép đọc cuối pool (Mệnh đề~\ref{prop:eop}).} Hợp lệ cho giả thuyết không về \emph{trung bình
+pool}, yếu hơn và vì vậy gần với câu hỏi T1 hơn, nhưng chỉ khi $E$ được đọc một lần sau khi đủ $N$ bài; không
+cho phép dừng sớm. Trong báo cáo, chữ ``chứng nhận'' chỉ dùng cho phép này.
+\end{itemize}
+Với C, phép thử chính đã đăng ký là e-process tuần tự: nó vượt 40 ở bài thứ \ncfCross{} ($p$ hợp lệ mọi
+thời điểm $\ncfP$), nên bác bỏ giả thuyết không theo từng bài. Kết luận về trung bình pool của C ($E=\neopL$)
+đến từ phép đọc cuối pool, được thêm sau khi đã có dữ liệu của C, nên là bổ sung. Với C10 và V1--V3, phép đọc
+cuối pool là phép thử chính đăng ký trước và không có phép dừng sớm nào được dùng.
+
 Bảng~\ref{tab:registry} ghi cho từng thí nghiệm mục đăng ký, commit đầu tiên chứa mục đó, thời điểm commit
 và thời điểm file kết quả đầu tiên được công bố. Các thời điểm được sinh lại bằng
 \texttt{scripts/registration\_timeline.py} từ lịch sử git; với mọi mục, kết quả đầu tiên xuất hiện sau
@@ -404,6 +424,7 @@ V1--V3 & s40, 40-5 & \texttt{d8a34c58} & 17/11 02:14 $\to$ 19/11 & 70 bài của
 \end{table}
 
 %======================================================================
+\Needspace{12\baselineskip}
 \section{Kết quả}\label{sec:results}
 \subsection{Mức cải thiện và kiểm định}\label{sec:gain}
 Bảng~\ref{tab:decisions} tổng hợp 12 quyết định đã đăng ký. Phép đọc cuối tập trong bảng là phân tích bổ
@@ -417,7 +438,7 @@ cung cấp, đều thuộc B2.
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{2.5pt}
 \caption{12 quyết định đăng ký (bộ chấm $S$). Mức tăng: hiệu số task resolve trên mỗi task, kèm khoảng
 bootstrap mô tả 95\% theo task của lượt chạy (KMT, Mục~\ref{sec:certified}). $E$: thống kê cuối pool
-($\lambda=0{,}5$), phân tích bổ sung sau dữ liệu (§42); cột ``$\ge40$'': $E\ge40$; ``họ'': cũng $\ge480$. Tuần tự: task đầu tiên mà e-process đăng ký vượt 40, nhìn lại (mọi task đều đã chạy).
+($\lambda=0{,}5$), phân tích bổ sung sau dữ liệu (§42); cột ``$\ge40$'': $E\ge40$; ``họ'': cũng $\ge480$. Tuần tự: task đầu tiên mà e-process đăng ký vượt 40 (giả thuyết không theo từng bài), nhìn lại vì mọi task đều đã chạy.
 $b/c$: số task chỉ resolve khi có / không có skill. S3 và C dùng
 $D_i=(Z_i^{\text{gốc}}-Z_i^{\text{một commit}})/2$.}
 \label{tab:decisions}
@@ -449,7 +470,7 @@ commit hoặc lịch sử. Theo chính hàm chấm của gskill, các bản có 
 \nlrnBleveValNoHist{} trên Bleve). Tiếc là gskill ghi đè log của nửa đầu quá trình học khi chạy tiếp, nên lời gọi đầu tiên đã viết ra chỉ dẫn không còn. Hình~\ref{fig:mech} phân biệt các bước đo được và bước phải suy ra.
 
 \begin{figure}[H]\centering
-\resizebox{\linewidth}{!}{%
+\resizebox{0.78\linewidth}{!}{%
 \begin{tikzpicture}[node distance=5mm and 6mm, every node/.style={font=\small,align=center},
   box/.style={draw,rounded corners=2pt,inner sep=3pt,minimum height=12mm,text width=30mm},
   arr/.style={-{Stealth[length=1.5mm]}},inf/.style={arr,dashed}]
@@ -562,7 +583,9 @@ Vì vậy, trước khi mở bất kỳ kết quả nào của seed thứ hai, m
 hiệu ứng sẽ rõ nhất: \ncfOld{} bài kiểm tra không có mô tả (đã dùng với seed 41, nay chạy lại với seed 51),
 nối thêm \ncfNew{} bài Jinja chưa từng dùng (lấy theo thứ tự trong bộ dữ liệu), cũng với bốn nhánh
 (Hình~\ref{fig:timeline}). Kết quả: \ncfFor{} bài nghiêng về môi trường gốc và \ncfAgainst{} bài nghiêng về
-môi trường một commit ($E=\neopL$; e-process vượt ngưỡng ở bài thứ \ncfCross{}). Chia theo nhóm, \ncfOldFor{}
+môi trường một commit. E-process đã đăng ký vượt ngưỡng 40 ở bài thứ \ncfCross{} ($p=\ncfP$, hợp lệ mọi thời
+điểm, cho giả thuyết không theo từng bài); phép đọc cuối pool, bổ sung sau dữ liệu, cho $E=\neopL$ trên trung
+bình pool (Mục~\ref{sec:registered}). Chia theo nhóm, \ncfOldFor{}
 trên \ncfOld{} bài cũ và \ncfNewFor{} trên \ncfNew{} bài mới nghiêng về môi trường gốc.
 
 \begin{figure}[H]\centering
@@ -583,8 +606,9 @@ seed thứ hai. Giờ UTC của commit và của lượt công bố.}
 \label{fig:timeline}
 \end{figure}
 
-\textbf{Trả lời RQ1.} Trên \ncfN{} bài Jinja không có mô tả, khi so sánh trong cùng một lần chạy, phép thử
-đăng ký trước C cho thấy mức cải thiện của skill phụ thuộc vào hai commit, và C10 cho thấy sự phụ thuộc cần
+\textbf{Trả lời RQ1.} Trên \ncfN{} bài Jinja không có mô tả, khi so sánh trong cùng một lần chạy, e-process
+đăng ký trước của C (giả thuyết không theo từng bài) và phép đọc cuối pool bổ sung (trung bình pool) đều cho
+thấy mức cải thiện của skill phụ thuộc vào hai commit, và C10 cho thấy sự phụ thuộc cần
 đến mã trước lỗi. Trên toàn bộ 100 bài, chỉ có số liệu mô tả: \nleak{} trên mức cải thiện \njinjaGain{}
 khi các nhánh chạy ở hai lần khác nhau, và \nsdLeak{} (không qua kiểm định) khi chạy chung.
 
@@ -721,8 +745,14 @@ Mục~\ref{sec:interventions}. Phiên bản dùng cho báo cáo này:
 Ngày 13/12/2026 các lệnh trên được chạy lại: \texttt{numbers.tex} sinh ra giống hệt từng byte bản đã dùng
 (SHA-256 bắt đầu bằng \texttt{3c6c644e}), và \texttt{verify\_archive.py} báo 0 chỗ không khớp trên 644 lô dữ
 liệu gốc. Mã nguồn của báo cáo, script đổi dấu thập phân và một manifest ghi mã băm của từng file nằm trong
-thư mục \texttt{report\_tt2/} của kho mã. Gói ẩn danh trên figshare được dựng từ một commit cũ hơn và chưa
-được dựng lại cho phiên bản này, nên nguồn đúng phiên bản là kho mã ở commit nêu trên.
+thư mục \texttt{report\_tt2/} của kho mã.
+
+\textbf{Artifact đúng phiên bản.} Mỗi commit nêu trên tải được thành một file zip độc lập tại
+\url{https://github.com/dinhthithuthuyduphong-bot/gatekeeper/archive/<commit>.zip}. Ngày 13/12/2026, từ
+ba file zip của các commit \texttt{84267acf} (\texttt{main}), \texttt{97cd0a5c} (\texttt{trial}) và \texttt{71820296} (\texttt{data-snapshots}), giải nén vào một thư mục không
+có lịch sử git, \texttt{make\_numbers.py} sinh lại \texttt{numbers.tex} giống hệt từng byte, và
+\texttt{numbers.tex} của báo cáo cũng giống hệt. Gói ẩn danh trên figshare dùng cho việc nộp bài được dựng từ
+một commit cũ hơn và chưa được dựng lại cho phiên bản này; nó không phải artifact của báo cáo.
 
 \subsection{Sử dụng công cụ AI}
 Một agent lập trình AI (Claude Code) được dùng để viết phần lớn mã của harness, các script phân tích, mô
@@ -782,7 +812,8 @@ cho gskill.
 Mức cải thiện đo trên một benchmark chỉ nói lên điều gì đó trong đúng phạm vi đã đo, và bản thân môi trường
 đánh giá cũng là một phần của phạm vi ấy. Trên SWE-smith, công cụ học của gskill đã biến hai commit còn sót
 lại từ quá trình dựng benchmark thành lời khuyên cho agent. Trên \ncfN{} bài Jinja không có mô tả, khi so sánh
-trong cùng một lần chạy, phép thử đăng ký trước xác nhận mức cải thiện phụ thuộc vào hai commit này, và thí
+trong cùng một lần chạy, e-process đăng ký trước của C bác bỏ giả thuyết không theo từng bài và phép đọc cuối pool bổ sung cho cùng
+chiều trên trung bình pool: mức cải thiện phụ thuộc vào hai commit này, và thí
 nghiệm C10 cho thấy thứ được khai thác là đoạn mã trước khi có lỗi. Con số trên toàn bộ 100 bài (\nleak{}
 trên \njinjaGain{}) chỉ mang tính mô tả. Với agent tự đọc lịch sử, chỉ dẫn không thêm được gì và hiệu ứng ngược chiều;
 với công cụ học thứ hai và các model viết skill khác, thiết kế đã thử chưa cho bằng chứng xác nhận. Phần cải thiện còn lại sau khi bỏ hai commit vẫn qua kiểm định cho tập bài và lần chạy
