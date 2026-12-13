@@ -766,3 +766,7 @@ Mỗi lỗi ở `docs/audit_pilot.md` (A1–A35) được nhóm theo **nguyên n
   - Kết quả không đạt ngưỡng viết là "chưa có bằng chứng xác nhận trong thiết kế đã thử", và tách khỏi kết quả ngược chiều.
   - Mỗi khoảng ghi rõ nó lấy mẫu lại cái gì; chỉ gọi là khoảng tin cậy cho đại lượng mà phép lấy mẫu giữ cố định đúng như định nghĩa của đại lượng đó.
   - Khi chuyển macro sang ngôn ngữ khác, dùng script chuyển có quy tắc cho cả số và chữ, rồi tìm trong PDF các từ của ngôn ngữ gốc.
+
+## L93. Khi viết lại một văn bản đã chặt sang dạng khác (báo cáo, tóm tắt), mỗi con số kiểm định phải mang theo phép thử và giả thuyết không của nó (A169)
+- **Nguyên nhân gốc:** tôi viết lại paper thành báo cáo tiếng Việt theo đoạn văn, không theo từng cặp (con số, phép thử). Câu phân biệt e-process tuần tự với phép cuối pool trong paper bị lược, và E cuối pool được gán cho phép đăng ký của C.
+- **Phòng ngừa:** trước khi gửi một bản viết lại, lập danh sách mọi con số kiểm định (E, p, bài vượt ngưỡng). Với mỗi con số, ghi phép thử, giả thuyết không, đăng ký trước hay bổ sung, rồi đối chiếu với câu tương ứng trong bản gốc.
