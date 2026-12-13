@@ -21,7 +21,7 @@ Ký hiệu người làm: 🤖 = làm được ngay trong repo + GitHub Actions 
 
 ### Trạng thái 13/12/2026: báo cáo Thực tập 2 sửa theo góp ý của thầy (R-116)
 
-- Nguồn báo cáo ở `report_tt2/` (main.tex, script đổi dấu thập phân, MANIFEST.sha256). Đã sửa ba điểm P1 (đăng ký trước, khoảng bootstrap mô tả, kết quả chưa đạt ngưỡng) và P2 (Hình 1 hai nhánh, định nghĩa D, tái lập, cỡ chữ); 0 USD (A168, L92). Hai vòng phản biện của bạn đọc cùng ngày: tách hai loại bảo đảm (A169, L93); SHA đầy đủ, sửa tiền tố raw-archive, tách Flash khỏi nhóm ngược chiều, preflight [report hashes] (A170, L94).
+- Nguồn báo cáo ở `report_tt2/` (main.tex, script đổi dấu thập phân, MANIFEST.sha256). Đã sửa ba điểm P1 (đăng ký trước, khoảng bootstrap mô tả, kết quả chưa đạt ngưỡng) và P2 (Hình 1 hai nhánh, định nghĩa D, tái lập, cỡ chữ); 0 USD (A168, L92). Hai vòng phản biện của bạn đọc cùng ngày: tách hai loại bảo đảm (A169, L93); SHA đầy đủ, sửa tiền tố raw-archive, tách Flash khỏi nhóm ngược chiều, preflight [report hashes] (A170, L94). Góp ý vòng hai của thầy: giới hạn của bảng thời gian đăng ký, estimand của C ở Bảng 1, lệnh tái lập ghim SHA và `verify_archive.py --rev` (A171, L95). Thầy cho chốt TT2 sau vòng này.
 - Việc còn lại cho paper EASE: rà câu bootstrap và câu về kết quả âm theo L92.
 
 ### Trạng thái 04/12/2026: đã sửa theo góp ý của thầy (R-114)

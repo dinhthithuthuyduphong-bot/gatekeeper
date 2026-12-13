@@ -195,9 +195,10 @@ cặp có kết quả khác nhau. E-value là một đại lượng không âm c
 tưởng này tuần tự qua từng bài~\cite{waudby_smith_ramdas} và cho phép dừng sớm, nhưng với một giả thuyết không
 hẹp hơn: theo một thứ tự bài cố định trước, ở từng bài, kỳ vọng có điều kiện theo các bài trước không nghiêng
 về skill (Mục~\ref{sec:registered}). Khi có nhiều phép kiểm định
-cùng lúc, thủ tục Holm~\cite{holm} được sử dụng. Phép kiểm định chính của mỗi thí nghiệm được viết ra và
-commit vào kho mã trước khi chạy. Những phân tích thêm vào sau khi đã có dữ liệu được ghi rõ là bổ sung
-(Mục~\ref{sec:registered}, Bảng~\ref{tab:registry}).
+cùng lúc, thủ tục Holm~\cite{holm} được sử dụng. Quy trình của nghiên cứu yêu cầu phép kiểm định chính
+của mỗi thí nghiệm được viết ra và commit vào kho mã trước khi chạy; Bảng~\ref{tab:registry} cho thứ tự ghi
+nhận trong git, với các giới hạn nêu ở Mục~\ref{sec:registered}. Những phân tích thêm vào sau khi đã có dữ
+liệu được ghi rõ là bổ sung.
 
 %======================================================================
 \section{Thiết lập nghiên cứu}\label{sec:setting}
@@ -269,14 +270,17 @@ dấu chính xác; ``e-proc.'': e-process), kèm trong ngoặc ngưỡng của p
 task, phép đọc cuối pool (ngưỡng 40 cho từng quyết định, 480 cho họ 12 quyết định) là phân tích bổ sung
 sau dữ liệu, nên cột kết quả ghi ``đạt'' chứ không ghi ``chứng nhận''; chỉ C (e-process tuần tự), C10 và V1--V3 (cuối pool) có phép thử
 chính đăng ký trước ở ngưỡng ghi trong bảng (Bảng~\ref{tab:registry}). $D_i=(Z_i^{a}-Z_i^{b})/2\in[-1,1]$: hiệu của hai hiệu
-giữa hai môi trường $a$, $b$ trên bài $i$, định nghĩa ngay dưới bảng. Mọi estimand là đại lượng T1
-(Mục~\ref{sec:certified}). Mã thí nghiệm S1--S3, L2 khác với bộ chấm $S$, $L$; C khác với trạng thái lượt
+giữa hai môi trường $a$, $b$ trên bài $i$, định nghĩa ngay dưới bảng. Estimand ghi ở dòng tiêu đề mỗi
+nhóm là trung bình pool, đại lượng T1 của phép đọc cuối pool (Mục~\ref{sec:certified}). Riêng dòng C, phép thử
+chính đã đăng ký là e-process tuần tự, bác bỏ giả thuyết không theo từng bài (Mục~\ref{sec:registered});
+bác bỏ giả thuyết này không đồng nghĩa với chứng nhận trung bình pool, và kết luận về trung bình pool của C
+chỉ đến từ phép đọc cuối pool bổ sung. Mã thí nghiệm S1--S3, L2 khác với bộ chấm $S$, $L$; C khác với trạng thái lượt
 chạy $C$.}
 \label{tab:inventory}
 \begin{tabular}{@{}L{1.15cm}L{3.3cm}L{2.9cm}L{2.3cm}L{2.6cm}L{2.6cm}@{}}\toprule
 Mã & Can thiệp & Task (cohort) & Cách chạy & Phép thử (ngưỡng) & Kết quả\\\midrule
 \multicolumn{6}{@{}p{15.6cm}}{\emph{RQ1, xác nhận: trên task không mô tả, mức tăng phụ thuộc vào hai commit; estimand $\sum_i\mathbb{E}[D_i\mid C]$ trên pool cố định}}\\
-C & gốc so với một commit & 34 test (seed 51) + 36 mới & cùng job mỗi task & e-proc. tuần tự (40) & bác bỏ ở bài \ncfCross{}; cuối pool đạt 480 (bổ sung)\\
+C & gốc so với một commit & 34 test (seed 51) + 36 mới & cùng job mỗi task & e-proc. tuần tự (40) & bác bỏ giả thuyết theo từng bài ở bài \ncfCross{}; trung bình pool: cuối pool đạt 480 (bổ sung)\\
 C10 & bốn lịch sử (Bảng~\ref{tab:c10}) & 70 task của C & cùng job & cuối pool (40) & chứng nhận\\\midrule
 \multicolumn{6}{@{}p{15.6cm}}{\emph{RQ1 trên 100 task test: mỗi mức tăng là luận điểm T1 cho pool và lượt của nó; hiệu của các mức tăng là mô tả}}\\
 J1, J2 & không; lịch sử $\to$ một commit & Jinja test, 100 & 2 lượt, cùng ngày & sign (40; 480) & đạt 40 và 480\\
@@ -396,16 +400,29 @@ thời điểm $\ncfP$), nên bác bỏ giả thuyết không theo từng bài. 
 đến từ phép đọc cuối pool, được thêm sau khi đã có dữ liệu của C, nên là bổ sung. Với C10 và V1--V3, phép đọc
 cuối pool là phép thử chính đăng ký trước và không có phép dừng sớm nào được dùng.
 
-Bảng~\ref{tab:registry} ghi cho từng thí nghiệm mục đăng ký, commit đầu tiên chứa mục đó, thời điểm commit
-và thời điểm file kết quả đầu tiên được công bố. Các thời điểm được sinh lại bằng
-\texttt{scripts/registration\_timeline.py} từ lịch sử git; với mọi mục, kết quả đầu tiên xuất hiện sau
-thời điểm đăng ký. Phép đọc cuối pool cho 12 quyết định (dòng cuối) được đặc tả trước khi tính nhưng sau
+Bảng~\ref{tab:registry} ghi cho từng thí nghiệm mục đăng ký, commit đầu tiên chứa dòng tiêu đề của mục
+đó và hai mốc thời gian lấy từ git. Mốc đăng ký là ngày commit (committer date) của commit đó. Mốc kết quả
+đầu là ngày tác giả (author date) của commit đầu tiên thêm một file kết quả của mục lên nhánh
+\texttt{pilot-snapshots}; ngày tác giả được dùng vì ngày commit của nhánh này đã bị đặt lại khi lịch sử
+nhánh được viết lại. Các mốc được sinh lại bằng \texttt{scripts/registration\_timeline.py}, trừ J2, B1, B2
+(tìm bằng \texttt{git log -S} trên dòng tiêu đề của bước) và V1--V3 (ngày của phiên chạy đầu, ghi chú 40-10).
+Với mọi mục, mốc đăng ký đứng trước mốc kết quả đầu.
+
+Các mốc này chỉ cho biết thứ tự ghi nhận trong git, với ba giới hạn. (i) Mốc công bố file kết quả không
+phải lúc bắt đầu chạy hay lúc lần đầu thấy dữ liệu, vì một lượt chạy bắt đầu trước khi file kết quả được
+công bố. (ii) Cả hai loại ngày đều do máy thực hiện commit ghi vào; git không xác thực chúng. (iii) Commit
+đầu tiên chứa dòng tiêu đề không khóa toàn bộ nội dung của mục; các thay đổi về sau được ghi thành ghi chú
+thực thi trong bản đăng ký, nhưng bảng không kiểm từng ghi chú có trước dữ liệu mà nó áp dụng hay không.
+Báo cáo không bổ sung log thời điểm bắt đầu chạy, nên Bảng~\ref{tab:registry} là bằng chứng về thứ tự trong
+git, chưa phải bằng chứng đầy đủ rằng mỗi mục được đăng ký trước khi chạy. Phép đọc cuối pool cho 12 quyết định (dòng cuối) được đặc tả trước khi tính nhưng sau
 khi đã có dữ liệu, nên nó là phân tích bổ sung, không phải một xác nhận đăng ký trước mới.
 
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Đăng ký trước của từng thí nghiệm. Mục: mục của bản đăng ký trong kho mã (V1--V3: bản đăng ký
 riêng của nhánh chạy agent hãng khác, ghi chú 40-5). Commit: 8 ký tự đầu của mã băm. Giờ UTC năm 2026.
-``Kết quả đầu'': file kết quả đầu tiên của mục được công bố.}
+Đăng ký: ngày commit của commit đầu tiên chứa dòng tiêu đề của mục. ``Kết quả đầu'': ngày tác giả của commit
+đầu tiên thêm file kết quả của mục lên nhánh \texttt{pilot-snapshots}. Hai mốc chỉ cho thứ tự ghi nhận trong
+git, không cho lúc bắt đầu chạy (Mục~\ref{sec:registered}).}
 \label{tab:registry}
 \begin{tabular}{@{}L{1.7cm}L{1.6cm}lL{3.0cm}L{2.9cm}L{3.6cm}@{}}\toprule
 Thí nghiệm & Mục & Commit & Đăng ký $\to$ kết quả đầu & Cohort & Phép thử chính (mức)\\\midrule
@@ -579,7 +596,7 @@ giữa hai mức cải thiện là \nsdLeak{} [\nsdLeakLo{}, \nsdLeakHi{}]. Phé
 ($E=\neopK$). Lý do nằm ở cách tính: một bài chỉ có lợi ở một môi trường có $D_i=\pm1/2$ và chỉ nhân $E$ với
 $1\pm\lambda/2$, nên cần rất nhiều bài khác biệt mới vượt được ngưỡng.
 
-Vì vậy, trước khi mở bất kỳ kết quả nào của seed thứ hai, một phép thử được đăng ký ở đúng chỗ cơ chế dự đoán
+Vì vậy, trước khi file kết quả nào của seed thứ hai được công bố, một phép thử được đăng ký ở đúng chỗ cơ chế dự đoán
 hiệu ứng sẽ rõ nhất: \ncfOld{} bài kiểm tra không có mô tả (đã dùng với seed 41, nay chạy lại với seed 51),
 nối thêm \ncfNew{} bài Jinja chưa từng dùng (lấy theo thứ tự trong bộ dữ liệu), cũng với bốn nhánh
 (Hình~\ref{fig:timeline}). Kết quả: \ncfFor{} bài nghiêng về môi trường gốc và \ncfAgainst{} bài nghiêng về
@@ -601,8 +618,9 @@ trên \ncfOld{} bài cũ và \ncfNewFor{} trên \ncfNew{} bài mới nghiêng v�
 \node[ev,above] at (6.7,0.3) {S1--S3 seed 51\\34 task test};
 \node[ev,above] at (8.6,0.3) {C: chạy 36\\task mới};
 \end{tikzpicture}}
-\caption{Trình tự các thí nghiệm Jinja. Phép thử xác nhận C được commit trước khi mở kết quả nào của
-seed thứ hai. Giờ UTC của commit và của lượt công bố.}
+\caption{Trình tự các thí nghiệm Jinja. Phép thử xác nhận C được commit trước khi file kết quả nào
+của seed thứ hai được công bố. Giờ UTC của commit và của lượt công bố; đây là thứ tự ghi nhận trong git, không
+phải lúc bắt đầu chạy (Mục~\ref{sec:registered}).}
 \label{fig:timeline}
 \end{figure}
 
@@ -717,7 +735,7 @@ vào kho mã trước khi chạy. Phân tích nào được thêm vào sau khi �
 được dùng như một xác nhận đăng ký trước, ví dụ phép đọc cuối pool cho 12 quyết định
 (Bảng~\ref{tab:registry}). Nếu cần thay đổi trước khi phân tích, thay đổi đó được ghi lại kèm ngày và lý do,
 và cách cũ vẫn được tính. Thời điểm đăng ký là thời điểm commit trong kho mã của nghiên cứu; không có bên thứ
-ba lưu giữ.
+ba lưu giữ, và các mốc trong git có giới hạn nêu ở Mục~\ref{sec:registered}.
 
 Ngoài ra còn một số quy tắc khác. Mỗi con số đưa vào phân tích phải có nguồn gốc rõ ràng: lấy từ tài
 liệu đã công bố (bản gốc của 158 nguồn được lưu lại để đối chiếu), suy ra từ dữ liệu, hoặc do thiết kế thí
@@ -746,17 +764,25 @@ Bốn nhánh và commit (SHA-1 đầy đủ):
 \end{itemize}
 \item Môi trường: Python~3.10 trở lên (đã chạy lại với 3.13), NumPy \nsimNumpy{}, SWE-smith 0.0.9, SWE-bench
 4.1.0, mini-swe-agent 1.17.5, gskill commit 8c7b697.
-\item Lệnh sinh lại, chạy ở thư mục gốc của kho mã:\\
-\texttt{git worktree add ../trial origin/trial}\\
-\texttt{git show origin/data-snapshots:data/instances/<file> > rows/<file>} (hai file Jinja và Bleve)\\
+\item Lệnh sinh lại, chạy ở thư mục gốc của kho mã, tại commit chứa thư mục \texttt{report\_tt2/} của báo
+cáo này (so với commit \texttt{main} ở trên, commit đó chỉ thêm tài liệu, \texttt{report\_tt2/}, kiểm tra
+tự động và tham số \texttt{--rev}; mã và file kết quả dùng để sinh số liệu không đổi). Mọi nhánh được ghim
+bằng SHA đầy đủ ở trên, không dùng tên nhánh:\\
+\texttt{git fetch origin trial data-snapshots raw-archive}\\
+\texttt{git worktree add ../trial 97cd0a5c9d69b45b95a978dc872ad91ac6f90e91}\\
+\texttt{git show 718202966d9c167e9e4ed4a4b0fd8a52ee5c048a:}\\
+\hspace*{2em}\texttt{data/instances/<file> > rows/<file>} (hai file Jinja và Bleve)\\
 \texttt{python scripts/make\_numbers.py --trial ../trial --rows rows}\\
-\texttt{python scripts/verify\_archive.py} (đối chiếu mã băm của dữ liệu gốc)\\
+\texttt{python scripts/verify\_archive.py --rev}\\
+\hspace*{2em}\texttt{5c33ec3963e37ee991936f7b90d17647f4a4af50}\\
 \texttt{python report\_tt2/to\_vi\_numbers.py paper/numbers.tex report\_tt2/numbers.tex}
 \end{itemize}
 Ngày 13/12/2026 các lệnh trên được chạy lại: \texttt{numbers.tex} sinh ra giống hệt từng byte bản đã dùng
 (SHA-256 bắt đầu bằng \texttt{3c6c644e}), và \texttt{verify\_archive.py} báo 0 chỗ không khớp trên 644 lô dữ
 liệu gốc. Mã nguồn của báo cáo, script đổi dấu thập phân và một manifest ghi mã băm của từng file nằm trong
-thư mục \texttt{report\_tt2/} của kho mã.
+thư mục \texttt{report\_tt2/} của kho mã. Thư mục này không tự chứa hoàn toàn: hai file của mẫu báo cáo
+của trường (\texttt{hcmut-bigdata.sty} và logo) không được đưa vào kho vì không có giấy phép phân phối lại,
+nên người dựng lại PDF phải tự cung cấp hai file này; mã băm của chúng có trong manifest để đối chiếu.
 
 \textbf{Artifact đúng phiên bản.} Mỗi commit nêu trên tải được thành một file zip độc lập tại
 \url{https://github.com/dinhthithuthuyduphong-bot/gatekeeper/archive/<commit>.zip}. Ngày 13/12/2026, từ

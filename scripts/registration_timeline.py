@@ -5,8 +5,12 @@
 For every section of docs/preregistration_main.md ("## NN. ...") and every execution note in it
 ("Ghi chú thực thi NN-M"), the first commit that added the heading line (git log -S), and, for the
 sections whose runs published result files results/sNN*.json on the pilot-snapshots branch, the
-first publication of such a file. A reader can check that each rule was committed before the data
-it applies to. Commit hashes are kept; author names and messages are not.
+first publication of such a file. Registration time is the committer date of that commit; result
+time is the author date of the first commit adding the file (the committer dates of pilot-snapshots
+were reset when the branch was rewritten). Both show only the order of records in git: neither is
+the start of a run nor the first look at data, git does not authenticate either date, and the
+heading alone does not lock the content of a section (A171).
+Commit hashes are kept; author names and messages are not.
 """
 
 from __future__ import annotations

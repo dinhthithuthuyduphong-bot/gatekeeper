@@ -170,6 +170,9 @@ Mỗi mục lấy từ một lỗi đã xảy ra (số trong ngoặc là mã l�
 **Bản viết lại giữ phép thử của từng con số (L93)**
 - [ ] Mỗi E, p, bài vượt ngưỡng trong bản viết lại ghi kèm phép thử, giả thuyết không (theo từng bài hay trung bình pool) và trạng thái đăng ký; đã đối chiếu với bản gốc (A169).
 
+**Giới hạn của bằng chứng; lệnh tái lập ghim commit (L95)**
+- [ ] Bảng hay câu dùng dấu thời gian git ghi loại ngày, nguồn của từng dòng, và điều nó không chứng minh (lúc bắt đầu chạy, lúc thấy dữ liệu, nội dung đầy đủ của giao thức). Lệnh tái lập chỉ dùng SHA đầy đủ, không dùng `origin/<nhánh>`; đã chạy lại đúng chuỗi lệnh in trong văn bản. Gói nguồn thiếu file nào thì ghi rõ (A171).
+
 **Mã băm, chiều của kết quả, văn bản gửi kèm (L94)**
 - [ ] Mã băm trong văn bản được dán từ lệnh git, và preflight [report hashes] không báo lỗi hay UNVERIFIED. Mỗi kết quả gọi là "ngược chiều" ghi kèm hai tỉ lệ cho thấy dấu ngược. Thư và bảng trả lời đi kèm qua cùng danh sách kiểm như báo cáo (A170).
 
