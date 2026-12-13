@@ -774,3 +774,7 @@ Mỗi lỗi ở `docs/audit_pilot.md` (A1–A35) được nhóm theo **nguyên n
 ## L94. Mã định danh và phân loại kết quả phải lấy từ máy hoặc từ số đo, không gõ lại; kiểm tra áp cho mọi văn bản gửi đi, kể cả thư trả lời (A170)
 - **Nguyên nhân gốc:** tiền tố commit raw-archive được gõ lại từ trí nhớ thay vì dán từ `git rev-parse`. Phân loại "ngược chiều" được viết theo nhóm (các model đã tự khai thác lịch sử) mà không xét dấu của từng hiệu ứng. Kiểm tra L93 chỉ chạy trên báo cáo, không chạy trên bảng trả lời đi kèm.
 - **Phòng ngừa:** mọi mã băm trong văn bản lấy trực tiếp từ lệnh git và được preflight [report hashes] đối chiếu. Một kết quả chỉ được xếp "ngược chiều" khi dấu của hiệu ứng đo được ngược với giả thuyết; ghi kèm hai tỉ lệ. Mọi kiểm tra cho báo cáo cũng chạy trên bảng trả lời và thư gửi kèm.
+
+## L95. Mỗi bằng chứng ghi kèm đúng điều nó chứng minh và điều nó không chứng minh; lệnh tái lập ghim commit, không ghim tên nhánh (A171)
+- **Nguyên nhân gốc:** tôi viết thứ tự các mốc git như bằng chứng cho "đăng ký trước khi chạy", mà không ghi loại ngày (committer hay author) và những gì git không chứng minh. Lệnh tái lập được chép từ lần chạy của chính tôi, dùng tên nhánh vì tiện, nên không cố định phiên bản.
+- **Phòng ngừa:** mỗi bảng bằng chứng nêu nguồn của từng cột (lệnh, loại dấu thời gian), các dòng lấy tay, và câu "không chứng minh" tương ứng. Lệnh tái lập trong văn bản chỉ dùng SHA đầy đủ; script đọc nhánh phải nhận tham số commit; chạy lại đúng chuỗi lệnh đã in trước khi gửi.

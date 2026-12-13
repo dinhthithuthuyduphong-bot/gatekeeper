@@ -1805,4 +1805,9 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
   - (2) §6.3 và bảng trả lời ghi SHA đầy đủ: main `84267acfd476bfbb3dddaf673e7c8c5937ffb05c`, trial `97cd0a5c9d69b45b95a978dc872ad91ac6f90e91`, data-snapshots `718202966d9c167e9e4ed4a4b0fd8a52ee5c048a`, raw-archive `5c33ec3963e37ee991936f7b90d17647f4a4af50`. Bản trước ghi sai tiền tố raw-archive (`5c33ec394026`). Mọi mã băm trong PDF đã đối chiếu với git; preflight thêm [report hashes].
   - (3) RQ3: Flash tách khỏi nhóm ngược chiều thành loại (v), mô tả (34/34 so với 31/34, cùng chiều; mở diff ở 33/34 lượt không skill). §8.1 chỉ nêu Haiku.
   - PDF: 21 trang (20 trang đánh số), 0 dòng tràn lề, không trang nào cắt đoạn văn bởi bảng hay hình.
+- **Góp ý vòng hai của thầy 13/12 (A171, L95).** Thầy đã kiểm PDF khớp `MANIFEST.sha256` tại `f66c237d` và đọc `registration_timeline.py`; thầy chưa chạy lại 644 lô. Ba sửa:
+  - (1) §4.3: loại ngày của hai mốc, nguồn từng dòng, ba giới hạn; Bảng 2 là bằng chứng về thứ tự trong git, chưa phải bằng chứng đầy đủ về đăng ký trước khi chạy. Không bổ sung log thời điểm chạy trong vòng này.
+  - (2) Bảng 1: estimand trung bình pool gắn với phép cuối pool; dòng C tách bác bỏ theo từng bài (đăng ký) và trung bình pool (bổ sung).
+  - (3) `verify_archive.py --rev`; lệnh tái lập ghim SHA đầy đủ; chạy lại đúng chuỗi lệnh: numbers giống hệt, 644 lô 0 chỗ không khớp; ghi hai file mẫu phải tự cung cấp.
+  - PDF: 22 trang (21 trang đánh số), 0 dòng tràn lề, không trang nào cắt đoạn văn bởi bảng hay hình; preflight [report hashes] 0 UNVERIFIED.
 
