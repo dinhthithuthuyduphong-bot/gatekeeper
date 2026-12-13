@@ -13,11 +13,16 @@ Ký hiệu người làm: 🤖 = làm được ngay trong repo + GitHub Actions 
 
 ---
 
-## ★ Tình hình hiện tại (cập nhật 08/12/2026)
+## ★ Tình hình hiện tại (cập nhật 13/12/2026)
 
 > **Mục này là điểm vào cho mọi phiên mới.** Hook khởi động phiên in ngày cập nhật của mục này. Mỗi khi một việc dưới đây đổi trạng thái, sửa mục này trong cùng commit, và chép sang nhánh kia (`main` ↔ `claude/gatekeeper-13-research-nxytoh`). Chi tiết từng việc nằm ở file được dẫn; mục này chỉ tóm tắt.
 
 **Đích:** EASE 2027 (tóm tắt 15/01/2027, bài 22/01/2027). **Quy tắc viết bài:** `docs/ease_writing_rules.md` (R-98, 25/11); R-99 (25/11) đã chọn tên bài, figshare + CC-BY 4.0/MIT, khai báo AI trong phương pháp, CCS. **Track:** research track EASE 2027 (@thuthuy 26/11); dự phòng nếu bị từ chối: `docs/plan_fallback_venues.md`. **Gói tái lập:** figshare, link riêng tư đã vào bài (26/11, R-109); `ease_pdf_check.py` PASS. **Trước khi nộp, việc của @thuthuy:** để repo công khai `-gatekeeper-p6` ở chế độ private trong lúc review (R-100, A160); đăng ký tóm tắt trước 15/01/2027 và nộp bài trước 22/01/2027 (AoE). Đóng băng thí nghiệm xác nhận: 01/12/2026 (đề xuất, Q2 chờ @thuthuy). Danh sách sửa bài: `docs/todo_ease_revision.md`.
+
+### Trạng thái 13/12/2026: báo cáo Thực tập 2 sửa theo góp ý của thầy (R-116)
+
+- Nguồn báo cáo ở `report_tt2/` (main.tex, script đổi dấu thập phân, MANIFEST.sha256). Đã sửa ba điểm P1 (đăng ký trước, khoảng bootstrap mô tả, kết quả chưa đạt ngưỡng) và P2 (Hình 1 hai nhánh, định nghĩa D, tái lập, cỡ chữ); 0 USD (A168, L92).
+- Việc còn lại cho paper EASE: rà câu bootstrap và câu về kết quả âm theo L92.
 
 ### Trạng thái 04/12/2026: đã sửa theo góp ý của thầy (R-114)
 

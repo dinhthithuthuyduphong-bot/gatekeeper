@@ -755,3 +755,14 @@ Mỗi lỗi ở `docs/audit_pilot.md` (A1–A35) được nhóm theo **nguyên n
   - Mỗi can thiệp có bảng yếu tố: thay đổi, cố định, chưa kiểm; kể cả mạng và môi trường chạy.
   - Mỗi khoảng tin cậy ghi rõ nó lấy mẫu lại cái gì và không chứa nguồn biến thiên nào.
 
+## L92. Câu tuyệt đối về quy trình và về kết quả âm phải khớp với từng mục cụ thể; khoảng bootstrap theo task không phải khoảng tin cậy cho T1 (A168)
+- **Nguyên nhân gốc:**
+  - Khi viết lại bài thành báo cáo, tôi tóm quy tắc làm việc ("mọi phân tích đăng ký trước") mà không đối chiếu với các mục đã ghi ngoại lệ (§42, phép đọc cuối pool bổ sung).
+  - Tôi dùng "không lặp lại" cho kết quả chưa đạt ngưỡng, tức đọc "không bác bỏ H₀" thành "H₀ đúng".
+  - Câu về bootstrap gắn khoảng với T1 chỉ vì cả hai cùng nằm trong một lượt chạy, không xét khoảng đó lấy mẫu lại cái gì.
+  - Macro sinh cho bài tiếng Anh được chép sang báo cáo tiếng Việt mà không rà các giá trị là chữ.
+- **Phòng ngừa:**
+  - Mọi câu có "mọi", "tất cả", "không" về quy trình phải được tìm lại trong bản đăng ký; có ngoại lệ thì nêu ngoại lệ.
+  - Kết quả không đạt ngưỡng viết là "chưa có bằng chứng xác nhận trong thiết kế đã thử", và tách khỏi kết quả ngược chiều.
+  - Mỗi khoảng ghi rõ nó lấy mẫu lại cái gì; chỉ gọi là khoảng tin cậy cho đại lượng mà phép lấy mẫu giữ cố định đúng như định nghĩa của đại lượng đó.
+  - Khi chuyển macro sang ngôn ngữ khác, dùng script chuyển có quy tắc cho cả số và chữ, rồi tìm trong PDF các từ của ngôn ngữ gốc.
