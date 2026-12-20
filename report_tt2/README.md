@@ -28,3 +28,8 @@ Sau đó biên dịch bằng XeLaTeX (`latexmk -xelatex main.tex`), kèm `refs.b
 - Chạy lại lệnh trên với các SHA đã ghim: `paper/numbers.tex` giống hệt từng byte (SHA-256 `3c6c644e…`), `numbers.tex` của báo cáo cũng giống hệt.
 - `verify_archive.py --rev 5c33ec3963e37ee991936f7b90d17647f4a4af50`: 644 lô, 0 chỗ không khớp.
 - `MANIFEST.sha256` ghi mã băm của các file nguồn và của PDF đã gửi.
+
+## Sửa sau khi nộp (20/12/2026)
+
+- Bìa của `main.tex`: tên đề tài đổi thành "Rò rỉ lịch sử git trong SWE-smith và skill do gskill tự học", phụ đề "Một nghiên cứu có đối chứng"; tên ban đầu ("Gatekeeper -- Kiểm soát khi đánh giá skill học được của agent lập trình") ghi chữ nhỏ bên dưới. Lý do: tên ban đầu rộng hơn điều đã đo (A173, L97). Thân báo cáo và mọi con số không đổi.
+- `MANIFEST.sha256` vẫn ghi bản **đã nộp**: dòng `main.tex` ứng với `main.tex` tại commit `6189edb66664fef08c8149bf41f88597be430444`, và dòng PDF là PDF đã nộp. PDF có bìa mới chưa được dựng: môi trường này không có XeLaTeX và hai file mẫu của trường.
