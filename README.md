@@ -10,6 +10,7 @@ Skill là **một đoạn văn bản** được chèn vào lời nhắc hệ th�
 
 - **Ví dụ thật:** [`docs/skills/gskill/jinja_best_skills.txt`](docs/skills/gskill/jinja_best_skills.txt), skill gskill học được trên repo Jinja (393 từ, 5 mục).
 - **Chèn vào đâu, học thế nào, các file skill khác là gì:** [`docs/skills/README.md`](docs/skills/README.md).
+- **Chỉ một nghĩa này được dùng cho kết quả chính.** Các file sau thuộc thiết kế ban đầu và pilot cũ, **không phải** skill của kết quả chính: `configs/skills/*.json` (skill viết tay và đối chứng dùng để thử bộ chấm), `docs/skills/own/`, và lớp `Skill` dạng JSON trong `src/gatekeeper/skill.py`.
 
 ## Nghiên cứu hỏi gì
 
