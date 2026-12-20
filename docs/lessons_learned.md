@@ -778,3 +778,7 @@ Mỗi lỗi ở `docs/audit_pilot.md` (A1–A35) được nhóm theo **nguyên n
 ## L95. Mỗi bằng chứng ghi kèm đúng điều nó chứng minh và điều nó không chứng minh; lệnh tái lập ghim commit, không ghim tên nhánh (A171)
 - **Nguyên nhân gốc:** tôi viết thứ tự các mốc git như bằng chứng cho "đăng ký trước khi chạy", mà không ghi loại ngày (committer hay author) và những gì git không chứng minh. Lệnh tái lập được chép từ lần chạy của chính tôi, dùng tên nhánh vì tiện, nên không cố định phiên bản.
 - **Phòng ngừa:** mỗi bảng bằng chứng nêu nguồn của từng cột (lệnh, loại dấu thời gian), các dòng lấy tay, và câu "không chứng minh" tương ứng. Lệnh tái lập trong văn bản chỉ dùng SHA đầy đủ; script đọc nhánh phải nhận tham số commit; chạy lại đúng chuỗi lệnh đã in trước khi gửi.
+
+## L96. Đối tượng được đo phải được cho thấy bằng một ví dụ thật ngay ở trang đầu; tài liệu cũ phải được gắn nhãn hoặc sửa khi hướng nghiên cứu đổi (A172)
+- **Nguyên nhân gốc:** khi hướng nghiên cứu chuyển từ thiết kế "gatekeeper" sang đo rò rỉ của skill gskill, README và cách trình bày không được cập nhật. Tôi coi "skill" là khái niệm người đọc đã biết, nên không đưa ra một skill thật, chỗ chèn và cách học.
+- **Phòng ngừa:** mọi tài liệu gửi người khác (README, slide, báo cáo) phải có một ví dụ cụ thể của đối tượng được đo (file thật, trích nguyên văn) trước mọi con số. Khi hướng nghiên cứu đổi, rà README và mọi trang đầu trong cùng commit; phần cũ giữ lại phải có nhãn "thiết kế ban đầu".

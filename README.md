@@ -1,22 +1,38 @@
-# Gatekeeper — Scope before Reuse (FSE-2027-13)
+# Gatekeeper: đánh giá skill học tự động khi benchmark để lộ thông tin về lỗi
 
 [![CI](https://github.com/dinhthithuthuyduphong-bot/gatekeeper/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dinhthithuthuyduphong-bot/gatekeeper/actions/workflows/ci.yml)
 
-Dự án nghiên cứu **kiểm soát rủi ro khi tái sử dụng skill đã học của coding agent**. Một skill có thể hợp lệ về quyền, pass mọi replay test ở repo gốc, mà vẫn là quy trình sai cho repo đích. Gatekeeper chỉ cho skill chạy (admit) khi có bằng chứng thống kê, thu từ paired trial *trên chính repo đích*, rằng skill thực sự giúp ích.
+Nghiên cứu **đánh giá skill học tự động của agent lập trình khi benchmark vô tình để lộ thông tin về lỗi**.
 
-> **Trạng thái (01/11/2026):** đã có toàn bộ phần không cần LLM: lõi thống kê, Algorithm 1 với composite/retirement/certificate, lý thuyết đã sửa kèm test số, công cụ phân tích. **Chưa chạy thí nghiệm nào với LLM.** Mọi số trong paper là số *dự kiến*.
->
-> **Venue:** **ASE 2027** (hạn dự kiến cuối 05/2027, chờ CfP). **LLM:** Gemini qua Vertex AI, harness mini-swe-agent. Thiết lập: [`docs/vertex_setup.md`](docs/vertex_setup.md).
+## Skill là gì (đọc trước)
 
-## Bắt đầu từ đâu
+Skill là **một đoạn văn bản** được chèn vào lời nhắc hệ thống của agent trước khi agent sửa lỗi. Công cụ gskill (GEPA, commit 8c7b697, dùng nguyên vẹn) tự viết đoạn văn bản này qua nhiều vòng thử và sửa.
+
+- **Ví dụ thật:** [`docs/skills/gskill/jinja_best_skills.txt`](docs/skills/gskill/jinja_best_skills.txt), skill gskill học được trên repo Jinja (393 từ, 5 mục).
+- **Chèn vào đâu, học thế nào, các file skill khác là gì:** [`docs/skills/README.md`](docs/skills/README.md).
+
+## Nghiên cứu hỏi gì
+
+Mỗi bài của SWE-smith được tạo bằng cách chèn lỗi vào mã đúng qua một commit "Bug Patch", rồi xóa các test dùng để phát hiện lỗi qua commit "Remove F2P Tests". Các commit này vẫn nằm trong lịch sử git mà agent đọc được. Skill học trên Jinja có dòng bảo agent chạy `git log` khi bài không có mô tả lỗi, tức là đọc đúng commit chứa lỗi.
+
+1. **RQ1:** bao nhiêu phần mức cải thiện của skill phụ thuộc vào các commit đó?
+2. **RQ2:** sự phụ thuộc đó hình thành như thế nào trong quá trình học?
+3. **RQ3:** hiện tượng có lặp lại ở repository, agent và công cụ học khác không?
+
+Cách đo: cùng bài, cùng agent, so hai môi trường (lịch sử gốc và một commit) trong cùng một lần chạy; kiểm định bằng e-process đăng ký trước. Báo cáo đầy đủ: `report_tt2/` (nguồn LaTeX). Bản đăng ký trước và mọi ghi chú thực thi: [`docs/preregistration_main.md`](docs/preregistration_main.md).
 
 | File | Dùng để |
 | --- | --- |
-| [`TODO.md`](TODO.md) | **Kim chỉ nam.** Review, các lỗi cần sửa, todo theo phase, nhật ký tiến độ. Mọi việc đều theo file này. |
-| [`report/index.html`](report/index.html) | Báo cáo từ lý thuyết đến thực nghiệm, tự sinh lại từ `TODO.md` + `results/` + kết quả test. |
-| [`docs/`](docs/) | Tài liệu gốc: paper, reading list, summary. |
+| [`TODO.md`](TODO.md), mục "★ Tình hình hiện tại" | Trạng thái mới nhất của mọi hướng |
+| [`docs/skills/README.md`](docs/skills/README.md) | Skill là gì, ví dụ, các file skill |
+| [`docs/preregistration_main.md`](docs/preregistration_main.md) | Thiết kế, quy tắc quyết định, kết quả từng thí nghiệm |
+| [`docs/audit_pilot.md`](docs/audit_pilot.md), [`docs/lessons_learned.md`](docs/lessons_learned.md) | Lỗi đã gặp và bài học |
 
-## Cấu trúc repo
+## Thiết kế ban đầu (11/2026, không còn là hướng chính)
+
+Phần dưới mô tả thiết kế ban đầu của repo: một bộ "gatekeeper" chỉ cho skill chạy trên repo đích khi có bằng chứng thống kê. Trong thiết kế này skill có dạng JSON ⟨π, D, I, P, K⟩ (`src/gatekeeper/skill.py`), khác với skill văn bản của gskill ở trên. Mã e-process (`src/gatekeeper/eprocess.py`) vẫn được dùng cho phép kiểm định của nghiên cứu hiện tại; phần còn lại giữ để tái lập lịch sử.
+
+### Cấu trúc repo (thiết kế ban đầu)
 
 ```
 docs/                       Tài liệu gốc (PDF) + tài liệu dự án
@@ -105,4 +121,4 @@ Task và test chỉ lấy từ benchmark có thật, được công nhận rộn
 
 ## Người thực hiện
 
-@thuthuy · Dự án FSE-2027-13 (proposal P14).
+@thuthuy. Tên "Gatekeeper" và mã dự án FSE-2027-13 (proposal P14) là của thiết kế ban đầu.
