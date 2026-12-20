@@ -170,6 +170,12 @@ Mỗi mục lấy từ một lỗi đã xảy ra (số trong ngoặc là mã l�
 **Bản viết lại giữ phép thử của từng con số (L93)**
 - [ ] Mỗi E, p, bài vượt ngưỡng trong bản viết lại ghi kèm phép thử, giả thuyết không (theo từng bài hay trung bình pool) và trạng thái đăng ký; đã đối chiếu với bản gốc (A169).
 
+**Ví dụ thật của đối tượng đo; tài liệu cũ có nhãn (L96)**
+- [ ] Tài liệu gửi người khác có một ví dụ thật của đối tượng được đo (file, trích nguyên văn) trước mọi con số; khi hướng nghiên cứu đổi, README và các trang đầu được rà trong cùng commit, phần cũ có nhãn "thiết kế ban đầu" (A172).
+
+**Ngôn ngữ rút gọn giữ một nghĩa của thuật ngữ (L97)**
+- [ ] Slide, tóm tắt, thư: không dùng "giỏi", "chứng minh", "nhìn trộm", "thắng" thay cho đại lượng đo, bằng chứng kiểm định, khai thác rò rỉ, hiệu theo bài; mọi kết quả từng bài ghi "một lần chạy"; tên đề tài khớp điều được đo (A173).
+
 **Giới hạn của bằng chứng; lệnh tái lập ghim commit (L95)**
 - [ ] Bảng hay câu dùng dấu thời gian git ghi loại ngày, nguồn của từng dòng, và điều nó không chứng minh (lúc bắt đầu chạy, lúc thấy dữ liệu, nội dung đầy đủ của giao thức). Lệnh tái lập chỉ dùng SHA đầy đủ, không dùng `origin/<nhánh>`; đã chạy lại đúng chuỗi lệnh in trong văn bản. Gói nguồn thiếu file nào thì ghi rõ (A171).
 
