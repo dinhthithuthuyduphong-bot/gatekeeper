@@ -1,7 +1,7 @@
 # Thư mục `kaggle/`: mọi việc của hướng Kaggle
 
 **Quy tắc** (@thuthuy 14/11/2026: "Đưa các kế hoạch dưới dạng .md của kaggle lên 1 folder riêng ở nhánh default để dễ kiểm soát. Khi tất cả đều chạy ổn mới đưa lên main"):
-- Mọi kế hoạch, bản đăng ký, mã, notebook và kết quả của hướng Kaggle nằm ở đây, trên nhánh mặc định `claude/gatekeeper-13-research-nxytoh`.
+- Mọi kế hoạch, bản đăng ký, mã, notebook và kết quả của hướng Kaggle nằm ở đây, trên `main` (gộp ngày 23/12/2026 từ nhánh `claude/gatekeeper-13-research-nxytoh`).
 - **Chưa đưa lên `main`** cho tới khi toàn bộ chạy ổn trên Kaggle: giai đoạn 0 đạt mọi cổng trong Kaggle và các thí nghiệm được duyệt đã chạy xong, đã kiểm.
 - Khi đưa lên `main`: bản đăng ký trở về `docs/preregistration_main.md` (giữ số mục §37 và ngày đăng ký), mã về `scripts/`, test về `tests/`, kết quả về `results/`.
 

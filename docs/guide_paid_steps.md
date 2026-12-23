@@ -131,7 +131,7 @@ Tám nhánh chạy cùng lúc trên một máy. Nếu job vượt giới hạn 3
 
 ## 3. C1 / C4′: ba agent khác hãng trên Kaggle (hạn mức AI Kaggle, 0 USD tiền thật)
 
-**Trạng thái** (`kaggle/TODO.md`, chỉ có trên nhánh mặc định `claude/gatekeeper-13-research-nxytoh`):
+**Trạng thái** (`kaggle/TODO.md`, trên `main` từ 23/12/2026; trước đó chỉ có trên nhánh `claude/gatekeeper-13-research-nxytoh`):
 - cổng C5 đạt tại máy của phiên;
 - ô C5 trên Kaggle chưa chạy (T2);
 - ô C6 (N3) và ô C4′ (N4) chưa viết (D2, D3 của phiên Kaggle).
