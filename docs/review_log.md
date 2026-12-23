@@ -1811,3 +1811,10 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
   - (3) `verify_archive.py --rev`; lệnh tái lập ghim SHA đầy đủ; chạy lại đúng chuỗi lệnh: numbers giống hệt, 644 lô 0 chỗ không khớp; ghi hai file mẫu phải tự cung cấp.
   - PDF: 22 trang (21 trang đánh số), 0 dòng tràn lề, không trang nào cắt đoạn văn bởi bảng hay hình; preflight [report hashes] 0 UNVERIFIED.
 
+## R-117. Kiểm lệnh gộp lịch sử có xóa hết object cũ không (23/12/2026; 0 USD, không gọi model)
+
+- **Vì sao:** câu hỏi của bản phản biện thứ mười một: gộp commit không tự xóa object cũ; agent vẫn đọc được bằng mã băm nếu object còn. Dòng kiểm trong thí nghiệm (`commits=1 refs=1 remotes=0 objects_with_bug_msg=0`) chỉ đếm commit đi tới được từ ref, không chứng minh object đã mất.
+- **Cách kiểm:** `scripts/check_squash_objects.py`, 70 task của C (§35), mỗi task một container mới. Ghi mã băm của commit và cây ở `HEAD~2`, `HEAD~1`, blob trước lỗi và blob test bị xóa; chạy đúng `LEAK_FREE_SH` đọc từ `scripts/f1_probe.py`; thử đọc lại từng mã băm bằng `git cat-file -e`.
+- **Kết quả** (`results/squash_object_check.json`): trước khi gộp đọc được 1040/1040, sau khi gộp 0/1040; object không đi tới được: 0; dòng reflog: 0; file cùng tên trong image có nội dung trước lỗi: 0.
+- **Điều nó không chứng minh:** làm sau thí nghiệm, trên image kéo về ngày 23/12 (digest ghi trong file kết quả); không phủ mạng, dấu thời gian, bản sao mang tên khác. Báo cáo Thực tập 2 đã nộp giữ nguyên.
+- Test: `tests/test_check_squash_objects.py` (đầu ra thiếu dòng là lỗi, không tính là đạt).
