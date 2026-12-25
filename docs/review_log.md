@@ -1839,3 +1839,10 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
 - **Lý do:** @thuthuy: "câu chuyện tt1 cần thuyết phục hơn". Mạch mới: hai nguồn có thể có của một mức tăng, kiểm cách đo, kiểm bộ chấm, đọc skill và lịch sử, bỏ từng thứ, bảng các cách giải thích.
 - **Số mới, hậu kiểm và chỉ mô tả:** 14 trong 34 bài không mô tả chỉ được giải ở nhánh có skill nguyên vẹn và lịch sử gốc (so với sáu nhánh kia); 13 trong 14 bài đạt lại ở lượt lưu vết (`story()` trong `make_extra.py`).
 - **Ví dụ minh họa:** chọn bằng quy tắc (ít bước agent nhất trong 13 bài, hòa thì theo mã bài); script dừng nếu bài không còn theo quy tắc hoặc nhánh không skill có nộp bản sửa. Hai vết đã được đọc trực tiếp; báo cáo ghi rõ chúng thuộc hai lượt khác nhau.
+
+## R-121. Báo cáo Thực tập 1: viết lại theo khung và giọng văn của báo cáo Thực tập 2 (25/12/2026; 0 USD, không gọi model)
+
+- **Lý do:** @thuthuy: "bài báo có văn phong và design giống AI quá, tham khảo chặt chẽ template từ tt2" và "mà đừng nhắc gì thực tập 2".
+- **Trình bày:** 11pt, cùng thứ tự mục như `report_tt2/main.tex`; bỏ hộp màu và biểu đồ; "Trả lời RQ" nằm trong đoạn văn. `hcmut-bigdata.sty` không có trên máy này, nên `main.tex` dùng file đó khi có và dùng khai báo tương đương khi không có; nhánh có file **chưa được biên dịch thử**.
+- **Nội dung:** bỏ mục quan hệ với báo cáo kia; các việc còn thiếu ghi là "nằm ngoài phạm vi báo cáo này", không ghi là chưa ai làm. Số liệu không đổi, vẫn là macro.
+- **Bổ sung:** đối chứng dương (T4, D-M6) dừng theo quy tắc đăng ký trước ở bài 20; các bản trước của báo cáo không nêu điều này. Nay nêu rõ và ghi là số liệu mô tả.
