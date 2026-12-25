@@ -1826,3 +1826,10 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
 - **Mốc thời gian:** đối chiếu với git. Việc rà lịch sử 1086 bài có commit ngày 17/11, sau các phép so sánh 06–08/11; báo cáo ghi rõ điều này.
 - **Giới hạn ghi trong báo cáo:** các nhánh khác lượt (trừ A), tách nhóm bài sau khi có dữ liệu, một skill, một agent; không kết luận nguyên nhân.
 - **Trích dẫn:** *Skill Issue* (arXiv 2609.12742) được trích theo phần tóm tắt của bản gốc trong `sources-snapshots`.
+
+## R-119. Báo cáo Thực tập 1: thêm phần chuẩn bị (25/12/2026; 0 USD, không gọi model)
+
+- **Lý do:** @thuthuy: "viết vậy hơi ít việc". Kết quả G1, E1, E2 và T4 (01–05/11) chưa được trình bày ở báo cáo Thực tập 2.
+- **Kiểm số:** `make_extra.py` đếm lại số lượt đạt từ `results/pilot/` và dừng nếu hiệu không trùng `mean_z_resolved` đã đăng ký, hoặc số bài không trùng. Nhánh không skill dùng "lần xuất hiện đầu" như `no_skill_unresolved()` (A40); bản nháp dùng lần cuối cho 30 thay vì 31 bài đổi kết quả ở E1, sửa trước khi dựng bản giao.
+- **Giới hạn ghi trong báo cáo:** không so độ lớn giữa hai phần (khác benchmark, phiên bản agent, số bước); "chưa thấy bằng chứng" khác "không có tác dụng"; quy tắc quyết định đổi trước khi phân tích (D1), hai cách cho cùng kết luận; XRepoSkill không phải phép tái hiện.
+- **Bản quyền:** không chép nội dung chiến lược của XRepoSkill.
