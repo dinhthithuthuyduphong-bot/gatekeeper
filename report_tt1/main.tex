@@ -1,0 +1,476 @@
+% !TeX program = xelatex
+% Internship 1 report (Vietnamese). Every measured number is a macro of numbers.tex or extra.tex.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+
+% ---- Thông tin bìa: kiểm tra trước khi nộp ----
+\newcommand{\MonHoc}{Thực tập 1}
+\newcommand{\MaMonHoc}{CO5107}
+\newcommand{\HocKy}{HK 261}
+\newcommand{\NamHoc}{2026--2027}
+\newcommand{\GVHD}{TS. Lê Xuân Bách}
+\newcommand{\SinhVien}{Đinh Thị Thu Thủy}
+\newcommand{\MSHV}{2570508}
+\newcommand{\ThangNam}{tháng 12 năm 2026}
+% -----------------------------------------------
+
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=0.82]{DejaVu Sans Mono}}{}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2cm,headheight=28pt]{geometry}
+\usepackage{graphicx,booktabs,array,float,enumitem,fancyhdr,amsmath,needspace,caption,titlesec}
+\usepackage{xcolor}
+\definecolor{bkdark}{HTML}{1F4E79}
+\definecolor{bklight}{HTML}{1E88D2}
+\definecolor{warn}{HTML}{D9531E}
+\definecolor{muted}{HTML}{5B6670}
+\definecolor{bargray}{HTML}{AEB8C4}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries\color{bkdark}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{bkdark}}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\linespread{1.12}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\emergencystretch=2em
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}Trường Đại học Bách khoa -- ĐHQG-HCM\\Khoa Khoa học và Kỹ thuật Máy tính}
+\fancyhead[R]{\footnotesize\color{muted}\MonHoc{} (\MaMonHoc)\\\HocKy, \NamHoc}
+\fancyfoot[C]{\footnotesize\thepage}
+\newtcolorbox{luuy}[1][Lưu ý]{colback=warn!6,colframe=warn,boxrule=0.6pt,arc=2pt,
+  title={#1},fonttitle=\bfseries\small,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{traloi}[1]{colback=bklight!6,colframe=bkdark,boxrule=0.6pt,arc=2pt,
+  title={#1},fonttitle=\bfseries\small,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\input{numbers}
+\input{extra}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}\centering
+{\color{bkdark}\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\[0.3em]
+\textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA}\\[0.3em]
+\textbf{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}\par}
+\vspace{0.9cm}
+\IfFileExists{images/BK.png}{\includegraphics[height=3cm]{images/BK.png}\par}{}
+\vspace{0.9cm}
+{\large\bfseries BÁO CÁO \MakeUppercase{\MonHoc}\\[0.2em]\MaMonHoc{} -- \HocKy{}, \NamHoc\par}
+\vspace{0.7cm}
+{\color{bklight}\rule{0.9\linewidth}{1.2pt}}\par\vspace{0.5cm}
+{\fontsize{20}{27}\selectfont\bfseries\color{bkdark}Khảo sát skill do gskill tự học\\trên benchmark SWE-smith\par}
+\vspace{0.4cm}
+{\large Trường hợp nghiên cứu: dự án Jinja và lịch sử Git của benchmark\par}
+\vspace{0.5cm}{\color{bklight}\rule{0.9\linewidth}{1.2pt}}\par
+\vspace{0.9cm}
+\begin{tabular}{ll}\toprule
+\textbf{Học viên} & \SinhVien\\\midrule
+\textbf{Mã số học viên} & \MSHV\\\midrule
+\textbf{Giảng viên hướng dẫn} & \GVHD\\\bottomrule
+\end{tabular}\par
+\vfill{\small\color{muted}Thành phố Hồ Chí Minh, \ThangNam\par}
+\end{titlepage}
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+
+\section*{Lời cảm ơn}
+Học viên xin chân thành cảm ơn \GVHD{} đã hướng dẫn trong đợt thực tập này.
+
+\section*{Tóm tắt}
+Skill là một đoạn hướng dẫn bằng văn bản được đưa cho agent lập trình đọc trước khi làm việc. gskill là một công
+cụ có sẵn, tự viết skill bằng cách cho agent làm bài trên benchmark SWE-smith rồi giữ lại bản skill nào giúp tăng
+điểm. Báo cáo này chạy lại gskill trên một dự án, Jinja, và tìm hiểu mức tăng điểm đến từ đâu.
+
+Trên 100 bài Jinja không dùng khi học, số bài qua hết test tăng từ \tNone{} lên \tSkill{} khi có skill. Tuy nhiên,
+skill có một câu khuyên agent mở lịch sử Git để tìm commit ``Bug Patch''. Học viên đọc lịch sử của \nhiTasks{} bài và
+thấy bài nào cũng còn commit này, trong đó có đoạn mã trước khi lỗi được chèn vào. Khi lịch sử được gộp về một commit,
+kết quả là \tOneNone{} bài không có skill và \tOneSkill{} bài có skill: mức tăng giảm từ \tGainShip{} xuống \tGainOne{} bài.
+Trong \tDrop{} bài chênh lệch đó, \tDropE{} bài thuộc nhóm \tNoDesc{} bài không có mô tả lỗi.
+
+Đây là kết quả \textbf{thăm dò}: hai môi trường được chạy ở những lượt khác nhau, và việc tách nhóm bài được làm sau khi
+có dữ liệu. Báo cáo vì vậy chưa kết luận lịch sử Git là nguyên nhân. Kết quả chỉ áp dụng cho một skill, một
+agent và 100 bài Jinja. Phép thử được thiết kế riêng để kiểm tra nghi vấn này được trình bày trong báo
+cáo Thực tập 2.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+%======================================================================
+\section{Giới thiệu}
+\subsection{Bối cảnh}
+Agent lập trình nhận một dự án có lỗi, tự đọc mã, chạy lệnh rồi nộp bản sửa. Một cách giúp agent làm tốt hơn mà không
+cần huấn luyện lại model là đưa thêm một đoạn hướng dẫn, thường gọi là skill~\cite{agent_skills}. Skill có thể do người
+viết, hoặc do máy tự học từ các lần làm bài. gskill~\cite{gskill} thuộc loại thứ hai.
+
+Khi skill do máy tự học, câu hỏi ``skill có tốt không'' thường được trả lời bằng số bài tăng thêm trên benchmark. Con số này
+cho biết điểm có tăng, nhưng không cho biết \emph{vì sao} tăng. Agent có thể sửa lỗi giỏi hơn, và cũng có thể
+đã biết chỗ tìm một thông tin mà benchmark để sót.
+
+\subsection{Câu hỏi nghiên cứu}\label{sec:rq}
+\begin{enumerate}[label=\textbf{CH\arabic*.},leftmargin=3.4em]
+\item Trên Jinja, skill do gskill học làm số bài qua hết test thay đổi bao nhiêu?
+\item Lịch sử Git của các bài SWE-smith chứa gì, và skill học được có hướng agent tới đó không?
+\item Khi gộp lịch sử về một commit, hoặc khi bỏ câu khuyên đọc lịch sử, các con số thay đổi thế nào?
+\end{enumerate}
+CH1 và CH2 là câu hỏi mô tả. CH3 là câu hỏi thăm dò: nó cho biết có đáng làm một phép thử chặt hơn hay không, chứ chưa đủ để
+kết luận về nguyên nhân.
+
+\subsection{Phạm vi}\label{sec:scope}
+Bảng~\ref{tab:scope} nêu phạm vi của báo cáo. Mọi kết luận ở các mục sau cần được đọc trong phạm vi này.
+
+\begin{table}[H]\centering\small
+\caption{Phạm vi của báo cáo.}\label{tab:scope}
+\begin{tabular}{@{}L{3.1cm}L{5.6cm}L{6.1cm}@{}}\toprule
+ & Có xét & Không xét\\\midrule
+Công cụ học skill & gskill, một lần học trên Jinja & công cụ khác; skill do người viết\\
+Benchmark & SWE-smith & SWE-bench và benchmark khác\\
+Dự án để đo điểm & Jinja, 100 bài kiểm tra & dự án khác\\
+Dự án để đọc lịch sử & Jinja, Bleve, Pygments: \nhiTasks{} bài & các dự án còn lại của SWE-smith\\
+Agent & mini-swe-agent với \mbox{Gemini 3.1 Flash-Lite} & agent và model khác\\
+Thước đo & qua hết test của benchmark & bản sửa có đúng về ý nghĩa hay không\\
+Loại kết luận & mô tả và thăm dò & nguyên nhân; skill tự học nói chung\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{luuy}[Cách dùng từ trong báo cáo]
+``Sửa được'' hay ``giải được'' một bài nghĩa là bản sửa \textbf{qua hết test} của bài đó. Qua hết test chưa chắc là đã sửa
+đúng, vì bộ test có thể bỏ sót lỗi~\cite{patchdiff_2025,utboost_acl}.
+\end{luuy}
+
+\subsection{Quan hệ với báo cáo Thực tập 2}\label{sec:tt2}
+Thực tập 1 và Thực tập 2 thuộc cùng một hướng nghiên cứu, và báo cáo này dùng chung dữ liệu với báo cáo Thực tập 2
+(CO5109). Hai báo cáo được chia theo nội dung và loại kết luận, không theo thời gian; một số việc của hai phần diễn ra xen kẽ (Bảng~\ref{tab:time}).
+\begin{itemize}
+\item \textbf{Thực tập 1 (báo cáo này):} chạy lại gskill trên Jinja, đọc lịch sử Git của benchmark, đo và so sánh thăm dò trên
+100 bài kiểm tra. Đầu ra là một nghi vấn có số liệu và danh sách những điều còn thiếu để kiểm tra nghi vấn đó.
+\item \textbf{Thực tập 2:} phép thử riêng cho nghi vấn này, trong đó các nhánh của mỗi bài chạy cùng lượt; phép tách tên
+commit khỏi đoạn mã; và phần mở rộng sang agent khác.
+\end{itemize}
+Các số liệu trên 100 bài Jinja ở Mục~\ref{sec:results} cũng xuất hiện trong báo cáo Thực tập 2 với vai trò số liệu nền. Bảng
+tách đầy đủ theo nhóm bài (Bảng~\ref{tab:group}) không có trong báo cáo Thực tập 2. Kết quả của Thực tập 2 không được dùng làm bằng
+chứng ở đây.
+
+%======================================================================
+\section{Kiến thức nền và công trình liên quan}
+\subsection{SWE-smith}
+SWE-bench~\cite{swebench} chấm bản sửa của agent bằng bộ test của chính dự án. SWE-smith~\cite{swesmith_paper_abs} cũng chấm bằng test, nhưng
+tạo bài hàng loạt: lấy một dự án thật, cố ý chèn lỗi, rồi dùng các test bị hỏng để chấm. Một bài được tính là giải được khi:
+\begin{itemize}
+\item các test hỏng vì lỗi (\texttt{FAIL\_TO\_PASS}) chạy qua, và
+\item các test vốn đã qua (\texttt{PASS\_TO\_PASS}) vẫn qua.
+\end{itemize}
+Một phần số bài không có mô tả lỗi: agent chỉ được giao dự án và phải tự tìm xem lỗi nằm ở đâu.
+
+\subsection{gskill}
+gskill dùng thuật toán GEPA~\cite{gepa_paper_abs} để sửa dần một đoạn văn bản. Skill ban đầu trống. Mỗi vòng, một model đọc skill
+hiện tại cùng vết chạy của agent trên ba bài học, rồi đề xuất bản mới. Bản mới được giữ nếu tổng điểm trên ba bài đó
+tăng~\cite{gepa_acceptance,gskill_train_config}. Skill cuối cùng được chèn vào lời nhắc hệ thống của agent~\cite{gskill_mini_yaml}.
+
+Điểm cần để ý là vòng lặp này chỉ nhìn điểm số. Lời khuyên nào làm điểm tăng cũng có thể được giữ, dù đó là một kỹ
+năng sửa lỗi hay một cách tìm thông tin có sẵn trong môi trường.
+
+\subsection{Rò rỉ qua lịch sử Git}
+Nếu môi trường giữ lại commit chèn lỗi, agent chỉ cần \texttt{git log} và \texttt{git show} là thấy mã trước khi có lỗi. Hiện tượng
+này \textbf{đã được cộng đồng ghi nhận} cho SWE-bench~\cite{swebench_git_log_leak} và cho SWE-smith~\cite{marin_swesmith_git_leak,debuggym_swesmith_git_leak}, và đã
+có đề xuất khắc phục~\cite{swebench_git_log_fix,debuggym_swesmith_git_fix}. Báo cáo này không nhận đây là phát hiện mới.
+
+\subsection{Đánh giá skill}
+SWE-Skills-Bench~\cite{sskb_paper} đo tác dụng của skill bằng cách so agent có và không có skill. Kozyrev và cộng
+sự~\cite{skill_issue_2026} cũng dùng GEPA để tối ưu skill, trên ba dự án Kotlin, và cho biết mức tăng họ đo được chưa tách được khỏi dao động giữa các lần chạy của agent. Dao động này cũng được
+nghiên cứu riêng~\cite{randomness_agentic_evals_2026}.
+
+Báo cáo này đi vào một điểm hẹp hơn: \emph{với một skill cụ thể do gskill học trên SWE-smith, nội dung skill có hướng agent
+tới phần thông tin mà benchmark để sót không, và điểm số thay đổi thế nào khi phần đó bị bỏ đi}.
+
+%======================================================================
+\section{Cách thực hiện}\label{sec:method}
+\subsection{Phần có sẵn và phần tự làm}
+\begin{table}[H]\centering\small
+\caption{Phần dùng lại của người khác và phần thực hiện trong đợt thực tập.}\label{tab:own}
+\begin{tabular}{@{}L{7.2cm}L{7.6cm}@{}}\toprule
+Có sẵn, dùng lại & Thực hiện trong đợt thực tập\\\midrule
+gskill và GEPA, dùng nguyên mã ở commit 8c7b697 & chạy gskill trên Jinja để có một skill\\
+SWE-smith: bài, môi trường, bộ chấm & đọc skill và lịch sử Git của \nhiTasks{} bài\\
+mini-swe-agent và model của agent & dựng môi trường chỉ còn một commit\\
+kiểm định dấu & chạy 100 bài kiểm tra ở bảy nhánh và phân tích\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Quy trình}
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small,align=center},
+ b/.style={draw=bkdark,rounded corners=2pt,minimum height=15mm,text width=29mm,inner sep=4pt},
+ a/.style={-{Stealth[length=2mm]},thick,bkdark}]
+\node[b] (l) {\textbf{1. Học}\\gskill trên Jinja\\\nlearnTrain{} + \nlearnVal{} bài};
+\node[b,right=6mm of l] (m) {\textbf{2. Đo}\\\nlearnTest{} bài khác,\\có và không skill};
+\node[b,right=6mm of m] (r) {\textbf{3. Đọc}\\skill và lịch sử\\\nhiTasks{} bài};
+\node[b,right=6mm of r] (s) {\textbf{4. Thử bỏ}\\lịch sử, câu khuyên,\\nội dung skill};
+\node[b,right=6mm of s,draw=warn] (t) {\textbf{5. Ghi rõ}\\điều chưa kết luận được};
+\draw[a] (l)--(m);\draw[a] (m)--(r);\draw[a] (r)--(s);\draw[a] (s)--(t);
+\end{tikzpicture}}
+\caption{Quy trình của Thực tập 1, xếp theo mạch lập luận. Về thời gian, việc đọc lịch sử của cả \nhiTasks{} bài được làm sau bước 4 (Bảng~\ref{tab:time}).}\label{fig:flow}
+\end{figure}
+
+\subsection{Học skill}
+Các bài Jinja được chia theo mặc định của gskill (seed 42): \nlearnTrain{} bài để học, \nlearnVal{} bài để chọn bản skill và
+\nlearnTest{} bài để kiểm tra. Việc học dừng sau mức \nlearnBudget{} lượt chạy agent; thực tế có \nlearnCalls{} lượt và
+\nlearnCands{} bản skill, tính cả bản trống ban đầu. Model viết skill là Gemini 3.1 Pro (preview). Skill được đóng băng trước khi chạy
+100 bài kiểm tra.
+
+\subsection{Các nhánh so sánh}\label{sec:arms}
+Mọi nhánh dùng cùng 100 bài, cùng agent (tối đa 50 bước mỗi bài) và cùng bộ chấm. Mỗi bài được chạy một lần ở mỗi nhánh.
+\begin{table}[H]\centering\small
+\caption{Bốn phép so sánh. Mã SS1--SS4 chỉ dùng trong báo cáo này. ``Cùng lượt'': hai nhánh của mỗi bài chạy trong cùng một lần chạy.}\label{tab:arms}
+\begin{tabular}{@{}L{3.3cm}L{5.4cm}L{3.0cm}L{2.7cm}@{}}\toprule
+Phép so sánh & Hai nhánh & Lịch sử Git & Cách chạy\\\midrule
+SS1. Lịch sử gốc & không skill và có skill & giữ nguyên & khác lượt\\
+SS2. Một commit & không skill và có skill & gộp về một commit & khác lượt\\
+SS3. Bỏ câu khuyên & không skill và skill đã bỏ câu về lịch sử & giữ nguyên & cùng lượt\\
+SS4. Văn bản khác & văn bản không liên quan, dài tương đương, và skill & giữ nguyên & khác lượt\\
+\bottomrule\end{tabular}
+\end{table}
+Ở SS2, cây mã có lỗi được giữ nguyên; lịch sử cũ bị bỏ và thay bằng một commit duy nhất. Ở SS4, văn bản thay thế là một
+hướng dẫn về lập trình đồng thời trong Go, lấy từ SWE-Skills-Bench~\cite{sskb_paper}, với độ dài lệch không quá 5\% so với skill,
+theo cách làm của~\cite{webdev_skills_bench_2026}. Nhánh có skill của SS4 chính là nhánh có skill của SS1.
+
+\subsection{Chấm điểm và kiểm định}
+Mọi số liệu dùng bộ chấm chính thức của SWE-smith, không dùng hàm chấm bên trong gskill (lý do ở Mục~\ref{sec:scorer}). Với
+mỗi phép so sánh, báo cáo đếm số bài chỉ giải được ở nhánh này mà không giải được ở nhánh kia, rồi dùng \emph{kiểm định dấu
+chính xác, một phía}, mức 0,025. Phép kiểm định và chiều giả thuyết của cả bốn phép so sánh được ghi vào kho mã trước khi
+có kết quả tương ứng, theo thứ tự commit trong git; không có bên thứ ba lưu giữ bản đăng ký. Giá trị $p$ trong báo cáo là giá trị gốc; kết luận không đổi nếu nhân với 4 để tính đến việc có bốn phép so sánh.
+
+\begin{luuy}[Kiểm định này cho biết điều gì]
+Nó cho biết chênh lệch giữa \textbf{hai nhánh của một phép so sánh} khó xảy ra do ngẫu nhiên trên đúng 100 bài này. Nó
+\textbf{không} cho biết vì sao có chênh lệch, và \textbf{không} so sánh mức tăng của SS1 với mức tăng của SS2.
+\end{luuy}
+
+%======================================================================
+\section{Kết quả}\label{sec:results}
+\subsection{CH1: điểm tăng bao nhiêu?}
+Không có skill, agent giải được \tNone{} trên 100 bài. Có skill, con số là \tSkill{}. So từng bài, có \tShipB{} bài chỉ giải
+được khi có skill và \tShipC{} bài chỉ giải được khi không có skill ($p=\tShipP$).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,area legend,width=0.8\linewidth,height=6.6cm,bar width=26pt,ymin=0,ymax=65,
+ symbolic x coords={goc,mot},xtick=data,xticklabels={Lịch sử gốc (SS1),Một commit (SS2)},enlarge x limits=0.5,
+ ylabel={Số bài qua hết test / 100},ylabel style={font=\small},tick label style={font=\small},
+ axis lines*=left,ymajorgrids,grid style={gray!20},nodes near coords,every node near coord/.append style={font=\small\bfseries},
+ legend style={at={(0.5,1.03)},anchor=south,legend columns=2,draw=none,font=\small,/tikz/every even column/.append style={column sep=10pt}}]
+\addplot[fill=bargray,draw=none,text=muted] coordinates {(goc,\tNone) (mot,\tOneNone)};
+\addplot[fill=bklight,draw=none,text=bkdark] coordinates {(goc,\tSkill) (mot,\tOneSkill)};
+\legend{Không skill,Có skill}
+\end{axis}
+\end{tikzpicture}
+\caption{Số bài giải được trên 100 bài Jinja kiểm tra. Bốn nhánh không chạy cùng lượt, nên chênh lệch giữa hai môi trường chỉ là
+số liệu mô tả.}\label{fig:bars}
+\end{figure}
+
+\begin{traloi}{Trả lời CH1}
+Trên 100 bài này, với agent này, skill đi kèm mức tăng từ \tNone{} lên \tSkill{} bài qua hết test. Đây là kết quả của một
+skill, từ một lần học, và mỗi bài chỉ chạy một lần ở mỗi nhánh.
+\end{traloi}
+
+\subsection{CH2: lịch sử Git có gì, và skill nói gì?}
+\textbf{Lịch sử Git.} Học viên dùng script đọc lịch sử của \tHistJinja{} bài Jinja, \tHistBleve{} bài Bleve và \tHistPygments{} bài
+Pygments. Cả \nhiTasks{} bài đều có đúng ba commit (Hình~\ref{fig:hist}). Ở cả \nhiBugEq{} bài, nội dung commit ``Bug Patch'' trùng với
+bản vá chèn lỗi của benchmark. Vì commit này ghi cả dòng bị bỏ lẫn dòng được thêm, ai mở nó cũng thấy mã trước khi có lỗi.
+
+\begin{figure}[H]\centering
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small,align=center},
+ c/.style={draw=bkdark,rounded corners=2pt,minimum height=17mm,text width=42mm,inner sep=4pt},
+ a/.style={-{Stealth[length=2mm]},thick,bkdark}]
+\node[c] (i) {\textbf{Initial commit}\\toàn bộ dự án,\\chưa có lỗi};
+\node[c,right=9mm of i,draw=warn,fill=warn!7] (b) {\textbf{Bug Patch}\\chèn lỗi; còn thấy\\mã trước khi có lỗi};
+\node[c,right=9mm of b] (r) {\textbf{Remove F2P Tests}\\xóa các test\\bắt được lỗi};
+\draw[a] (i)--(b);\draw[a] (b)--(r);
+\end{tikzpicture}}
+\caption{Ba commit của mỗi bài, theo thứ tự thời gian.}\label{fig:hist}
+\end{figure}
+
+\textbf{Nội dung skill.} Skill gồm năm phần: cách trả lời, cách xử lý bài không có mô tả, cách kiểm tra, kiến thức riêng về
+Jinja và cách sửa mã. Phần thứ hai có câu:
+\begin{quote}\small\itshape
+``If the issue description is empty or missing, the bug was likely introduced in a recent commit. Run \texttt{git log -n 5} to
+identify suspicious recent commits (e.g., ``Bug Patch''), then use \texttt{git show <commit\_hash>} to see what was altered.''
+\end{quote}
+Câu này gọi đúng tên commit mà benchmark để lại. Skill ban đầu trống, và lời nhắc của gskill không bảo tìm trong lịch sử hay
+commit~\cite{gskill_train_config,gskill_mini_yaml}. Trong \ncandNonEmpty{} bản skill không trống của lần học, \ncandHist{} bản có nhắc
+đến lịch sử hoặc commit. Bốn phần còn lại của skill không nhắc đến lịch sử, nên không thể nói toàn bộ skill chỉ là cách khai
+thác lịch sử.
+
+\textbf{Agent có làm theo không?} \tNoDesc{} trong 100 bài kiểm tra không có mô tả lỗi. Học viên chạy lại \tTrRuns{} bài này với skill
+và lưu mọi bước của agent. Agent mở nội dung thay đổi của commit ``Bug Patch'' ở \tTrDiff{} bài. Agent giải được \tTrOk{} bài, và ở cả
+\tTrOkDiff{} bài đó nội dung này đều có trong vết chạy. Ở một lượt khác không có skill, agent mở nó ở \tTrNoneDiff{} trên
+\tTrNoneRuns{} bài.
+
+\begin{traloi}{Trả lời CH2}
+Cả \nhiTasks{} bài đã đọc đều để lại mã trước khi có lỗi trong lịch sử. Skill học được trên Jinja có câu hướng agent tới đúng
+commit đó, và agent thường làm theo ở các bài không có mô tả (\tTrDiff{} trên \tTrRuns{}). Việc agent \emph{thấy} đoạn mã chưa chứng minh
+agent \emph{nhờ} nó mà sửa được.
+\end{traloi}
+
+\subsection{CH3: bỏ đi từng thứ thì sao?}
+\begin{table}[H]\centering\small
+\caption{Kết quả bốn phép so sánh trên 100 bài. ``Chỉ A'', ``chỉ B'': số bài chỉ giải được ở nhánh A, hoặc chỉ ở nhánh B.
+$p$: kiểm định dấu một phía.}\label{tab:main}
+\begin{tabular}{@{}L{3.3cm}L{4.4cm}rrrrl@{}}\toprule
+Phép so sánh & Nhánh A / nhánh B & A & B & chỉ A & chỉ B & $p$\\\midrule
+SS1. Lịch sử gốc & không skill / skill & \tNone & \tSkill & \tShipC & \tShipB & \tShipP\\
+SS2. Một commit & không skill / skill & \tOneNone & \tOneSkill & \tOneC & \tOneB & \tOneP\\
+SS3. Bỏ câu khuyên & không skill / skill đã bỏ câu & \tCutNone & \tCutSkill & \tCutC & \tCutB & \tCutP\\
+SS4. Văn bản khác & văn bản khác / skill & \tPlacebo & \tSkill & \tPlcC & \tPlcB & \tPlcP\\
+\bottomrule\end{tabular}
+\end{table}
+
+\textbf{Gộp lịch sử (SS2).} Mức tăng là \tGainOne{} bài, so với \tGainShip{} bài khi lịch sử còn nguyên. Skill vẫn đi kèm nhiều bài giải
+được hơn sau khi bỏ lịch sử.
+
+\textbf{Bỏ câu khuyên (SS3).} Lịch sử vẫn còn, chỉ bỏ câu nhắc đến nó. Skill đã bỏ câu này giải \tCutSkill{} bài, so với \tCutNone{} bài
+khi không có skill.
+
+\textbf{Thay bằng văn bản khác (SS4).} Một văn bản không liên quan nhưng dài tương đương chỉ đạt \tPlacebo{} bài. Vậy trên 100 bài
+này, độ dài của lời nhắc không đủ để giải thích con số \tSkill{}. Một văn bản thay thế chưa đại diện cho mọi văn bản khác.
+
+\textbf{Tách theo loại bài.} Câu khuyên trong skill dành cho bài \emph{không có mô tả lỗi}. Bảng~\ref{tab:group} vì vậy tách 100 bài
+thành hai nhóm. Việc tách này được làm sau khi có dữ liệu và không kèm kiểm định.
+
+\begin{table}[H]\centering\small
+\caption{Số bài giải được theo loại bài (mô tả, tách nhóm sau khi có dữ liệu).}\label{tab:group}
+\begin{tabular}{@{}L{6.2cm}rrr@{}}\toprule
+ & Có mô tả & Không mô tả & Tổng\\
+ & (\tDesc{} bài) & (\tNoDesc{} bài) & (100 bài)\\\midrule
+Lịch sử gốc, không skill & \tNoneD & \tNoneE & \tNone\\
+Lịch sử gốc, có skill & \tSkillD & \tSkillE & \tSkill\\
+\quad\emph{mức tăng} & \emph{\tGainShipD} & \emph{\tGainShipE} & \emph{\tGainShip}\\\midrule
+Một commit, không skill & \tOneNoneD & \tOneNoneE & \tOneNone\\
+Một commit, có skill & \tOneSkillD & \tOneSkillE & \tOneSkill\\
+\quad\emph{mức tăng} & \emph{\tGainOneD} & \emph{\tGainOneE} & \emph{\tGainOne}\\\midrule
+\textbf{Mức tăng giảm đi khi gộp lịch sử} & \textbf{\tDropD} & \textbf{\tDropE} & \textbf{\tDrop}\\\midrule
+Lịch sử gốc, skill đã bỏ câu khuyên & \tCutSkillD & \tCutSkillE & \tCutSkill\\
+\bottomrule\end{tabular}
+\end{table}
+
+Ở nhóm không có mô tả, số bài giải được đi từ \tNoneE{} lên \tSkillE{} khi còn lịch sử; khi lịch sử bị gộp, cả hai nhánh đều không giải được bài nào. Khi chỉ bỏ câu khuyên, nhóm này còn \tCutSkillE{} bài. Ở nhóm có mô tả, mức tăng thay đổi ít hơn: \tGainShipD{} bài khi còn lịch sử và \tGainOneD{} bài
+khi đã gộp.
+
+\begin{traloi}{Trả lời CH3}
+Mức tăng nhỏ hơn khi gộp lịch sử (\tGainOne{} so với \tGainShip{} bài), và \tDropE{} trong \tDrop{} bài chênh lệch nằm ở nhóm không có mô
+tả. Số liệu này \textbf{phù hợp} với nghi vấn rằng một phần lợi ích của skill dựa vào lịch sử Git, nhưng \textbf{chưa xác nhận}
+nghi vấn đó, vì hai môi trường chạy khác lượt. Sau khi gộp lịch sử, skill vẫn đi kèm mức tăng \tGainOne{} bài, nên không có cơ sở để nói
+skill vô dụng.
+\end{traloi}
+
+\subsection{Kiểm tra bộ chấm}\label{sec:scorer}
+Trước khi đo, học viên kiểm tra hai bộ chấm bằng bản sửa rỗng, tức là không sửa gì. Trong \tFzAll{} bài Jinja kiểm tra, \tFzN{} bài
+chấm được ở bước này, 4 bài gặp lỗi hạ tầng.
+\begin{itemize}
+\item Hàm chấm bên trong gskill cho bản sửa rỗng \textbf{đạt \tFzNoopL{} trên \tFzN{} bài}. Hàm này tính là đạt khi kết quả chạy test có
+chữ ``passed'', trừ khi bản sửa không áp được~\cite{gskill_swe_harness}.
+\item Bộ chấm chính thức cho bản sửa rỗng đạt \tFzNoopS{} bài, và cho bản sửa gốc của benchmark đạt \tFzGoldS{} trên \tFzN{} bài.
+\end{itemize}
+Vì vậy báo cáo chỉ dùng bộ chấm chính thức. Cũng cần lưu ý rằng gskill đã học bằng hàm chấm của nó, nên skill được chọn theo một thước đo
+khác với thước đo dùng trong báo cáo. Kết quả trên áp dụng cho phiên bản gskill ở commit 8c7b697.
+
+%======================================================================
+\Needspace{16\baselineskip}
+\section{Giới hạn}\label{sec:limits}
+Bảng~\ref{tab:claims} tóm tắt điều báo cáo nói được và chưa nói được.
+
+\begin{table}[H]\centering\small
+\caption{Điều nói được và chưa nói được từ kết quả của Thực tập 1.}\label{tab:claims}
+\begin{tabular}{@{}L{7.2cm}L{7.6cm}@{}}\toprule
+Nói được & Chưa nói được\\\midrule
+Trên 100 bài Jinja, skill đi kèm mức tăng từ \tNone{} lên \tSkill{} bài qua hết test & Skill làm agent giỏi hơn, hay cả \tSkill{} bài đều sửa đúng\\
+\addlinespace
+Cả \nhiTasks{} bài đã đọc còn mã trước khi có lỗi & Mọi bài của SWE-smith đều như vậy\\
+\addlinespace
+Skill Jinja này có câu khuyên đọc commit ``Bug Patch'' & gskill luôn viết ra câu như vậy; công cụ khác cũng vậy\\
+\addlinespace
+Mức tăng nhỏ hơn sau khi gộp lịch sử & Lịch sử Git là nguyên nhân, hay nó chiếm đúng bao nhiêu phần mức tăng\\
+\addlinespace
+Sau khi gộp lịch sử, mức tăng còn \tGainOne{} bài & Phần còn lại là năng lực sửa lỗi thật\\
+\bottomrule\end{tabular}
+\end{table}
+
+Các giới hạn cụ thể:
+\begin{enumerate}
+\item \textbf{Khác lượt chạy.} Các nhánh của SS1, SS2 và SS4 không chạy cùng lượt. Khác biệt do thời điểm chạy có thể lẫn vào kết quả. Chẳng hạn,
+nhánh không skill với lịch sử gốc cho \tNone{} bài ở SS1 và \tCutNone{} bài ở SS3.
+\item \textbf{Mỗi bài một lần.} Mỗi bài chỉ chạy một lần ở mỗi nhánh, nên báo cáo không ước lượng được dao động của từng bài.
+\item \textbf{Một skill.} Mọi kết quả đến từ một skill của một lần học. Lần học khác có thể cho skill khác.
+\item \textbf{Tách nhóm sau khi có dữ liệu.} Bảng~\ref{tab:group} dùng để đặt câu hỏi tiếp theo, không dùng để xác nhận.
+\item \textbf{Gộp lịch sử bỏ nhiều thứ cùng lúc.} Tên commit, đoạn mã trước khi có lỗi và các test bị xóa đều mất, nên chưa biết agent cần thứ nào.
+\item \textbf{Thước đo.} Báo cáo chưa đọc tay các bản sửa để kiểm tra tính đúng đắn.
+\end{enumerate}
+
+%======================================================================
+\Needspace{18\baselineskip}
+\section{Quá trình thực hiện}
+\subsection{Tiến độ}
+\begin{table}[H]\centering\small
+\caption{Các mốc công việc của phần được trình bày trong báo cáo này.}\label{tab:time}
+\begin{tabular}{@{}L{3.0cm}L{11.8cm}@{}}\toprule
+Thời gian & Công việc\\\midrule
+01--05/11/2026 & lập kế hoạch, đọc tài liệu, dựng công cụ chạy agent và chấm bài\\
+06/11/2026 & kiểm tra hai bộ chấm; học skill trên Jinja; chạy SS1 và SS2\\
+07/11/2026 & chạy SS4; chạy lại \tTrRuns{} bài không mô tả để lưu vết chạy\\
+08/11/2026 & chạy SS3\\
+17/11/2026 & đọc lịch sử Git của \nhiTasks{} bài thuộc ba dự án bằng script\\
+12/2026 & viết báo cáo\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Khả năng chạy lại}
+Mã, kết quả và bản đăng ký nằm ở kho công khai:\\
+\url{https://github.com/dinhthithuthuyduphong-bot/gatekeeper}
+
+Các con số đo được trong báo cáo được sinh từ file kết quả, không gõ tay, bằng hai script:
+\begin{itemize}
+\item \texttt{scripts/make\_numbers.py}
+\item \texttt{report\_tt1/make\_extra.py}
+\end{itemize}
+Phiên bản đã dùng: SWE-smith 0.0.9, SWE-bench 4.1.0, mini-swe-agent 1.17.5, gskill commit 8c7b697.
+
+\subsection{Sử dụng công cụ AI}
+Một agent lập trình AI (Claude Code) được dùng để viết phần lớn mã, chạy thí nghiệm, phân tích và hỗ trợ soạn báo cáo. Học viên quyết định hướng làm,
+duyệt kế hoạch và ngân sách, và chịu trách nhiệm về nội dung. Model của agent và model viết skill nêu ở Mục~\ref{sec:method} là đối tượng nghiên cứu, không phải công cụ hỗ trợ.
+
+%======================================================================
+\section{Kết luận}
+Trong phạm vi một skill do gskill học trên Jinja, một agent và 100 bài kiểm tra của SWE-smith, Thực tập 1 ghi nhận ba điều:
+\begin{enumerate}
+\item Skill đi kèm mức tăng từ \tNone{} lên \tSkill{} bài qua hết test.
+\item Benchmark để lại mã trước khi có lỗi trong lịch sử Git ở cả \nhiTasks{} bài đã đọc, và skill có câu hướng agent tới đúng commit đó.
+\item Khi gộp lịch sử, mức tăng còn \tGainOne{} bài thay vì \tGainShip{}; phần lớn chênh lệch (\tDropE{} trên \tDrop{} bài) nằm ở nhóm bài không có mô tả.
+\end{enumerate}
+Từ đó có thể nêu một nghi vấn có căn cứ: \emph{ở bài không có mô tả lỗi, lợi ích của skill này có thể phụ thuộc vào lịch sử Git mà benchmark để lại}.
+Báo cáo không khẳng định nhiều hơn thế.
+
+\subsection*{Việc cần làm tiếp}
+Để kiểm tra nghi vấn, phép thử tiếp theo cần khắc phục các giới hạn ở Mục~\ref{sec:limits}:
+\begin{itemize}
+\item chạy các nhánh của mỗi bài trong cùng một lượt;
+\item chọn trước danh sách bài không có mô tả và ghi trước quy tắc kết luận;
+\item tách riêng tên commit và đoạn mã trong commit;
+\item thử với agent khác.
+\end{itemize}
+Các việc này thuộc phạm vi báo cáo Thực tập 2.
+
+\clearpage
+\raggedright
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

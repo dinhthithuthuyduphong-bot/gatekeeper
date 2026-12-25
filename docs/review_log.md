@@ -1818,3 +1818,11 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
 - **Kết quả** (`results/squash_object_check.json`): trước khi gộp đọc được 1040/1040, sau khi gộp 0/1040; object không đi tới được: 0; dòng reflog: 0; file cùng tên trong image có nội dung trước lỗi: 0.
 - **Điều nó không chứng minh:** làm sau thí nghiệm, trên image kéo về ngày 23/12 (digest ghi trong file kết quả); không phủ mạng, dấu thời gian, bản sao mang tên khác. Báo cáo Thực tập 2 đã nộp giữ nguyên.
 - Test: `tests/test_check_squash_objects.py` (đầu ra thiếu dòng là lỗi, không tính là đạt).
+
+## R-118. Báo cáo Thực tập 1 (25/12/2026; 0 USD, không gọi model)
+
+- **Phạm vi:** `report_tt1/`, chỉ dùng dữ liệu đã có: J1, J2, A, P trên 100 bài Jinja, rà lịch sử 1086 bài, kiểm hai bộ chấm. Không dùng C, C10, V1–V3 làm bằng chứng.
+- **Số liệu:** macro của `paper/numbers.tex` và `report_tt1/make_extra.py`. Script dừng nếu bảy nhánh không cùng 100 bài. b/c và p tính lại khớp các mục §25, §27, §29 của bản đăng ký.
+- **Mốc thời gian:** đối chiếu với git. Việc rà lịch sử 1086 bài có commit ngày 17/11, sau các phép so sánh 06–08/11; báo cáo ghi rõ điều này.
+- **Giới hạn ghi trong báo cáo:** các nhánh khác lượt (trừ A), tách nhóm bài sau khi có dữ liệu, một skill, một agent; không kết luận nguyên nhân.
+- **Trích dẫn:** *Skill Issue* (arXiv 2609.12742) được trích theo phần tóm tắt của bản gốc trong `sources-snapshots`.
