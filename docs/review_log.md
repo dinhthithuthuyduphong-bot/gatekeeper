@@ -1833,3 +1833,9 @@ Góp ý: ba điểm P1 (đăng ký trước, khoảng bootstrap, kết quả ch�
 - **Kiểm số:** `make_extra.py` đếm lại số lượt đạt từ `results/pilot/` và dừng nếu hiệu không trùng `mean_z_resolved` đã đăng ký, hoặc số bài không trùng. Nhánh không skill dùng "lần xuất hiện đầu" như `no_skill_unresolved()` (A40); bản nháp dùng lần cuối cho 30 thay vì 31 bài đổi kết quả ở E1, sửa trước khi dựng bản giao.
 - **Giới hạn ghi trong báo cáo:** không so độ lớn giữa hai phần (khác benchmark, phiên bản agent, số bước); "chưa thấy bằng chứng" khác "không có tác dụng"; quy tắc quyết định đổi trước khi phân tích (D1), hai cách cho cùng kết luận; XRepoSkill không phải phép tái hiện.
 - **Bản quyền:** không chép nội dung chiến lược của XRepoSkill.
+
+## R-120. Báo cáo Thực tập 1: viết lại mạch lập luận (25/12/2026; 0 USD, không gọi model)
+
+- **Lý do:** @thuthuy: "câu chuyện tt1 cần thuyết phục hơn". Mạch mới: hai nguồn có thể có của một mức tăng, kiểm cách đo, kiểm bộ chấm, đọc skill và lịch sử, bỏ từng thứ, bảng các cách giải thích.
+- **Số mới, hậu kiểm và chỉ mô tả:** 14 trong 34 bài không mô tả chỉ được giải ở nhánh có skill nguyên vẹn và lịch sử gốc (so với sáu nhánh kia); 13 trong 14 bài đạt lại ở lượt lưu vết (`story()` trong `make_extra.py`).
+- **Ví dụ minh họa:** chọn bằng quy tắc (ít bước agent nhất trong 13 bài, hòa thì theo mã bài); script dừng nếu bài không còn theo quy tắc hoặc nhánh không skill có nộp bản sửa. Hai vết đã được đọc trực tiếp; báo cáo ghi rõ chúng thuộc hai lượt khác nhau.

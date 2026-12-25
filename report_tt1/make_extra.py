@@ -146,6 +146,35 @@ def preparation() -> dict:
     return n
 
 
+def story(empty: set[str], arms: dict) -> dict:
+    """Tasks without a description that only the skill with the original history solves."""
+    others = set().union(*(a[1] for k, a in arms.items() if k != "Skill"))
+    only = (arms["Skill"][1] & empty) - others
+    again, steps = {}, {}
+    for stem in ("s27_trace34", "s27_trace34b"):
+        for r in json.loads((R / f"{stem}.json").read_text())["runs"]:
+            again[r["instance_id"]] = bool((r.get("S") or {}).get("resolved"))
+        for line in gzip.open(R / f"{stem}.traces.jsonl.gz", "rt"):
+            r = json.loads(line)
+            steps[r["instance_id"]] = sum(m["role"] == "assistant" for m in r["messages"])
+    rerun = {i for i in only if again.get(i)}
+    # Example shown in the report: fewest agent steps among them (ties: smallest id).
+    ex = min(rerun, key=lambda i: (steps[i], i))
+    if ex != "pallets__jinja.ada0a9a6.func_basic__0d7yz0v3":
+        raise ValueError(f"the example in the report no longer follows the rule: {ex}")
+    none = next(
+        r for r in json.loads((R / "s29_none.json").read_text())["runs"] if r["instance_id"] == ex
+    )
+    if none["patch"]:
+        raise ValueError("the report says the no-skill run submitted an empty patch")
+    return {
+        "onlyShip": len(only),
+        "onlyAgain": len(rerun),
+        "exSteps": steps[ex],
+        "exNoneSteps": none["steps"],
+    }
+
+
 def main(dst: str) -> None:
     empty = no_description()
     arms = {
@@ -197,6 +226,7 @@ def main(dst: str) -> None:
     n |= {"tFzAll": f0["n_tasks"], "tFzN": f0["n_scored"], "tFzNoopL": f0["noop"]["L_pass"]}
     n |= {"tFzNoopS": f0["noop"]["S_resolved"], "tFzGoldS": f0["gold"]["S_resolved"]}
     n |= preparation()
+    n |= story(empty, arms)
     calls = json.loads((R / "s25_learn_summary_h2.json").read_text())["extra_info"]
     calls = calls["total_metric_calls"]
     prep = ("runScreen", "runVal", "runOwn", "runHarm", "runXre", "runPc")
